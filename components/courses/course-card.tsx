@@ -140,7 +140,8 @@ export const CourseCard = ({
   };
 
   return (
-    <div className="group hover:shadow-sm transition overflow-hidden border rounded-lg p-3 h-full relative  md:max-w-[300px]">
+    <div className="group hover:shadow-sm transition overflow-hidden border rounded-lg p-3 h-full relative  ">
+        {/* md:max-w-[300px] */}
       <div className="relative w-full aspect-video rounded-md overflow-hidden">
         <Image fill className="object-cover" alt={title} src={imageUrl} />
         <div className="absolute top-2 right-2">

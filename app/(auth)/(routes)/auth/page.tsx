@@ -9,10 +9,10 @@ const AuthSelectionPage = () => {
       <div className="w-full max-w-5xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-white mb-4">
+          <h1 className="text-5xl font-bold text-black mb-4">
             Welcome to LMS Platform
           </h1>
-          <p className="text-xl text-gray-300">Choose your role to continue</p>
+          <p className="text-xl text-black">Choose your role to continue</p>
         </div>
 
         {/* Cards Container */}

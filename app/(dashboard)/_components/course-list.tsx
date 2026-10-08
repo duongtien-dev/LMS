@@ -17,7 +17,7 @@ export const CoursesList = ({ items }: CoursesListProps) => {
     <>
       <div
         className={cn(
-          "grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 ",
+          "grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 ",
           isCollectionPage ||
             (isInstructorPage && "md:grid-cols-3 lg:grid-cols-4"),
         )}
