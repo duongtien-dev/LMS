@@ -1,16 +1,15 @@
 "use client";
 import { useEffect } from "react";
 
-export default function GlobalError({
+export default function ErrorBoundary({
   error,
   reset,
 }: {
-  error: Error;
+  error: Error & { digest?: string };
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log to console for visibility in Vercel
-    // Avoid sending sensitive data; only message/stack
+    // Log to console for visibility in Vercel/production
     console.error("App error boundary:", {
       message: error.message,
       stack: error.stack,
@@ -18,24 +17,25 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html>
-      <body className="flex min-h-screen items-center justify-center p-6">
-        <div className="max-w-md space-y-4 text-center">
-          <h1 className="text-2xl font-semibold">Something went wrong</h1>
-          <p className="text-sm text-muted-foreground">
-            We hit an unexpected error while rendering this page.
-          </p>
-          <div className="text-xs text-muted-foreground break-words">
+    <div className="flex min-h-screen items-center justify-center p-6 bg-slate-50">
+      <div className="max-w-md space-y-4 text-center bg-white p-8 rounded-xl shadow-lg">
+        <h1 className="text-2xl font-semibold text-gray-900">Something went wrong</h1>
+        <p className="text-sm text-gray-600">
+          We hit an unexpected error while rendering this page.
+        </p>
+        {error.message && (
+          <div className="text-xs text-red-500 break-words bg-red-50 p-3 rounded">
             {error.message}
           </div>
-          <button
-            onClick={() => reset()}
-            className="inline-flex items-center rounded-md bg-black px-3 py-1.5 text-white hover:opacity-90"
-          >
-            Try again
-          </button>
-        </div>
-      </body>
-    </html>
+        )}
+        <button
+          onClick={() => reset()}
+          className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 transition-colors font-medium text-sm"
+        >
+          Try again
+        </button>
+      </div>
+    </div>
   );
 }
+

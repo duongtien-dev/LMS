@@ -20,17 +20,6 @@ export const {
     signIn: "/auth",
     error: "/auth/error",
   },
-  cookies: {
-    sessionToken: {
-      name: `${process.env.NODE_ENV === "production" ? "__Secure-" : ""}authjs.session-token`,
-      options: {
-        httpOnly: true,
-        sameSite: "lax",
-        path: "/",
-        secure: process.env.NODE_ENV === "production",
-      },
-    },
-  },
   events: {
     async linkAccount({ user }) {
       await db.user.update({

@@ -9,18 +9,18 @@ const AuthSelectionPage = () => {
       <div className="w-full max-w-5xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-black mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-black mb-4">
             Welcome to LMS Platform
           </h1>
-          <p className="text-xl text-black">Choose your role to continue</p>
+          <p className="text-xl text-purple-500">Choose your role to continue</p>
         </div>
 
         {/* Cards Container */}
         <div className="grid md:grid-cols-2 gap-8">
           {/* Student Card */}
-          <div className="group relative bg-white rounded-3xl shadow-2xl p-8 hover:scale-105 transition-all duration-300 overflow-hidden">
+          <div className="group relative bg-white rounded-3xl shadow-2xl p-8 hover:scale-[1.02] transition-all duration-300 overflow-hidden">
             {/* Background Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
             {/* Content */}
             <div className="relative z-10">
@@ -73,9 +73,9 @@ const AuthSelectionPage = () => {
           </div>
 
           {/* Teacher Card */}
-          <div className="group relative bg-white rounded-3xl shadow-2xl p-8 hover:scale-105 transition-all duration-300 overflow-hidden">
+          <div className="group relative bg-white rounded-3xl shadow-2xl p-8 hover:scale-[1.02] transition-all duration-300 overflow-hidden">
             {/* Background Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-50 to-pink-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-50 to-pink-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
             {/* Content */}
             <div className="relative z-10">
@@ -143,3 +143,4 @@ const AuthSelectionPage = () => {
 };
 
 export default AuthSelectionPage;
+
