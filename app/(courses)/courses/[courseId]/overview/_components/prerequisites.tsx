@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -15,6 +16,7 @@ interface PrerequisitesProps {
 }
 
 export const Prerequisites = ({ prerequisites }: PrerequisitesProps) => {
+  const t = useTranslations("course.overview");
   if (!prerequisites || prerequisites.length === 0) return null;
 
   return (
@@ -22,10 +24,10 @@ export const Prerequisites = ({ prerequisites }: PrerequisitesProps) => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <CheckCircle2 className="h-5 w-5 text-amber-600" />
-          Prerequisites
+          {t("prerequisites_title")}
         </CardTitle>
         <CardDescription>
-          What you need to know before starting this course
+          {t("prerequisites_desc")}
         </CardDescription>
       </CardHeader>
       <CardContent>

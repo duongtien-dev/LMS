@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { StudentCourseNavbar } from "@/components/courses/student-course-navbar";
 import { Star } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +13,7 @@ const CourseRatingPage = ({
 }: {
   params: { courseId: string }
 }) => {
+  const t = useTranslations("course.rating");
   const [rating, setRating] = useState(0);
   const [hoveredRating, setHoveredRating] = useState(0);
   const [review, setReview] = useState("");
@@ -26,17 +28,17 @@ const CourseRatingPage = ({
       <StudentCourseNavbar courseId={params.courseId} />
       <div className="p-6 space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Rate This Course</h1>
+          <h1 className="text-2xl font-bold">{t("rate_this_course")}</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Share your experience with this course
+            {t("share_experience")}
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Your Rating</CardTitle>
+            <CardTitle>{t("your_rating")}</CardTitle>
             <CardDescription>
-              Help other students by rating this course
+              {t("help_others")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -63,11 +65,11 @@ const CourseRatingPage = ({
               </div>
               {rating > 0 && (
                 <p className="text-sm font-medium">
-                  {rating === 1 && "Poor"}
-                  {rating === 2 && "Fair"}
-                  {rating === 3 && "Good"}
-                  {rating === 4 && "Very Good"}
-                  {rating === 5 && "Excellent"}
+                  {rating === 1 && t("poor")}
+                  {rating === 2 && t("fair")}
+                  {rating === 3 && t("good")}
+                  {rating === 4 && t("very_good")}
+                  {rating === 5 && t("excellent")}
                 </p>
               )}
             </div>
@@ -75,17 +77,17 @@ const CourseRatingPage = ({
             {/* Review Text */}
             <div className="space-y-2">
               <label className="text-sm font-medium">
-                Write a Review (Optional)
+                {t("write_review")}
               </label>
               <Textarea
-                placeholder="Share your thoughts about this course..."
+                placeholder={t("review_placeholder")}
                 value={review}
                 onChange={(e) => setReview(e.target.value)}
                 rows={6}
                 className="resize-none"
               />
               <p className="text-xs text-muted-foreground">
-                Your review will help other students make informed decisions
+                {t("review_hint")}
               </p>
             </div>
 
@@ -96,7 +98,7 @@ const CourseRatingPage = ({
               className="w-full"
               size="lg"
             >
-              Submit Rating
+              {t("submit_rating")}
             </Button>
           </CardContent>
         </Card>
@@ -104,14 +106,14 @@ const CourseRatingPage = ({
         {/* Existing Reviews Section (Placeholder) */}
         <Card>
           <CardHeader>
-            <CardTitle>Course Reviews</CardTitle>
+            <CardTitle>{t("course_reviews")}</CardTitle>
             <CardDescription>
-              See what other students are saying
+              {t("see_others")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground text-center py-8">
-              No reviews yet. Be the first to review this course!
+              {t("no_reviews")}
             </p>
           </CardContent>
         </Card>

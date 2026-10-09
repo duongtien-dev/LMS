@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { currentUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import {
   BookOpen,
@@ -35,6 +36,7 @@ const CourseOverviewPage = async ({
 }: {
   params: { courseId: string };
 }) => {
+  const t = await getTranslations("course.overview");
   const user = await currentUser();
 
   if (!user?.id) {
@@ -235,7 +237,7 @@ const CourseOverviewPage = async ({
           <Link href="/dashboard">
             <Button variant="ghost" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Courses
+              {t("back_to_courses")}
             </Button>
           </Link>
         </div>
@@ -272,8 +274,7 @@ const CourseOverviewPage = async ({
                       <Star className="w-6 h-6 fill-yellow-400 text-yellow-400" />
                     </div>
                     <span className="text-black/80">
-                      ({ratings.length}{" "}
-                      {ratings.length === 1 ? "rating" : "ratings"})
+                      {t("ratings_count", { count: ratings.length })}
                     </span>
                   </div>
                 )}
@@ -281,15 +282,15 @@ const CourseOverviewPage = async ({
                 <div className="flex flex-wrap gap-4 mb-8">
                   <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg">
                     <BookOpen className="w-5 h-5" />
-                    <span>{totalChapters} Chapters</span>
+                    <span>{t("chapters_count", { count: totalChapters })}</span>
                   </div>
                   <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg">
                     <Video className="w-5 h-5" />
-                    <span>Video Lessons</span>
+                    <span>{t("video_lessons")}</span>
                   </div>
                   <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg">
                     <Award className="w-5 h-5" />
-                    <span>Certificate</span>
+                    <span>{t("certificate")}</span>
                   </div>
                 </div>
 
@@ -297,14 +298,14 @@ const CourseOverviewPage = async ({
                   <div className="flex items-baseline gap-2 mb-4">
                     {course.isFree ? (
                       <span className="text-3xl font-bold text-green-600">
-                        Free
+                        {t("free")}
                       </span>
                     ) : (
                       <>
                         <span className="text-4xl font-bold text-slate-900">
                           ₹{course.price}
                         </span>
-                        <span className="text-slate-600">one-time payment</span>
+                        <span className="text-slate-600">{t("one_time_payment")}</span>
                       </>
                     )}
                   </div>
@@ -317,7 +318,7 @@ const CourseOverviewPage = async ({
                   />
 
                   <p className="text-sm text-slate-600 mt-4 text-center">
-                    30-day money-back guarantee
+                    {t("money_back_guarantee")}
                   </p>
                 </div>
               </div>
@@ -354,7 +355,7 @@ const CourseOverviewPage = async ({
               {/* What You'll Learn */}
               <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
                 <h2 className="text-2xl font-bold mb-6">
-                  What you&apos;ll learn
+                  {t("what_you_will_learn")}
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {course.learningOutcomes && course.learningOutcomes.length > 0
@@ -408,14 +409,12 @@ const CourseOverviewPage = async ({
 
               {/* Course Content - Chapters with Progressive Unlock */}
               <div className="bg-white rounded-xl shadow-lg p-8">
-                <h2 className="text-2xl font-bold mb-6">Course Content</h2>
+                <h2 className="text-2xl font-bold mb-6">{t("course_content")}</h2>
                 {previewChapters.length > 0 && (
                   <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
                     <div className="text-sm text-blue-800">
-                      <Badge className="mr-2 bg-blue-600">FREE PREVIEW</Badge>
-                      {previewChapters.length}{" "}
-                      {previewChapters.length === 1 ? "chapter" : "chapters"}{" "}
-                      available for preview
+                      <Badge className="mr-2 bg-blue-600">{t("free_preview")}</Badge>
+                      {t("chapters_available_preview", { count: previewChapters.length })}
                     </div>
                   </div>
                 )}
@@ -430,10 +429,7 @@ const CourseOverviewPage = async ({
                     />
                   ) : (
                     <div className="text-center py-8 text-gray-500">
-                      <p>Loading enhanced course structure...</p>
-                      <p className="text-sm mt-2">
-                        Enhanced data length: {enhancedChapterData?.length || 0}
-                      </p>
+                      <p>{t("loading_structure")}</p>
                     </div>
                   )}
 
@@ -443,32 +439,30 @@ const CourseOverviewPage = async ({
                       <div className="flex items-center justify-between">
                         <div>
                           <h3 className="text-xl font-bold text-purple-800 mb-2">
-                            🎓 Final Comprehensive Exam
+                            {t("final_exam_title")}
                           </h3>
                           <p className="text-purple-600 mb-4">
-                            Complete your learning journey with a comprehensive
-                            final exam covering all course content. Score 80%+
-                            to earn your certificate!
+                            {t("final_exam_desc")}
                           </p>
                           <div className="flex items-center space-x-6 text-sm text-purple-700">
                             <div className="flex items-center">
                               <Clock className="h-4 w-4 mr-1" />
-                              <span>90 minutes</span>
+                              <span>{t("minutes_count", { count: 90 })}</span>
                             </div>
                             <div className="flex items-center">
                               <CheckCircle2 className="h-4 w-4 mr-1" />
-                              <span>70% to pass</span>
+                              <span>{t("score_to_pass", { score: 70 })}</span>
                             </div>
                             <div className="flex items-center">
                               <Award className="h-4 w-4 mr-1" />
-                              <span>80% for certificate</span>
+                              <span>{t("score_for_certificate", { score: 80 })}</span>
                             </div>
                           </div>
                         </div>
                         <div>
                           <Link href={`/courses/${params.courseId}/final-exam`}>
                             <Button className="bg-purple-600 hover:bg-purple-700 text-white/50">
-                              Take Final Exam
+                              {t("take_final_exam")}
                             </Button>
                           </Link>
                         </div>
@@ -481,8 +475,7 @@ const CourseOverviewPage = async ({
                   <div className="mt-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
                     <p className="text-sm text-yellow-800">
                       <Lock className="inline w-4 h-4 mr-1" />
-                      Purchase the course to unlock all chapters and track your
-                      progress through the sequential learning path.
+                      {t("purchase_unlock_hint")}
                     </p>
                   </div>
                 )}
@@ -491,12 +484,12 @@ const CourseOverviewPage = async ({
               {/* Student Reviews Section */}
               {ratings.length > 0 && (
                 <div className="bg-white rounded-xl shadow-lg p-8 mt-8">
-                  <h2 className="text-2xl font-bold mb-6">Student Reviews</h2>
+                  <h2 className="text-2xl font-bold mb-6">{t("student_reviews")}</h2>
                   <div className="space-y-6">
                     {ratings
                       .filter((rating) => rating.user)
                       .map((rating) => {
-                        const userName = rating.user?.name || "Anonymous";
+                        const userName = rating.user?.name || t("anonymous");
                         const userImage = rating.user?.image;
 
                         return (
@@ -567,7 +560,7 @@ const CourseOverviewPage = async ({
                   <InstructorBio
                     instructor={{
                       id: instructor.id,
-                      name: instructor.name || "Instructor",
+                      name: instructor.name || t("instructor"),
                       email: instructor.email || "",
                       image: instructor.image || undefined,
                       bio:
@@ -614,42 +607,42 @@ const CourseOverviewPage = async ({
             <div className="lg:col-span-1">
               <div className="bg-white rounded-xl shadow-lg p-8 sticky top-4">
                 <h3 className="text-xl font-bold mb-6">
-                  This course includes:
+                  {t("course_includes")}
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
                     <Video className="w-5 h-5 text-blue-600 mt-0.5" />
                     <div>
-                      <p className="font-semibold">Video Lessons</p>
+                      <p className="font-semibold">{t("video_lessons")}</p>
                       <p className="text-sm text-slate-600">
-                        High-quality video content
+                        {t("video_lessons_desc")}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <BookOpen className="w-5 h-5 text-blue-600 mt-0.5" />
                     <div>
-                      <p className="font-semibold">Learning Resources</p>
+                      <p className="font-semibold">{t("learning_resources")}</p>
                       <p className="text-sm text-slate-600">
-                        Downloadable materials
+                        {t("learning_resources_desc")}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Clock className="w-5 h-5 text-blue-600 mt-0.5" />
                     <div>
-                      <p className="font-semibold">Lifetime Access</p>
+                      <p className="font-semibold">{t("lifetime_access")}</p>
                       <p className="text-sm text-slate-600">
-                        Learn at your own pace
+                        {t("lifetime_access_desc")}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Award className="w-5 h-5 text-blue-600 mt-0.5" />
                     <div>
-                      <p className="font-semibold">Certificate</p>
+                      <p className="font-semibold">{t("certificate")}</p>
                       <p className="text-sm text-slate-600">
-                        On course completion
+                        {t("certificate_desc")}
                       </p>
                     </div>
                   </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Users } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -14,6 +15,7 @@ interface WhoIsThisForProps {
 }
 
 export const WhoIsThisFor = ({ audiences }: WhoIsThisForProps) => {
+  const t = useTranslations("course.overview");
   if (!audiences || audiences.length === 0) return null;
 
   return (
@@ -21,10 +23,10 @@ export const WhoIsThisFor = ({ audiences }: WhoIsThisForProps) => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Users className="h-5 w-5 text-blue-600" />
-          Who is this course for?
+          {t("who_is_this_for_title")}
         </CardTitle>
         <CardDescription>
-          This course is perfect for:
+          {t("who_is_this_for_desc")}
         </CardDescription>
       </CardHeader>
       <CardContent>

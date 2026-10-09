@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -20,6 +21,7 @@ interface FAQSectionProps {
 }
 
 export const FAQSection = ({ faqs }: FAQSectionProps) => {
+  const t = useTranslations("course.overview");
   const [openItems, setOpenItems] = useState<number[]>([]);
 
   if (!faqs || faqs.length === 0) return null;
@@ -56,10 +58,10 @@ export const FAQSection = ({ faqs }: FAQSectionProps) => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <HelpCircle className="h-5 w-5 text-blue-600" />
-          Frequently Asked Questions
+          {t("faq_title")}
         </CardTitle>
         <CardDescription>
-          Common questions about this course
+          {t("faq_desc")}
         </CardDescription>
       </CardHeader>
       <CardContent>

@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import { StudentCourseNavbar } from "@/components/courses/student-course-navbar";
 import { TrendingUp, CheckCircle, Clock, Trophy } from "lucide-react";
@@ -106,6 +107,8 @@ const CourseProgressPage = async ({
   const submittedAssignments = assignments.filter((a: any) => a.submissions.length > 0).length;  const overallProgress = totalChapters > 0 ? (completedChapters / totalChapters) * 100 : 0;
   const isCompleted = totalChapters > 0 && completedChapters === totalChapters;
 
+  const t = await getTranslations("course.progress");
+
   return (
     <>
       <StudentCourseNavbar courseId={params.courseId} />
@@ -113,7 +116,7 @@ const CourseProgressPage = async ({
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <TrendingUp className="h-7 w-7 text-blue-600" />
-            Course Progress
+            {t("course_progress")}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">{course.title}</p>
         </div>
@@ -123,15 +126,15 @@ const CourseProgressPage = async ({
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Overall Progress</CardTitle>
+                <CardTitle>{t("overall_progress")}</CardTitle>
                 <CardDescription>
-                  {completedChapters} of {totalChapters} chapters completed
+                  {t("chapters_completed_desc", { completed: completedChapters, total: totalChapters })}
                 </CardDescription>
               </div>
               {isCompleted && (
                 <div className="flex items-center gap-2 text-green-600">
                   <Trophy className="h-6 w-6" />
-                  <span className="font-medium">Completed!</span>
+                  <span className="font-medium">{t("completed_trophy")}</span>
                 </div>
               )}
             </div>
@@ -139,7 +142,7 @@ const CourseProgressPage = async ({
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between text-sm">
-                <span className="font-medium">Course Progress</span>
+                <span className="font-medium">{t("course_progress")}</span>
                 <span className="text-2xl font-bold text-blue-600">{overallProgress.toFixed(0)}%</span>
               </div>
               <Progress value={overallProgress} className="h-3" />
@@ -151,39 +154,39 @@ const CourseProgressPage = async ({
         <div className="grid gap-4 md:grid-cols-3">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Chapters</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("chapters_stat")}</CardTitle>
               <CheckCircle className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{completedChapters}/{totalChapters}</div>
               <p className="text-xs text-muted-foreground mt-1">
-                {totalChapters - completedChapters} remaining
+                {t("remaining_count", { count: totalChapters - completedChapters })}
               </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Quizzes Passed</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("quizzes_passed")}</CardTitle>
               <Trophy className="h-4 w-4 text-yellow-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{passedQuizzes}/{totalQuizzes}</div>
               <p className="text-xs text-muted-foreground mt-1">
-                {totalQuizzes - passedQuizzes} remaining
+                {t("remaining_count", { count: totalQuizzes - passedQuizzes })}
               </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Assignments</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("assignments_stat")}</CardTitle>
               <Clock className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{submittedAssignments}/{totalAssignments}</div>
               <p className="text-xs text-muted-foreground mt-1">
-                {totalAssignments - submittedAssignments} pending
+                {t("pending_count", { count: totalAssignments - submittedAssignments })}
               </p>
             </CardContent>
           </Card>
@@ -192,8 +195,8 @@ const CourseProgressPage = async ({
         {/* Chapter Progress Details */}
         <Card>
           <CardHeader>
-            <CardTitle>Chapter Progress</CardTitle>
-            <CardDescription>Detailed breakdown of your progress</CardDescription>
+            <CardTitle>{t("chapter_progress_details")}</CardTitle>
+            <CardDescription>{t("chapter_progress_desc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -220,12 +223,12 @@ const CourseProgressPage = async ({
                       </div>
                       {chapterQuizzes.length > 0 && (
                         <p className="text-xs text-muted-foreground">
-                          Quizzes: {passedChapterQuizzes}/{chapterQuizzes.length} passed
+                          {t("quizzes_passed_stat", { passed: passedChapterQuizzes, total: chapterQuizzes.length })}
                         </p>
                       )}
                       {isCompleted && (
                         <p className="text-xs text-green-600 font-medium">
-                          Completed ✓
+                          {t("completed_check")}
                         </p>
                       )}
                     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Target, Sparkles } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -16,6 +17,7 @@ interface HighlightsProps {
 }
 
 export const CourseHighlights = ({ highlights, projects }: HighlightsProps) => {
+  const t = useTranslations("course.overview");
   const hasContent = (highlights && highlights.length > 0) || (projects && projects.length > 0);
   
   if (!hasContent) return null;
@@ -27,10 +29,10 @@ export const CourseHighlights = ({ highlights, projects }: HighlightsProps) => {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-purple-600" />
-              Course Highlights
+              {t("course_highlights_title")}
             </CardTitle>
             <CardDescription>
-              What makes this course special
+              {t("course_highlights_desc")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -54,10 +56,10 @@ export const CourseHighlights = ({ highlights, projects }: HighlightsProps) => {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5 text-green-600" />
-              Projects You&apos;ll Build
+              {t("projects_title")}
             </CardTitle>
             <CardDescription>
-              Hands-on projects included in this course
+              {t("projects_desc")}
             </CardDescription>
           </CardHeader>
           <CardContent>

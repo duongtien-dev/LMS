@@ -2,6 +2,7 @@
 
 import { Star } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 interface Testimonial {
   id: string;
@@ -17,6 +18,7 @@ interface TestimonialsProps {
 }
 
 export const Testimonials = ({ testimonials }: TestimonialsProps) => {
+  const t = useTranslations("course.overview");
   if (testimonials.length === 0) {
     return null;
   }
@@ -24,7 +26,7 @@ export const Testimonials = ({ testimonials }: TestimonialsProps) => {
   return (
     <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-xl shadow-lg p-8">
       <h2 className="text-2xl font-bold mb-6 text-slate-900">
-        Student Success Stories
+        {t("testimonials_title")}
       </h2>
       <div className="grid gap-6 md:grid-cols-2">
         {testimonials.map((testimonial) => (

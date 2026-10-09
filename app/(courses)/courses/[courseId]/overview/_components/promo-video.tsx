@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PlayCircle, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -17,6 +18,7 @@ interface PromoVideoProps {
 }
 
 export const PromoVideo = ({ videoUrl, courseTitle, imageUrl }: PromoVideoProps) => {
+  const t = useTranslations("course.overview");
   const [isOpen, setIsOpen] = useState(false);
 
   if (!videoUrl) return null;
@@ -32,7 +34,7 @@ export const PromoVideo = ({ videoUrl, courseTitle, imageUrl }: PromoVideoProps)
             <PlayCircle className="w-16 h-16 text-blue-600" />
           </div>
           <span className="text-white text-lg font-semibold bg-black/40 backdrop-blur-sm px-6 py-2 rounded-full">
-            Watch Course Preview
+            {t("watch_course_preview")}
           </span>
         </div>
       </button>
@@ -40,7 +42,7 @@ export const PromoVideo = ({ videoUrl, courseTitle, imageUrl }: PromoVideoProps)
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-4xl">
           <DialogHeader>
-            <DialogTitle>{courseTitle} - Course Preview</DialogTitle>
+            <DialogTitle>{courseTitle} - {t("course_preview")}</DialogTitle>
           </DialogHeader>
           <div className="aspect-video bg-black rounded-lg overflow-hidden">
             {isOpen && (

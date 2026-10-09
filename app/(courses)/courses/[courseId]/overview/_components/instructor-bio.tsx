@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, Users, Award, ExternalLink } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -26,15 +27,17 @@ interface InstructorBioProps {
 }
 
 export const InstructorBio = ({ instructor }: InstructorBioProps) => {
+  const t = useTranslations("course.overview");
+
   return (
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle>Your Instructor</CardTitle>
+          <CardTitle>{t("instructor_title")}</CardTitle>
           {instructor.id && (
             <Link href={`/teacher/${instructor.id}`}>
               <Button variant="outline" size="sm" className="gap-2">
-                View Profile
+                {t("view_profile")}
                 <ExternalLink className="h-4 w-4" />
               </Button>
             </Link>
@@ -97,18 +100,18 @@ export const InstructorBio = ({ instructor }: InstructorBioProps) => {
               {instructor.totalCourses !== undefined && (
                 <div className="flex items-center gap-2">
                   <BookOpen className="h-4 w-4" />
-                  <span>{instructor.totalCourses} Courses</span>
+                  <span>{t("courses_count", { count: instructor.totalCourses })}</span>
                 </div>
               )}
               {instructor.totalStudents !== undefined && (
                 <div className="flex items-center gap-2">
                   <Users className="h-4 w-4" />
-                  <span>{instructor.totalStudents}+ Students</span>
+                  <span>{t("students_count", { count: instructor.totalStudents })}</span>
                 </div>
               )}
               <div className="flex items-center gap-2">
                 <Award className="h-4 w-4" />
-                <span>Certified Instructor</span>
+                <span>{t("certified_instructor")}</span>
               </div>
             </div>
           </div>
