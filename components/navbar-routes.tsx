@@ -8,6 +8,7 @@ import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { EnhancedNotificationBell } from "@/components/notifications/enhanced-notification-bell";
+import { LanguageToggle } from "@/components/language-toggle";
 
 export const NavbarRoutes = () => {
   const user = useCurrentUser();
@@ -60,6 +61,7 @@ export const NavbarRoutes = () => {
         ) : null}
 
         <EnhancedNotificationBell />
+        <LanguageToggle />
         <UserNav />
       </div>
     </>

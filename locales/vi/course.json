@@ -1,0 +1,16 @@
+{
+  "courses": "Khóa học",
+  "my_courses": "Khóa học của tôi",
+  "browse_courses": "Khám phá khóa học",
+  "create_course": "Tạo khóa học",
+  "course_title": "Tiêu đề khóa học",
+  "course_description": "Mô tả khóa học",
+  "chapters": "Các chương học",
+  "price": "Giá",
+  "free": "Miễn phí",
+  "enroll": "Đăng ký học",
+  "continue_learning": "Tiếp tục học",
+  "completed": "Đã hoàn thành",
+  "in_progress": "Đang học",
+  "not_started": "Chưa bắt đầu"
+}

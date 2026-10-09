@@ -1,0 +1,19 @@
+{
+  "welcome": "Xin chào",
+  "search": "Tìm kiếm",
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "delete": "Xóa",
+  "edit": "Chỉnh sửa",
+  "confirm": "Xác nhận",
+  "loading": "Đang tải...",
+  "teacher_mode": "Chế độ giáo viên",
+  "admin_panel": "Trang quản trị",
+  "exit": "Thoát",
+  "logout": "Đăng xuất",
+  "login": "Đăng nhập",
+  "register": "Đăng ký",
+  "language": "Ngôn ngữ",
+  "vietnamese": "Tiếng Việt",
+  "english": "English"
+}

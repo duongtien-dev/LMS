@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { LanguageToggle } from "@/components/language-toggle";
 
 interface NavBarProps {
   userId?: string;
@@ -50,6 +51,7 @@ function NavBar({ userId }: NavBarProps) {
             <Logo />
             <div className="flex gap-[20px] xl:gap-[50px] text-[16px] items-center select-none"></div>
             <div className="flex items-center gap-1 select-none">
+              <LanguageToggle />
               {!userId && (
                 <Link href="/auth">
                   <Button

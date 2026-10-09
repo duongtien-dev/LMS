@@ -1,0 +1,16 @@
+{
+  "courses": "Courses",
+  "my_courses": "My Courses",
+  "browse_courses": "Browse Courses",
+  "create_course": "Create Course",
+  "course_title": "Course Title",
+  "course_description": "Course Description",
+  "chapters": "Chapters",
+  "price": "Price",
+  "free": "Free",
+  "enroll": "Enroll Now",
+  "continue_learning": "Continue Learning",
+  "completed": "Completed",
+  "in_progress": "In Progress",
+  "not_started": "Not Started"
+}
