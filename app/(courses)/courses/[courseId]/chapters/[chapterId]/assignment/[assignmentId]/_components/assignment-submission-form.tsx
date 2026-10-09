@@ -11,6 +11,7 @@ import { Upload, Link, FileText, AlertTriangle } from "lucide-react";
 import { FileUpload } from "@/components/file-upload";
 import toast from "react-hot-toast";
 import axios from "axios";
+import { useTranslations } from "next-intl";
 
 interface AssignmentSubmissionFormProps {
   assignment: {
@@ -33,6 +34,7 @@ export const AssignmentSubmissionForm = ({
   courseId,
   chapterId,
 }: AssignmentSubmissionFormProps) => {
+  const t = useTranslations("course.assignments");
   const router = useRouter();
   const [submissionType, setSubmissionType] = useState<"file" | "link" | "text">("file");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -51,7 +53,7 @@ export const AssignmentSubmissionForm = ({
     e.preventDefault();
     
     if (!canSubmit) {
-      toast.error("Assignment is overdue and late submissions are not allowed");
+      toast.error(t("overdue_toast"));
       return;
     }
 
@@ -63,27 +65,27 @@ export const AssignmentSubmissionForm = ({
     // Validate based on submission type
     if (submissionType === "file") {
       if (!fileUrl) {
-        toast.error("Please upload a file");
+        toast.error(t("upload_file_toast"));
         return;
       }
       submissionData.fileUrl = fileUrl;
       submissionData.fileName = fileName;
     } else if (submissionType === "link") {
       if (!linkUrl) {
-        toast.error("Please enter a link");
+        toast.error(t("enter_link_toast"));
         return;
       }
       // Basic URL validation
       try {
         new URL(linkUrl);
       } catch {
-        toast.error("Please enter a valid URL");
+        toast.error(t("enter_valid_url_toast"));
         return;
       }
       submissionData.linkUrl = linkUrl;
     } else if (submissionType === "text") {
       if (!textContent.trim()) {
-        toast.error("Please enter your text submission");
+        toast.error(t("enter_text_toast"));
         return;
       }
       submissionData.textContent = textContent.trim();
@@ -97,11 +99,11 @@ export const AssignmentSubmissionForm = ({
         submissionData
       );
       
-      toast.success("Assignment submitted successfully!");
+      toast.success(t("submit_success_toast"));
       router.refresh();
     } catch (error: any) {
       console.error("Submission error:", error);
-      toast.error(error.response?.data?.message || "Failed to submit assignment");
+      toast.error(error.response?.data?.message || t("submit_failed_toast"));
     } finally {
       setIsSubmitting(false);
     }
@@ -112,10 +114,10 @@ export const AssignmentSubmissionForm = ({
       <div className="p-6 bg-red-50 border border-red-200 rounded-lg">
         <div className="flex items-center gap-2 mb-2">
           <AlertTriangle className="h-5 w-5 text-red-600" />
-          <span className="font-semibold text-red-800">Assignment Overdue</span>
+          <span className="font-semibold text-red-800">{t("overdue")}</span>
         </div>
         <p className="text-red-700">
-          This assignment was due on {dueDate.toLocaleDateString()} and late submissions are not allowed.
+          {t("overdue_no_late")}
         </p>
       </div>
     );
@@ -127,17 +129,17 @@ export const AssignmentSubmissionForm = ({
         <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
           <div className="flex items-center gap-2 mb-2">
             <AlertTriangle className="h-5 w-5 text-yellow-600" />
-            <span className="font-semibold text-yellow-800">Late Submission</span>
+            <span className="font-semibold text-yellow-800">{t("late")}</span>
           </div>
           <p className="text-yellow-700">
-            This assignment is overdue. Late submissions may be penalized.
+            {t("late_warning_box")}
           </p>
         </div>
       )}
 
       {/* Submission Type Selection */}
       <div className="space-y-3">
-        <h3 className="text-lg font-semibold">Choose Submission Type</h3>
+        <h3 className="text-lg font-semibold">{t("choose_submission_type")}</h3>
         <div className="flex flex-wrap gap-3">
           {assignment.allowFileUpload && (
             <Button
@@ -147,7 +149,7 @@ export const AssignmentSubmissionForm = ({
               className="flex items-center gap-2"
             >
               <Upload className="h-4 w-4" />
-              File Upload
+              {t("file_upload")}
             </Button>
           )}
           
@@ -159,7 +161,7 @@ export const AssignmentSubmissionForm = ({
               className="flex items-center gap-2"
             >
               <Link className="h-4 w-4" />
-              Link/URL
+              {t("link_url")}
             </Button>
           )}
           
@@ -171,7 +173,7 @@ export const AssignmentSubmissionForm = ({
               className="flex items-center gap-2"
             >
               <FileText className="h-4 w-4" />
-              Text Submission
+              {t("text_submission")}
             </Button>
           )}
         </div>
@@ -183,11 +185,11 @@ export const AssignmentSubmissionForm = ({
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Upload File
+                {t("file_upload")}
               </label>
               <div className="text-sm text-gray-600 mb-3">
-                <p>Allowed file types: {assignment.allowedFileTypes.join(", ")}</p>
-                <p>Maximum file size: {assignment.maxFileSize} MB</p>
+                <p>{t("allowed_file_types", { types: assignment.allowedFileTypes.join(", ") })}</p>
+                <p>{t("max_file_size", { size: assignment.maxFileSize })}</p>
               </div>
               <FileUpload
                 endpoint="assignmentSubmission"
@@ -205,7 +207,7 @@ export const AssignmentSubmissionForm = ({
               {fileUrl && (
                 <div className="mt-2 p-2 bg-green-50 border border-green-200 rounded">
                   <p className="text-sm text-green-800">
-                    ✓ File uploaded: {fileName}
+                    {t("file_uploaded_success", { name: fileName })}
                   </p>
                 </div>
               )}
@@ -217,7 +219,7 @@ export const AssignmentSubmissionForm = ({
           <div className="space-y-4">
             <div>
               <label htmlFor="linkUrl" className="block text-sm font-medium text-gray-700 mb-2">
-                Submission Link/URL
+                {t("submission_link_label")}
               </label>
               <Input
                 id="linkUrl"
@@ -228,7 +230,7 @@ export const AssignmentSubmissionForm = ({
                 className="w-full"
               />
               <p className="text-sm text-gray-600 mt-1">
-                Enter a link to your Google Drive file, GitHub repository, or other online resource.
+                {t("link_hint")}
               </p>
             </div>
           </div>
@@ -238,17 +240,17 @@ export const AssignmentSubmissionForm = ({
           <div className="space-y-4">
             <div>
               <label htmlFor="textContent" className="block text-sm font-medium text-gray-700 mb-2">
-                Text Submission
+                {t("text_submission_label")}
               </label>
               <Textarea
                 id="textContent"
                 value={textContent}
                 onChange={(e) => setTextContent(e.target.value)}
-                placeholder="Enter your assignment submission here..."
+                placeholder={t("text_placeholder")}
                 className="w-full min-h-[200px]"
               />
               <p className="text-sm text-gray-600 mt-1">
-                Write your assignment submission directly in this text area.
+                {t("text_hint")}
               </p>
             </div>
           </div>
@@ -261,7 +263,7 @@ export const AssignmentSubmissionForm = ({
             disabled={isSubmitting || !canSubmit}
             className="px-8"
           >
-            {isSubmitting ? "Submitting..." : "Submit Assignment"}
+            {isSubmitting ? t("submitting") : t("submit_assignment_btn")}
           </Button>
         </div>
       </form>

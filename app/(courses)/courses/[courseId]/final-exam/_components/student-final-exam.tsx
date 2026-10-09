@@ -9,6 +9,7 @@ import { Clock, Award, CheckCircle, XCircle, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 type FinalExamWithQuestions = FinalExam & {
   questions: FinalExamQuestion[];
@@ -29,6 +30,7 @@ export const StudentFinalExam = ({
   allChaptersCompleted,
   isInstructor,
 }: StudentFinalExamProps) => {
+  const t = useTranslations("course.final_exam");
   const router = useRouter();
   const [isStarting, setIsStarting] = useState(false);
   const [examState, setExamState] = useState<
@@ -47,16 +49,16 @@ export const StudentFinalExam = ({
         }
       );
 
-      toast.success("Exam submitted successfully!");
+      toast.success(t("submit_success_toast"));
       setExamState("completed");
 
       // After final exam, take student to certificate page
       router.push(`/courses/${courseId}/certificate`);
       router.refresh();
     } catch (error) {
-      toast.error("Failed to submit exam");
+      toast.error(t("submit_failed_toast"));
     }
-  }, [courseId, finalExam.id, answers, router]);
+  }, [courseId, finalExam.id, answers, router, t]);
 
   // Initialize timer when exam starts
   useEffect(() => {
@@ -93,9 +95,9 @@ export const StudentFinalExam = ({
     try {
       // You could add an API call here to log the start time
       setExamState("in-progress");
-      toast.success("Final exam started. Good luck!");
+      toast.success(t("exam_started_toast"));
     } catch (error) {
-      toast.error("Failed to start exam");
+      toast.error(t("start_failed_toast"));
     } finally {
       setIsStarting(false);
     }
@@ -113,12 +115,12 @@ export const StudentFinalExam = ({
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-6">
         <AlertCircle className="h-16 w-16 text-yellow-500 mb-4" />
-        <h1 className="text-2xl font-bold mb-4">Complete All Chapters First</h1>
+        <h1 className="text-2xl font-bold mb-4">{t("complete_chapters_title")}</h1>
         <p className="text-gray-600 text-center max-w-md mb-6">
-          You need to complete all course chapters before taking the final exam.
+          {t("complete_chapters_desc")}
         </p>
         <Button onClick={() => router.push(`/courses/${courseId}`)}>
-          Back to Course
+          {t("back_to_course")}
         </Button>
       </div>
     );
@@ -135,11 +137,11 @@ export const StudentFinalExam = ({
             <XCircle className="h-16 w-16 text-red-500 mx-auto mb-4" />
           )}
           <h1 className="text-2xl font-bold mb-4">
-            {existingAttempt.passed ? "Congratulations!" : "Exam Completed"}
+            {existingAttempt.passed ? t("congratulations") : t("exam_completed")}
           </h1>
           <div className="space-y-2 mb-6">
             <div className="flex justify-between">
-              <span>Score:</span>
+              <span>{t("score")}</span>
               <Badge
                 variant={existingAttempt.passed ? "default" : "destructive"}
               >
@@ -147,17 +149,17 @@ export const StudentFinalExam = ({
               </Badge>
             </div>
             <div className="flex justify-between">
-              <span>Passing Score:</span>
+              <span>{t("passing_score")}</span>
               <span>{finalExam.passingScore}%</span>
             </div>
             <div className="flex justify-between">
-              <span>Grade:</span>
+              <span>{t("grade")}</span>
               <span className="font-medium">{existingAttempt.grade}</span>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button onClick={() => router.push(`/courses/${courseId}`)}>
-              Back to Course
+              {t("back_to_course")}
             </Button>
             {!existingAttempt.passed && (
               <Button
@@ -166,7 +168,7 @@ export const StudentFinalExam = ({
                   router.push(`/courses/${courseId}/final-exam?retake=1`)
                 }
               >
-                Retake Final Exam
+                {t("retake_exam")}
               </Button>
             )}
           </div>
@@ -198,13 +200,13 @@ export const StudentFinalExam = ({
                 <div className="text-2xl font-bold text-blue-600">
                   {finalExam.questions.length}
                 </div>
-                <div className="text-sm text-gray-600">Questions</div>
+                <div className="text-sm text-gray-600">{t("questions_stat")}</div>
               </div>
               <div className="text-center p-4 bg-green-50 rounded-lg">
                 <div className="text-2xl font-bold text-green-600">
                   {finalExam.passingScore}%
                 </div>
-                <div className="text-sm text-gray-600">Passing Score</div>
+                <div className="text-sm text-gray-600">{t("passing_score_stat")}</div>
               </div>
             </div>
 
@@ -213,24 +215,24 @@ export const StudentFinalExam = ({
                 <div className="flex items-center justify-center gap-2 text-yellow-700">
                   <Clock className="h-5 w-5" />
                   <span className="font-medium">
-                    Time Limit: {finalExam.timeLimit} minutes
+                    {t("time_limit", { count: finalExam.timeLimit })}
                   </span>
                 </div>
               </div>
             )}
 
             <div className="bg-gray-50 p-4 rounded-lg">
-              <h3 className="font-semibold mb-2">Instructions:</h3>
+              <h3 className="font-semibold mb-2">{t("instructions_title")}</h3>
               <ul className="text-sm text-gray-600 space-y-1">
-                <li>• Read each question carefully</li>
-                <li>• Select the best answer for each question</li>
+                <li>• {t("rule_1")}</li>
+                <li>• {t("rule_2")}</li>
                 <li>
-                  • You can review and change your answers before submitting
+                  • {t("rule_3")}
                 </li>
                 {finalExam.timeLimit && (
-                  <li>• The exam will auto-submit when time runs out</li>
+                  <li>• {t("rule_4")}</li>
                 )}
-                <li>• Make sure you have a stable internet connection</li>
+                <li>• {t("rule_5")}</li>
               </ul>
             </div>
 
@@ -240,7 +242,7 @@ export const StudentFinalExam = ({
               className="w-full"
               size="lg"
             >
-              {isStarting ? "Starting..." : "Start Final Exam"}
+              {isStarting ? t("starting") : t("start_exam_btn")}
             </Button>
           </CardContent>
         </Card>
@@ -261,8 +263,7 @@ export const StudentFinalExam = ({
           <div className="max-w-4xl mx-auto flex justify-between items-center">
             <div>
               <span className="text-sm text-gray-600">
-                Question {currentQuestionIndex + 1} of{" "}
-                {finalExam.questions.length}
+                {t("question_progress", { current: currentQuestionIndex + 1, total: finalExam.questions.length })}
               </span>
               <div className="w-64 bg-gray-200 rounded-full h-2 mt-1">
                 <div
@@ -322,7 +323,7 @@ export const StudentFinalExam = ({
                   }
                   disabled={currentQuestionIndex === 0}
                 >
-                  Previous
+                  {t("previous")}
                 </Button>
 
                 {currentQuestionIndex < finalExam.questions.length - 1 ? (
@@ -331,14 +332,14 @@ export const StudentFinalExam = ({
                       setCurrentQuestionIndex(currentQuestionIndex + 1)
                     }
                   >
-                    Next
+                    {t("next")}
                   </Button>
                 ) : (
                   <Button
                     onClick={handleSubmitExam}
                     className="bg-green-600 hover:bg-green-700"
                   >
-                    Submit Exam
+                    {t("submit_exam")}
                   </Button>
                 )}
               </div>

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Banner } from "@/components/banner";
 import { Loader2 } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
 const StudentLiveViewerWrapper = dynamic(
   () => import("./_components/student-live-viewer-wrapper"),
@@ -25,6 +26,7 @@ const LiveSessionPage = async ({
 }: {
   params: { courseId: string; liveSessionId: string };
 }) => {
+  const t = await getTranslations("course.live");
   const user = await currentUser();
   
   if (!user?.id) {
@@ -82,7 +84,7 @@ const LiveSessionPage = async ({
       <div className="p-6">
         <Banner
           variant="warning"
-          label="This live session has ended."
+          label={t("session_ended")}
         />
       </div>
     );

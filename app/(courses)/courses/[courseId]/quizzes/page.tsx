@@ -6,12 +6,14 @@ import { FileQuestion, Trophy, Clock } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 const CourseQuizzesPage = async ({
   params
 }: {
   params: { courseId: string }
 }) => {
+  const t = await getTranslations("course.quizzes");
   const user = await currentUser();
 
   if (!user?.id) {
@@ -108,7 +110,7 @@ const CourseQuizzesPage = async ({
       <StudentCourseNavbar courseId={params.courseId} />
       <div className="p-6 space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Quizzes</h1>
+          <h1 className="text-2xl font-bold">{t("title")}</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">{course?.title}</p>
         </div>
 
@@ -116,7 +118,7 @@ const CourseQuizzesPage = async ({
         <div className="grid gap-4 md:grid-cols-3">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Quizzes</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("total_quizzes")}</CardTitle>
               <FileQuestion className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
@@ -125,7 +127,7 @@ const CourseQuizzesPage = async ({
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Completed</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("completed")}</CardTitle>
               <Trophy className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
@@ -134,7 +136,7 @@ const CourseQuizzesPage = async ({
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Pending</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("pending")}</CardTitle>
               <Clock className="h-4 w-4 text-yellow-600" />
             </CardHeader>
             <CardContent>
@@ -163,16 +165,16 @@ const CourseQuizzesPage = async ({
                           <div className="space-y-1 flex-1">
                             <CardTitle className="text-base">{quiz.title}</CardTitle>
                             <CardDescription>
-                              {quiz.questions.length} questions
+                              {t("questions_count", { count: quiz.questions.length })}
                             </CardDescription>
                           </div>
                           {lastAttempt && (
                             <Badge variant={isPassed ? "default" : "destructive"}>
-                              {isPassed ? "Passed" : "Failed"}
+                              {isPassed ? t("passed") : t("failed")}
                             </Badge>
                           )}
                           {!lastAttempt && (
-                            <Badge variant="secondary">Not Attempted</Badge>
+                            <Badge variant="secondary">{t("not_attempted")}</Badge>
                           )}
                         </div>
                       </CardHeader>
@@ -181,19 +183,19 @@ const CourseQuizzesPage = async ({
                           {lastAttempt ? (
                             <div className="text-sm">
                               <span className={isPassed ? "text-green-600 font-medium" : "text-red-600 font-medium"}>
-                                Last Score: {score.toFixed(0)}%
+                                {t("last_score", { score: score.toFixed(0) })}
                               </span>
                             </div>
                           ) : (
                             <div className="text-sm text-muted-foreground">
-                              Not started yet
+                              {t("not_started_yet")}
                             </div>
                           )}
                           <Link 
                             href={`/courses/${params.courseId}/chapters/${chapter.id}`}
                             className="text-sm font-medium text-blue-600 hover:underline"
                           >
-                            {lastAttempt ? (lastAttempt.isPassed ? "View Results" : "Retry Quiz") : "Start Quiz"} →
+                            {lastAttempt ? (lastAttempt.isPassed ? t("view_results") : t("retry_quiz")) : t("start_quiz")} →
                           </Link>
                         </div>
                       </CardContent>
@@ -209,7 +211,7 @@ const CourseQuizzesPage = async ({
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-10">
               <FileQuestion className="h-12 w-12 text-slate-400 mb-4" />
-              <p className="text-lg font-medium text-slate-600 dark:text-slate-400">No quizzes in this course</p>
+              <p className="text-lg font-medium text-slate-600 dark:text-slate-400">{t("no_assignments")}</p>
             </CardContent>
           </Card>
         )}

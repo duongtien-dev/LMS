@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AssignmentSubmissionForm } from "./_components/assignment-submission-form";
 import { AssignmentSubmissions } from "./_components/assignment-submissions";
 import { format } from "date-fns";
+import { getTranslations } from "next-intl/server";
 
 interface AssignmentPageProps {
   params: {
@@ -19,6 +20,7 @@ interface AssignmentPageProps {
 }
 
 const AssignmentPage = async ({ params }: AssignmentPageProps) => {
+  const t = await getTranslations("course.assignments");
   const user = await currentUser();
 
   if (!user?.id) {
@@ -125,7 +127,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
           <Link href={`/courses/${params.courseId}/chapters/${params.chapterId}`}>
             <Button variant="ghost" size="sm" className="mb-4">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Chapter
+              {t("back_to_chapter")}
             </Button>
           </Link>
 
@@ -143,7 +145,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
                   {assignment.chapter && (
                     <span>• {assignment.chapter.title}</span>
                   )}
-                  <span>• By {assignment.teacher.name}</span>
+                  <span>• {t("by_teacher", { name: assignment.teacher.name ?? "" })}</span>
                 </div>
               </div>
               
@@ -151,17 +153,17 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
               <div className="flex flex-col items-end gap-2">
                 {isSubmitted ? (
                   <Badge variant={isGraded ? "default" : "secondary"}>
-                    {isGraded ? "Graded" : "Submitted"}
+                    {isGraded ? t("graded") : t("submitted")}
                   </Badge>
                 ) : isOverdue ? (
-                  <Badge variant="destructive">Overdue</Badge>
+                  <Badge variant="destructive">{t("overdue")}</Badge>
                 ) : (
-                  <Badge variant="outline">Pending</Badge>
+                  <Badge variant="outline">{t("not_submitted")}</Badge>
                 )}
                 
                 {isLate && (
                   <Badge variant="destructive" className="text-xs">
-                    Late Submission
+                    {t("late")}
                   </Badge>
                 )}
               </div>
@@ -172,7 +174,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
               <div className="flex items-center gap-2 text-sm">
                 <Calendar className="h-4 w-4 text-blue-600" />
                 <div>
-                  <p className="font-medium">Due Date</p>
+                  <p className="font-medium">{t("due_date")}</p>
                   <p className={isOverdue ? "text-red-600" : "text-gray-600"}>
                     {format(dueDate, "PPP 'at' p")}
                   </p>
@@ -182,23 +184,23 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle className="h-4 w-4 text-green-600" />
                 <div>
-                  <p className="font-medium">Max Score</p>
-                  <p className="text-gray-600">{assignment.maxScore} points</p>
+                  <p className="font-medium">{t("max_score")}</p>
+                  <p className="text-gray-600">{t("points", { count: assignment.maxScore })}</p>
                 </div>
               </div>
               
               <div className="flex items-center gap-2 text-sm">
                 <Clock className="h-4 w-4 text-purple-600" />
                 <div>
-                  <p className="font-medium">Submissions</p>
-                  <p className="text-gray-600">{assignment._count.submissions} submitted</p>
+                  <p className="font-medium">{t("assignments_label")}</p>
+                  <p className="text-gray-600">{t("submissions_count", { count: assignment._count.submissions })}</p>
                 </div>
               </div>
             </div>
 
             {/* Assignment Description */}
             <div className="prose max-w-none">
-              <h3 className="text-lg font-semibold mb-3">Assignment Description</h3>
+              <h3 className="text-lg font-semibold mb-3">{t("assignment_desc_title")}</h3>
               <div className="whitespace-pre-wrap text-gray-700">
                 {assignment.description}
               </div>
@@ -207,7 +209,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
             {/* Question PDF */}
             {assignment.questionPdfUrl && (
               <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-                <h4 className="font-semibold text-blue-900 mb-2">Assignment Questions</h4>
+                <h4 className="font-semibold text-blue-900 mb-2">{t("assignment_questions")}</h4>
                 <a
                   href={assignment.questionPdfUrl}
                   target="_blank"
@@ -215,7 +217,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
                   className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800"
                 >
                   <FileText className="h-4 w-4" />
-                  {assignment.questionPdfName || "Download Questions PDF"}
+                  {assignment.questionPdfName || t("download_questions_pdf")}
                 </a>
               </div>
             )}
@@ -228,7 +230,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="h-5 w-5" />
-                Your Submission
+                {t("your_submission")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -238,15 +240,15 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
                     <div className="flex items-center gap-2 mb-2">
                       <CheckCircle className="h-5 w-5 text-green-600" />
                       <span className="font-semibold text-green-800">
-                        Assignment Submitted
+                        {t("assignment_submitted")}
                       </span>
                     </div>
                     <p className="text-sm text-green-700">
-                      Submitted on {format(new Date(userSubmission.submittedAt), "PPP 'at' p")}
+                      {t("submitted_on", { date: format(new Date(userSubmission.submittedAt), "PPP 'at' p") })}
                     </p>
                     {isLate && (
                       <p className="text-sm text-red-600 mt-1">
-                        This submission was late by {userSubmission.daysLate} day(s)
+                        {t("late_by_days", { days: userSubmission.daysLate })}
                       </p>
                     )}
                   </div>
@@ -255,7 +257,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
                   <div className="space-y-3">
                     {userSubmission.fileUrl && (
                       <div>
-                        <label className="font-medium text-gray-700">Submitted File:</label>
+                        <label className="font-medium text-gray-700">{t("submitted_file")}</label>
                         <div className="mt-1">
                           <a
                             href={userSubmission.fileUrl}
@@ -264,7 +266,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
                             className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800"
                           >
                             <FileText className="h-4 w-4" />
-                            {userSubmission.fileName || "Download Submission"}
+                            {userSubmission.fileName || t("download_submission")}
                           </a>
                         </div>
                       </div>
@@ -272,7 +274,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
 
                     {userSubmission.linkUrl && (
                       <div>
-                        <label className="font-medium text-gray-700">Submitted Link:</label>
+                        <label className="font-medium text-gray-700">{t("submitted_link")}</label>
                         <div className="mt-1">
                           <a
                             href={userSubmission.linkUrl}
@@ -288,7 +290,7 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
 
                     {userSubmission.textContent && (
                       <div>
-                        <label className="font-medium text-gray-700">Submitted Text:</label>
+                        <label className="font-medium text-gray-700">{t("submitted_text")}</label>
                         <div className="mt-1 p-3 bg-gray-50 rounded border">
                           <p className="whitespace-pre-wrap">{userSubmission.textContent}</p>
                         </div>
@@ -300,21 +302,21 @@ const AssignmentPage = async ({ params }: AssignmentPageProps) => {
                   {isGraded && (
                     <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="font-semibold text-blue-800">Grade</span>
+                        <span className="font-semibold text-blue-800">{t("grade_title")}</span>
                         <span className="text-2xl font-bold text-blue-600">
                           {userSubmission.score}/{assignment.maxScore}
                         </span>
                       </div>
                       {userSubmission.feedback && (
                         <div className="mt-3">
-                          <label className="font-medium text-blue-800">Feedback:</label>
+                          <label className="font-medium text-blue-800">{t("feedback")}</label>
                           <p className="mt-1 text-blue-700 whitespace-pre-wrap">
                             {userSubmission.feedback}
                           </p>
                         </div>
                       )}
                       <p className="text-sm text-blue-600 mt-2">
-                        Graded on {format(new Date(userSubmission.gradedAt!), "PPP 'at' p")}
+                        {t("graded_on", { date: format(new Date(userSubmission.gradedAt!), "PPP 'at' p") })}
                       </p>
                     </div>
                   )}

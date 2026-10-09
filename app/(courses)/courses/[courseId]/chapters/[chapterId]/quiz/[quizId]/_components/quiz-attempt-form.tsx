@@ -11,6 +11,7 @@ import { Progress } from "@/components/ui/progress";
 import { Clock, AlertTriangle, CheckCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import axios from "axios";
+import { useTranslations } from "next-intl";
 
 interface QuizAttemptFormProps {
   quiz: {
@@ -40,6 +41,7 @@ export const QuizAttemptForm = ({
   courseId,
   chapterId,
 }: QuizAttemptFormProps) => {
+  const t = useTranslations("course.quizzes");
   const router = useRouter();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -69,7 +71,7 @@ export const QuizAttemptForm = ({
         }
       );
 
-      toast.success("Quiz submitted successfully!");
+      toast.success(t("submit_success"));
       // After submission, ensure we return to the quiz page
       // without any retake query param so results are shown.
       router.replace(
@@ -77,7 +79,7 @@ export const QuizAttemptForm = ({
       );
     } catch (error: any) {
       console.error("Quiz submission error:", error);
-      toast.error(error.response?.data?.message || "Failed to submit quiz");
+      toast.error(error.response?.data?.message || t("submit_failed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -89,6 +91,7 @@ export const QuizAttemptForm = ({
     courseId,
     chapterId,
     router,
+    t,
   ]);
 
   // Timer effect
@@ -157,22 +160,22 @@ export const QuizAttemptForm = ({
           <div className="flex items-center gap-2 mb-4">
             <Clock className="h-5 w-5 text-blue-600" />
             <span className="font-semibold text-blue-800">
-              Quiz Instructions
+              {t("instructions_title")}
             </span>
           </div>
           <ul className="space-y-2 text-blue-700 mb-6">
-            <li>• You have {quiz.timeline} minutes to complete this quiz</li>
-            <li>• There are {quiz.questions.length} questions in total</li>
+            <li>• {t("rule_1", { count: quiz.timeline })}</li>
+            <li>• {t("rule_2", { count: quiz.questions.length })}</li>
             <li>
-              • You can navigate between questions using the navigation buttons
+              • {t("rule_3")}
             </li>
-            <li>• Make sure to answer all questions before submitting</li>
-            <li>• The quiz will auto-submit when time runs out</li>
+            <li>• {t("rule_4")}</li>
+            <li>• {t("rule_5")}</li>
           </ul>
 
           <div className="flex justify-center">
             <Button onClick={startQuiz} size="lg" className="px-8">
-              Start Quiz
+              {t("start_quiz_btn")}
             </Button>
           </div>
         </div>
@@ -204,7 +207,7 @@ export const QuizAttemptForm = ({
 
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-600">
-              Progress: {getAnsweredCount()}/{quiz.questions.length}
+              {t("progress_label", { answered: getAnsweredCount(), total: quiz.questions.length })}
             </span>
           </div>
         </div>
@@ -216,7 +219,7 @@ export const QuizAttemptForm = ({
             getAnsweredCount() === quiz.questions.length ? "default" : "outline"
           }
         >
-          {isSubmitting ? "Submitting..." : "Submit Quiz"}
+          {isSubmitting ? t("submitting") : t("submit_quiz")}
         </Button>
       </div>
 
@@ -224,7 +227,7 @@ export const QuizAttemptForm = ({
       <div className="space-y-2">
         <Progress value={getProgressPercentage()} className="h-2" />
         <p className="text-sm text-gray-600 text-center">
-          {Math.round(getProgressPercentage())}% Complete
+          {t("complete_percent", { percent: Math.round(getProgressPercentage()) })}
         </p>
       </div>
 
@@ -254,7 +257,7 @@ export const QuizAttemptForm = ({
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <span>
-              Question {currentQuestion + 1} of {quiz.questions.length}
+              {t("question_of", { current: currentQuestion + 1, total: quiz.questions.length })}
             </span>
             {answers[currentQuestionData.id] && (
               <CheckCircle className="h-5 w-5 text-green-600" />
@@ -302,7 +305,7 @@ export const QuizAttemptForm = ({
                 onChange={(e) =>
                   handleAnswerChange(currentQuestionData.id, e.target.value)
                 }
-                placeholder="Enter your answer..."
+                placeholder={t("enter_answer_placeholder")}
                 className="w-full"
               />
             )}
@@ -315,14 +318,14 @@ export const QuizAttemptForm = ({
               onClick={prevQuestion}
               disabled={currentQuestion === 0}
             >
-              Previous
+              {t("previous")}
             </Button>
 
             <Button
               onClick={nextQuestion}
               disabled={currentQuestion === quiz.questions.length - 1}
             >
-              Next
+              {t("next")}
             </Button>
           </div>
         </CardContent>
@@ -334,7 +337,7 @@ export const QuizAttemptForm = ({
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-yellow-600" />
             <span className="font-medium text-yellow-800">
-              {quiz.questions.length - getAnsweredCount()} questions remaining
+              {t("questions_remaining", { count: quiz.questions.length - getAnsweredCount() })}
             </span>
           </div>
         </div>

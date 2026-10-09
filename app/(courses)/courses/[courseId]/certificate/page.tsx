@@ -23,12 +23,14 @@ import { format } from "date-fns";
 import Image from "next/image";
 import { StudentCertificateDownloadButton } from "@/components/certificates/student-certificate-download-button";
 import { StudentCertificatePreview } from "@/components/certificates/student-certificate-preview";
+import { getTranslations } from "next-intl/server";
 
 const CourseCertificatePage = async ({
   params,
 }: {
   params: { courseId: string };
 }) => {
+  const t = await getTranslations("course.certificate_page");
   const user = await currentUser();
 
   if (!user?.id) {
@@ -206,7 +208,7 @@ const CourseCertificatePage = async ({
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Trophy className="h-7 w-7 text-yellow-600" />
-            Course Certificate
+            {t("title")}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             {course?.title}
@@ -219,10 +221,10 @@ const CourseCertificatePage = async ({
             <CardHeader className="bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-yellow-950/20 dark:to-amber-950/20">
               <div className="flex items-center gap-2">
                 <Trophy className="h-6 w-6 text-yellow-600" />
-                <CardTitle>Congratulations! 🎉</CardTitle>
+                <CardTitle>{t("congratulations")}</CardTitle>
               </div>
               <CardDescription>
-                You&apos;ve earned your certificate for completing this course
+                {t("earned_desc")}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-6 space-y-6">
@@ -236,7 +238,7 @@ const CourseCertificatePage = async ({
               {/* Certificate Details */}
               <div className="grid gap-3 text-sm">
                 <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-lg">
-                  <span className="text-muted-foreground">Issue Date:</span>
+                  <span className="text-muted-foreground">{t("issue_date")}</span>
                   <span className="font-medium">
                     {format(new Date(existingCertificate.issueDate), "PPP")}
                   </span>
@@ -244,7 +246,7 @@ const CourseCertificatePage = async ({
 
                 {existingCertificate.grade && (
                   <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-lg">
-                    <span className="text-muted-foreground">Grade:</span>
+                    <span className="text-muted-foreground">{t("grade")}</span>
                     <Badge variant="default">{existingCertificate.grade}</Badge>
                   </div>
                 )}
@@ -252,7 +254,7 @@ const CourseCertificatePage = async ({
                 {existingCertificate.verificationCode && (
                   <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-lg">
                     <span className="text-muted-foreground">
-                      Verification Code:
+                      {t("verification_code")}
                     </span>
                     <code className="text-xs bg-slate-200 dark:bg-slate-800 px-3 py-1 rounded">
                       {existingCertificate.verificationCode}
@@ -275,16 +277,16 @@ const CourseCertificatePage = async ({
           <>
             <Card>
               <CardHeader>
-                <CardTitle>Certificate Requirements</CardTitle>
+                <CardTitle>{t("requirements_title")}</CardTitle>
                 <CardDescription>
-                  Complete the following requirements to earn your certificate
+                  {t("requirements_desc")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 {/* Overall Progress */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium">Overall Course Progress</span>
+                    <span className="font-medium">{t("overall_progress")}</span>
                     <span className="text-muted-foreground">
                       {overallProgress.toFixed(0)}%
                     </span>
@@ -305,12 +307,11 @@ const CourseCertificatePage = async ({
                       <div className="flex-1">
                         <p className="font-medium text-sm">
                           {requiresAllChapters
-                            ? "Complete all chapters"
-                            : "Chapter Progress"}
+                            ? t("complete_all_chapters")
+                            : t("chapter_progress")}
                         </p>
                         <p className="text-xs text-muted-foreground mt-1">
-                          {completedChapters} of {totalChapters} chapters
-                          completed
+                          {t("chapters_completed_stat", { completed: completedChapters, total: totalChapters })}
                         </p>
                         <Progress
                           value={(completedChapters / totalChapters) * 100}
@@ -329,9 +330,9 @@ const CourseCertificatePage = async ({
                         <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
                       )}
                       <div className="flex-1">
-                        <p className="font-medium text-sm">Pass all quizzes</p>
+                        <p className="font-medium text-sm">{t("pass_all_quizzes")}</p>
                         <p className="text-xs text-muted-foreground mt-1">
-                          {passedQuizzes} of {totalQuizzes} quizzes passed
+                          {t("quizzes_passed_stat", { passed: passedQuizzes, total: totalQuizzes })}
                         </p>
                         <Progress
                           value={(passedQuizzes / totalQuizzes) * 100}
@@ -351,11 +352,10 @@ const CourseCertificatePage = async ({
                       )}
                       <div className="flex-1">
                         <p className="font-medium text-sm">
-                          Submit all assignments
+                          {t("submit_all_assignments")}
                         </p>
                         <p className="text-xs text-muted-foreground mt-1">
-                          {submittedAssignments} of {totalAssignments}{" "}
-                          assignments submitted
+                          {t("assignments_submitted_stat", { submitted: submittedAssignments, total: totalAssignments })}
                         </p>
                         <Progress
                           value={
@@ -374,22 +374,21 @@ const CourseCertificatePage = async ({
                     <div className="flex items-center gap-2 text-green-800 dark:text-green-400">
                       <CheckCircle className="h-5 w-5" />
                       <p className="font-medium">
-                        You&apos;ve met all requirements!
+                        {t("met_all_requirements")}
                       </p>
                     </div>
                     <p className="text-sm text-green-700 dark:text-green-500 mt-1">
-                      Your certificate will be issued by the instructor soon.
+                      {t("certificate_soon")}
                     </p>
                   </div>
                 ) : (
                   <div className="p-4 bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900 rounded-lg">
                     <div className="flex items-center gap-2 text-blue-800 dark:text-blue-400">
                       <AlertCircle className="h-5 w-5" />
-                      <p className="font-medium">Keep going!</p>
+                      <p className="font-medium">{t("keep_going")}</p>
                     </div>
                     <p className="text-sm text-blue-700 dark:text-blue-500 mt-1">
-                      Complete the remaining requirements to earn your
-                      certificate.
+                      {t("complete_remaining")}
                     </p>
                   </div>
                 )}

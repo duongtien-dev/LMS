@@ -7,12 +7,14 @@ import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { Calendar, CheckCircle2, Clock, FileText, XCircle } from "lucide-react";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 const StudentAssignmentsPage = async ({
   params
 }: {
   params: { courseId: string }
 }) => {
+  const t = await getTranslations("course.assignments");
   const user = await currentUser();
   const userId = user?.id;
 
@@ -97,7 +99,7 @@ const StudentAssignmentsPage = async ({
   return (
     <div className="p-6">
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold">Assignments</h1>
+        <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="text-sm text-muted-foreground mt-1">
           {course.title}
         </p>
@@ -107,18 +109,18 @@ const StudentAssignmentsPage = async ({
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("total")}</CardTitle>
             <FileText className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalAssignments}</div>
-            <p className="text-xs text-muted-foreground">Assignments</p>
+            <p className="text-xs text-muted-foreground">{t("assignments_label")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Submitted</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("submitted")}</CardTitle>
             <CheckCircle2 className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
@@ -134,7 +136,7 @@ const StudentAssignmentsPage = async ({
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Graded</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("graded")}</CardTitle>
             <CheckCircle2 className="h-4 w-4 text-blue-600" />
           </CardHeader>
           <CardContent>
@@ -150,12 +152,12 @@ const StudentAssignmentsPage = async ({
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Overdue</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("overdue")}</CardTitle>
             <XCircle className="h-4 w-4 text-red-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{overdueCount}</div>
-            <p className="text-xs text-muted-foreground">Not submitted</p>
+            <p className="text-xs text-muted-foreground">{t("not_submitted")}</p>
           </CardContent>
         </Card>
       </div>
@@ -167,9 +169,9 @@ const StudentAssignmentsPage = async ({
             <CardContent className="flex items-center justify-center py-12">
               <div className="text-center">
                 <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">No assignments yet</h3>
+                <h3 className="text-lg font-semibold mb-2">{t("no_assignments")}</h3>
                 <p className="text-sm text-muted-foreground">
-                  Your instructor hasn&apos;t created any assignments for this course yet.
+                  {t("no_assignments_desc")}
                 </p>
               </div>
             </CardContent>
@@ -188,7 +190,7 @@ const StudentAssignmentsPage = async ({
                       <CardTitle className="text-lg">{assignment.title}</CardTitle>
                       <CardDescription className="mt-1">
                         {assignment.chapter && (
-                          <span className="mr-2">Chapter: {assignment.chapter.title}</span>
+                          <span className="mr-2">{t("chapter_label", { title: assignment.chapter.title })}</span>
                         )}
                       </CardDescription>
                     </div>
@@ -197,21 +199,21 @@ const StudentAssignmentsPage = async ({
                         <>
                           {submission.gradedAt ? (
                             <Badge className="bg-blue-500">
-                              Graded: {submission.score}/{assignment.maxScore}
+                              {t("graded")}: {submission.score}/{assignment.maxScore}
                             </Badge>
                           ) : (
-                            <Badge className="bg-green-500">Submitted</Badge>
+                            <Badge className="bg-green-500">{t("submitted")}</Badge>
                           )}
                           {submission.isLate && (
-                            <Badge variant="destructive">Late</Badge>
+                            <Badge variant="destructive">{t("late")}</Badge>
                           )}
                         </>
                       ) : (
                         <>
                           {isOverdue ? (
-                            <Badge variant="destructive">Overdue</Badge>
+                            <Badge variant="destructive">{t("overdue")}</Badge>
                           ) : (
-                            <Badge variant="secondary">Not Submitted</Badge>
+                            <Badge variant="secondary">{t("not_submitted")}</Badge>
                           )}
                         </>
                       )}
@@ -223,23 +225,23 @@ const StudentAssignmentsPage = async ({
                     <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
-                        <span>Due: {format(new Date(assignment.dueDate), "PPp")}</span>
+                        <span>{t("due", { date: format(new Date(assignment.dueDate), "PPp") })}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <Clock className="h-4 w-4" />
-                        <span>{assignment.maxScore} points</span>
+                        <span>{t("points", { count: assignment.maxScore })}</span>
                       </div>
                     </div>
                     <Link href={`/courses/${params.courseId}/assignments/${assignment.id}`}>
                       <Button size="sm">
-                        {submission?.gradedAt ? "View Result" : submission ? "View Submission" : "Submit"}
+                        {submission?.gradedAt ? t("view_result") : submission ? t("view_submission") : t("submit")}
                       </Button>
                     </Link>
                   </div>
 
                   {submission?.gradedAt && submission.feedback && (
                     <div className="mt-4 p-3 bg-muted rounded-lg">
-                      <p className="text-sm font-medium mb-1">Feedback:</p>
+                      <p className="text-sm font-medium mb-1">{t("feedback")}</p>
                       <p className="text-sm text-muted-foreground">{submission.feedback}</p>
                     </div>
                   )}

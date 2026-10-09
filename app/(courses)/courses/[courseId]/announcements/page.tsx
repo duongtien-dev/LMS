@@ -6,12 +6,14 @@ import { Bell, Calendar } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
+import { getTranslations } from "next-intl/server";
 
 const CourseAnnouncementsPage = async ({
   params
 }: {
   params: { courseId: string }
 }) => {
+  const t = await getTranslations("course.announcements");
   const session = await auth();
   const userId = session?.user?.id;
 
@@ -62,7 +64,7 @@ const CourseAnnouncementsPage = async ({
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Bell className="h-7 w-7" />
-            Announcements
+            {t("title")}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">{course?.title}</p>
         </div>
@@ -81,8 +83,8 @@ const CourseAnnouncementsPage = async ({
                     <div className="flex items-start justify-between">
                       <div className="space-y-1 flex-1">
                         <div className="flex items-center gap-2">
-                          <CardTitle className="text-base">Announcement</CardTitle>
-                          {isToday && <Badge variant="default">New</Badge>}
+                          <CardTitle className="text-base">{t("announcement_card")}</CardTitle>
+                          {isToday && <Badge variant="default">{t("new_badge")}</Badge>}
                         </div>
                         <CardDescription className="flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
@@ -96,7 +98,7 @@ const CourseAnnouncementsPage = async ({
                       {announcement.content}
                     </p>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <span>Posted on {format(new Date(announcement.createdAt), 'PPP')}</span>
+                      <span>{t("posted_on", { date: format(new Date(announcement.createdAt), 'PPP') })}</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -108,10 +110,10 @@ const CourseAnnouncementsPage = async ({
             <CardContent className="flex flex-col items-center justify-center py-16">
               <Bell className="h-16 w-16 text-slate-300 dark:text-slate-700 mb-4" />
               <p className="text-lg font-medium text-slate-600 dark:text-slate-400 mb-2">
-                No announcements yet
+                {t("no_announcements")}
               </p>
               <p className="text-sm text-slate-500 dark:text-slate-500">
-                Check back later for course updates and announcements
+                {t("no_announcements_desc")}
               </p>
             </CardContent>
           </Card>

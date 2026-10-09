@@ -8,6 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Send, Users } from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 interface LiveSessionPlayerProps {
   liveSession: any;
@@ -20,6 +21,7 @@ export const LiveSessionPlayer = ({
   userId,
   userName
 }: LiveSessionPlayerProps) => {
+  const t = useTranslations("course.live");
   const [messages, setMessages] = useState(liveSession.chatMessages || []);
   const [newMessage, setNewMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -63,7 +65,7 @@ export const LiveSessionPlayer = ({
       setMessages([...messages, response.data]);
       setNewMessage("");
     } catch (error) {
-      toast.error("Failed to send message");
+      toast.error(t("failed_send"));
     } finally {
       setIsSubmitting(false);
     }
@@ -78,11 +80,11 @@ export const LiveSessionPlayer = ({
             <div>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 bg-white rounded-full animate-pulse" />
-                <span className="text-sm font-semibold uppercase">Live</span>
+                <span className="text-sm font-semibold uppercase">{t("title")}</span>
               </div>
               <h1 className="text-2xl font-bold mt-1">{liveSession.title}</h1>
               <p className="text-sm opacity-90">
-                Instructor: {liveSession.teacher.name}
+                {t("instructor", { name: liveSession.teacher.name })}
               </p>
             </div>
             <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
@@ -106,7 +108,7 @@ export const LiveSessionPlayer = ({
             />
           ) : (
             <div className="text-white text-center">
-              <p className="text-xl">Connecting to live stream...</p>
+              <p className="text-xl">{t("connecting")}</p>
             </div>
           )}
         </div>
@@ -114,7 +116,7 @@ export const LiveSessionPlayer = ({
         {/* Chat Section */}
         <div className="w-full lg:w-96 bg-white border-l flex flex-col">
           <div className="p-4 border-b">
-            <h2 className="font-semibold text-lg">Live Chat</h2>
+            <h2 className="font-semibold text-lg">{t("live_chat")}</h2>
           </div>
           
           <ScrollArea className="flex-1 p-4" ref={scrollRef}>
@@ -150,7 +152,7 @@ export const LiveSessionPlayer = ({
               <Input
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
-                placeholder="Type a message..."
+                placeholder={t("type_message")}
                 disabled={isSubmitting}
                 className="flex-1"
               />

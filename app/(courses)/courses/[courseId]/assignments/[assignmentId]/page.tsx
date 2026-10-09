@@ -7,12 +7,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
+import { getTranslations } from "next-intl/server";
 
 const StudentAssignmentPage = async ({
   params
 }: {
   params: { courseId: string; assignmentId: string }
 }) => {
+  const t = await getTranslations("course.assignments");
   const user = await currentUser();
   const userId = user?.id;
 
@@ -113,7 +115,7 @@ const StudentAssignmentPage = async ({
         <Link href={`/courses/${params.courseId}/overview`}>
           <Button variant="ghost" size="sm">
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Course
+            {t("back_to_course")}
           </Button>
         </Link>
       </div>
@@ -126,12 +128,12 @@ const StudentAssignmentPage = async ({
               <p className="text-sm text-muted-foreground mt-1">
                 {course.title}
                 {assignment.chapter && (
-                  <> • Chapter: {assignment.chapter.title}</>
+                  <> • {t("chapter_label", { title: assignment.chapter.title })}</>
                 )}
               </p>
             </div>
             <Badge variant={isPastDue ? "destructive" : "default"}>
-              {isPastDue ? "Overdue" : "Open"}
+              {isPastDue ? t("overdue") : t("open")}
             </Badge>
           </div>
         </div>
@@ -139,24 +141,24 @@ const StudentAssignmentPage = async ({
         <div className="mb-6 p-4 bg-muted/50 rounded-lg">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div>
-              <p className="text-muted-foreground">Due Date</p>
+              <p className="text-muted-foreground">{t("due_date")}</p>
               <p className="font-medium">
                 {format(new Date(assignment.dueDate), "PPp")}
               </p>
             </div>
             <div>
-              <p className="text-muted-foreground">Max Score</p>
-              <p className="font-medium">{assignment.maxScore} points</p>
+              <p className="text-muted-foreground">{t("max_score")}</p>
+              <p className="font-medium">{t("points", { count: assignment.maxScore })}</p>
             </div>
             <div>
-              <p className="text-muted-foreground">Instructor</p>
+              <p className="text-muted-foreground">{t("instructor")}</p>
               <p className="font-medium">{assignment.teacher.name}</p>
             </div>
           </div>
 
           {assignment.description && (
             <div className="mt-4 pt-4 border-t">
-              <p className="text-muted-foreground text-sm mb-2">Instructions</p>
+              <p className="text-muted-foreground text-sm mb-2">{t("instructions")}</p>
               <p className="text-sm whitespace-pre-wrap">{assignment.description}</p>
             </div>
           )}
@@ -165,7 +167,7 @@ const StudentAssignmentPage = async ({
             <div className="mt-4 pt-4 border-t">
               <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
                 <p className="text-sm text-destructive font-medium">
-                  This assignment is overdue and late submissions are not allowed.
+                  {t("overdue_no_late")}
                 </p>
               </div>
             </div>
@@ -175,7 +177,7 @@ const StudentAssignmentPage = async ({
             <div className="mt-4 pt-4 border-t">
               <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4">
                 <p className="text-sm text-yellow-700 dark:text-yellow-400 font-medium">
-                  ⚠️ Late Submission: {assignment.latePenalty}% penalty per day will be applied.
+                  {t("late_penalty_warning", { penalty: assignment.latePenalty })}
                 </p>
               </div>
             </div>

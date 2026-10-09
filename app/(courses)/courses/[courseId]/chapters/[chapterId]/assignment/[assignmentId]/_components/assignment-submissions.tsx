@@ -11,6 +11,7 @@ import { FileText, Download, Eye, MessageSquare, Award, Calendar } from "lucide-
 import { format } from "date-fns";
 import toast from "react-hot-toast";
 import axios from "axios";
+import { useTranslations } from "next-intl";
 
 interface AssignmentSubmissionsProps {
   assignment: {
@@ -49,6 +50,7 @@ export const AssignmentSubmissions = ({
   courseId,
   chapterId,
 }: AssignmentSubmissionsProps) => {
+  const t = useTranslations("course.assignments");
   const [selectedSubmission, setSelectedSubmission] = useState<any>(null);
   const [gradeScore, setGradeScore] = useState("");
   const [gradeFeedback, setGradeFeedback] = useState("");
@@ -58,7 +60,7 @@ export const AssignmentSubmissions = ({
     const score = parseInt(gradeScore);
     
     if (isNaN(score) || score < 0 || score > assignment.maxScore) {
-      toast.error(`Score must be between 0 and ${assignment.maxScore}`);
+      toast.error(t("score_range_toast", { max: assignment.maxScore }));
       return;
     }
 
@@ -74,11 +76,11 @@ export const AssignmentSubmissions = ({
         }
       );
       
-      toast.success("Assignment graded successfully!");
+      toast.success(t("grade_success_toast"));
       window.location.reload(); // Refresh to show updated data
     } catch (error: any) {
       console.error("Grading error:", error);
-      toast.error(error.response?.data?.message || "Failed to grade assignment");
+      toast.error(error.response?.data?.message || t("grade_failed_toast"));
     } finally {
       setIsGrading(false);
     }
@@ -92,16 +94,16 @@ export const AssignmentSubmissions = ({
 
   const getStatusBadge = (status: string, isLate: boolean) => {
     if (status === "graded") {
-      return <Badge variant="default">Graded</Badge>;
+      return <Badge variant="default">{t("graded")}</Badge>;
     } else if (status === "submitted") {
       return (
         <div className="flex gap-2">
-          <Badge variant="secondary">Submitted</Badge>
-          {isLate && <Badge variant="destructive">Late</Badge>}
+          <Badge variant="secondary">{t("submitted")}</Badge>
+          {isLate && <Badge variant="destructive">{t("late")}</Badge>}
         </div>
       );
     }
-    return <Badge variant="outline">Pending</Badge>;
+    return <Badge variant="outline">{t("not_submitted")}</Badge>;
   };
 
   const renderSubmissionContent = (submission: any) => {
@@ -116,7 +118,7 @@ export const AssignmentSubmissions = ({
               rel="noopener noreferrer"
               className="text-blue-600 hover:text-blue-800 underline"
             >
-              {submission.fileName || "Download File"}
+              {submission.fileName || t("download_submission")}
             </a>
           </div>
         );
@@ -153,10 +155,10 @@ export const AssignmentSubmissions = ({
         <CardTitle className="flex items-center justify-between">
           <span className="flex items-center gap-2">
             <Award className="h-5 w-5" />
-            Student Submissions
+            {t("submissions_count", { count: submissions.length })}
           </span>
           <Badge variant="outline">
-            {submissions.length} submission{submissions.length !== 1 ? "s" : ""}
+            {t("submissions_count", { count: submissions.length })}
           </Badge>
         </CardTitle>
       </CardHeader>
@@ -164,7 +166,7 @@ export const AssignmentSubmissions = ({
         {submissions.length === 0 ? (
           <div className="text-center py-8 text-gray-500">
             <FileText className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-            <p>No submissions yet</p>
+            <p>{t("no_assignments")}</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -176,7 +178,7 @@ export const AssignmentSubmissions = ({
                 <div className="flex items-start justify-between mb-3">
                   <div>
                     <h4 className="font-semibold text-gray-900">
-                      {submission.student.name || "Unknown Student"}
+                      {submission.student.name || t("unknown_student")}
                     </h4>
                     <p className="text-sm text-gray-600">{submission.student.email}</p>
                   </div>
@@ -188,13 +190,13 @@ export const AssignmentSubmissions = ({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <label className="text-sm font-medium text-gray-700">Submitted:</label>
+                    <label className="text-sm font-medium text-gray-700">{t("submitted")}:</label>
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <Calendar className="h-4 w-4" />
                       {format(new Date(submission.submittedAt), "PPP 'at' p")}
                       {submission.isLate && (
                         <span className="text-red-600">
-                          ({submission.daysLate} day{submission.daysLate !== 1 ? "s" : ""} late)
+                          ({t("late_by_days", { days: submission.daysLate })})
                         </span>
                       )}
                     </div>
@@ -202,7 +204,7 @@ export const AssignmentSubmissions = ({
                   
                   {submission.status === "graded" && (
                     <div>
-                      <label className="text-sm font-medium text-gray-700">Score:</label>
+                      <label className="text-sm font-medium text-gray-700">{t("grade_title")}:</label>
                       <div className="text-lg font-bold text-green-600">
                         {submission.score}/{assignment.maxScore}
                       </div>
@@ -212,7 +214,7 @@ export const AssignmentSubmissions = ({
 
                 <div className="mb-4">
                   <label className="text-sm font-medium text-gray-700 block mb-2">
-                    Submission Content:
+                    {t("submitted_text")}
                   </label>
                   {renderSubmissionContent(submission)}
                 </div>
@@ -220,7 +222,7 @@ export const AssignmentSubmissions = ({
                 {submission.feedback && (
                   <div className="mb-4 p-3 bg-blue-50 rounded border border-blue-200">
                     <label className="text-sm font-medium text-blue-800 block mb-1">
-                      Feedback:
+                      {t("feedback")}
                     </label>
                     <p className="text-blue-700 whitespace-pre-wrap text-sm">
                       {submission.feedback}
@@ -237,20 +239,20 @@ export const AssignmentSubmissions = ({
                         onClick={() => openGradingDialog(submission)}
                       >
                         <MessageSquare className="h-4 w-4 mr-2" />
-                        {submission.status === "graded" ? "Update Grade" : "Grade Assignment"}
+                        {submission.status === "graded" ? t("update_grade") : t("grade_assignment")}
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-2xl">
                       <DialogHeader>
                         <DialogTitle>
-                          Grade Assignment - {submission.student.name}
+                          {t("grade_assignment_modal", { name: submission.student.name || t("unknown_student") })}
                         </DialogTitle>
                       </DialogHeader>
                       
                       <div className="space-y-6">
                         {/* Submission Preview */}
                         <div>
-                          <h4 className="font-medium mb-2">Student Submission:</h4>
+                          <h4 className="font-medium mb-2">{t("student_submission_preview")}</h4>
                           <div className="p-3 bg-gray-50 rounded border">
                             {renderSubmissionContent(submission)}
                           </div>
@@ -260,7 +262,7 @@ export const AssignmentSubmissions = ({
                         <div className="space-y-4">
                           <div>
                             <label htmlFor="score" className="block text-sm font-medium text-gray-700 mb-2">
-                              Score (out of {assignment.maxScore})
+                              {t("score_out_of", { max: assignment.maxScore })}
                             </label>
                             <Input
                               id="score"
@@ -269,19 +271,19 @@ export const AssignmentSubmissions = ({
                               max={assignment.maxScore}
                               value={gradeScore}
                               onChange={(e) => setGradeScore(e.target.value)}
-                              placeholder="Enter score"
+                              placeholder={t("enter_score")}
                             />
                           </div>
                           
                           <div>
                             <label htmlFor="feedback" className="block text-sm font-medium text-gray-700 mb-2">
-                              Feedback (Optional)
+                              {t("feedback_optional")}
                             </label>
                             <Textarea
                               id="feedback"
                               value={gradeFeedback}
                               onChange={(e) => setGradeFeedback(e.target.value)}
-                              placeholder="Provide feedback to the student..."
+                              placeholder={t("feedback_placeholder")}
                               className="min-h-[100px]"
                             />
                           </div>
@@ -293,7 +295,7 @@ export const AssignmentSubmissions = ({
                             onClick={() => handleGradeSubmission(submission.id)}
                             disabled={isGrading || !gradeScore}
                           >
-                            {isGrading ? "Saving..." : "Save Grade"}
+                            {isGrading ? t("saving") : t("save_grade")}
                           </Button>
                         </div>
                       </div>

@@ -3,6 +3,7 @@ import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { checkPurchase } from "@/actions/Courses/get-purchase";
 import { StudentFinalExam } from "./_components/student-final-exam";
+import { getTranslations } from "next-intl/server";
 
 interface FinalExamPageProps {
   params: {
@@ -12,6 +13,7 @@ interface FinalExamPageProps {
 }
 
 const FinalExamPage = async ({ params, searchParams }: FinalExamPageProps) => {
+  const t = await getTranslations("course.final_exam");
   const user = await currentUser();
 
   if (!user?.id) {
@@ -97,10 +99,9 @@ const FinalExamPage = async ({ params, searchParams }: FinalExamPageProps) => {
   if (!finalExam) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-6">
-        <h1 className="text-2xl font-bold mb-4">Final Exam Not Available</h1>
+        <h1 className="text-2xl font-bold mb-4">{t("not_available_title")}</h1>
         <p className="text-gray-600 text-center max-w-md">
-          The final exam for this course is not yet available. Please contact
-          your instructor for more information.
+          {t("not_available_desc")}
         </p>
       </div>
     );
@@ -116,9 +117,6 @@ const FinalExamPage = async ({ params, searchParams }: FinalExamPageProps) => {
           finalExamId: finalExam.id,
         },
       });
-
-  // These variables are not needed for StudentFinalExam component
-  // but we keep allChaptersCompleted for the component prop
 
   return (
     <div className="min-h-screen bg-gray-50">

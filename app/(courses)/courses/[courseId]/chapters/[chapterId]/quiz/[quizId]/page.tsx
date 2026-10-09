@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { QuizAttemptForm } from "./_components/quiz-attempt-form";
+import { getTranslations } from "next-intl/server";
 
 interface QuizPageProps {
   params: {
@@ -24,6 +25,7 @@ interface QuizPageProps {
 }
 
 const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
+  const t = await getTranslations("course.quizzes");
   const user = await currentUser();
 
   if (!user?.id) {
@@ -107,7 +109,7 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
           >
             <Button variant="ghost" size="sm" className="mb-4">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Chapter
+              {t("back_to_chapter")}
             </Button>
           </Link>
 
@@ -131,7 +133,7 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
                 <Badge
                   variant={scorePercentage >= 70 ? "default" : "secondary"}
                 >
-                  {scorePercentage >= 70 ? "Passed" : "Attempted"}
+                  {scorePercentage >= 70 ? t("passed") : t("attempted")}
                 </Badge>
               )}
             </div>
@@ -141,17 +143,17 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
               <div className="flex items-center gap-2 text-sm">
                 <Clock className="h-4 w-4 text-blue-600" />
                 <div>
-                  <p className="font-medium">Time Limit</p>
-                  <p className="text-gray-600">{quiz.timeline} minutes</p>
+                  <p className="font-medium">{t("time_limit")}</p>
+                  <p className="text-gray-600">{t("minutes_count", { count: quiz.timeline })}</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 text-sm">
                 <HelpCircle className="h-4 w-4 text-green-600" />
                 <div>
-                  <p className="font-medium">Questions</p>
+                  <p className="font-medium">{t("questions")}</p>
                   <p className="text-gray-600">
-                    {quiz.questions.length} questions
+                    {t("questions_count", { count: quiz.questions.length })}
                   </p>
                 </div>
               </div>
@@ -160,7 +162,7 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
                 <div className="flex items-center gap-2 text-sm">
                   <CheckCircle2 className="h-4 w-4 text-purple-600" />
                   <div>
-                    <p className="font-medium">Your Score</p>
+                    <p className="font-medium">{t("your_score")}</p>
                     <p className="text-gray-600">
                       {userAttempt.score}/{quiz.questions.length} (
                       {scorePercentage}%)
@@ -173,7 +175,7 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
             {/* Quiz Description */}
             {quiz.description && (
               <div className="prose max-w-none">
-                <h3 className="text-lg font-semibold mb-3">Instructions</h3>
+                <h3 className="text-lg font-semibold mb-3">{t("instructions")}</h3>
                 <div className="whitespace-pre-wrap text-gray-700">
                   {quiz.description}
                 </div>
@@ -187,7 +189,7 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <HelpCircle className="h-5 w-5" />
-              {hasAttempted ? "Quiz Results" : "Take Quiz"}
+              {hasAttempted ? t("quiz_results") : t("take_quiz")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -214,12 +216,12 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
                           : "text-yellow-800"
                       }`}
                     >
-                      Quiz {scorePercentage >= 70 ? "Passed" : "Completed"}
+                      {scorePercentage >= 70 ? t("quiz_passed") : t("quiz_completed")}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                     <div>
-                      <p className="font-medium">Score:</p>
+                      <p className="font-medium">{t("score_label")}</p>
                       <p
                         className={
                           scorePercentage >= 70
@@ -227,12 +229,12 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
                             : "text-yellow-700"
                         }
                       >
-                        {userAttempt.score} out of {quiz.questions.length} (
+                        {userAttempt.score} / {quiz.questions.length} (
                         {scorePercentage}%)
                       </p>
                     </div>
                     <div>
-                      <p className="font-medium">Completed:</p>
+                      <p className="font-medium">{t("completed_label")}</p>
                       <p
                         className={
                           scorePercentage >= 70
@@ -244,7 +246,7 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
                       </p>
                     </div>
                     <div>
-                      <p className="font-medium">Status:</p>
+                      <p className="font-medium">{t("status_label")}</p>
                       <p
                         className={
                           scorePercentage >= 70
@@ -253,8 +255,8 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
                         }
                       >
                         {scorePercentage >= 70
-                          ? "Passing Grade"
-                          : "Below Passing Grade"}
+                          ? t("passing_grade")
+                          : t("below_passing_grade")}
                       </p>
                     </div>
                   </div>
@@ -264,14 +266,14 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
                 <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="text-blue-800 mb-3">
                     {scorePercentage < 70
-                      ? "You scored below the passing grade of 70%. You can retake the quiz to improve your score."
-                      : "You have passed this quiz. You can retake it anytime to practice or try for a better score."}
+                      ? t("retake_below_hint")
+                      : t("retake_passed_hint")}
                   </p>
                   <Link
                     href={`/courses/${params.courseId}/chapters/${params.chapterId}/quiz/${params.quizId}?retake=1`}
                   >
                     <Button className="bg-blue-600 hover:bg-blue-700">
-                      Retake Quiz
+                      {t("retake_quiz_btn")}
                     </Button>
                   </Link>
                 </div>
@@ -279,7 +281,7 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
                 {/* Question Review */}
                 <div>
                   <h3 className="text-lg font-semibold mb-4">
-                    Question Review
+                    {t("question_review")}
                   </h3>
                   <div className="space-y-4">
                     {quiz.questions.map((question, index) => {
@@ -297,12 +299,12 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
                         >
                           <div className="flex items-start justify-between mb-3">
                             <h4 className="font-medium">
-                              Question {index + 1}: {question.text}
+                              {t("question_num", { num: index + 1, text: question.text })}
                             </h4>
                             <Badge
                               variant={isCorrect ? "default" : "destructive"}
                             >
-                              {isCorrect ? "Correct" : "Incorrect"}
+                              {isCorrect ? t("correct") : t("incorrect")}
                             </Badge>
                           </div>
 
@@ -342,11 +344,11 @@ const QuizPage = async ({ params, searchParams }: QuizPageProps) => {
 
                           <div className="mt-3 text-sm text-gray-600">
                             <p>
-                              <strong>Your answer:</strong>{" "}
-                              {userAnswer || "No answer"}
+                              <strong>{t("your_answer")}</strong>{" "}
+                              {userAnswer || t("no_answer")}
                             </p>
                             <p>
-                              <strong>Correct answer:</strong> {question.answer}
+                              <strong>{t("correct_answer")}</strong> {question.answer}
                             </p>
                           </div>
                         </div>

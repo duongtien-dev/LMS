@@ -16,6 +16,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
+import { useTranslations } from "next-intl";
+
 interface CourseContent {
   chapters: Array<{
     id: string;
@@ -54,6 +56,7 @@ export const CourseHierarchy = ({
   content,
   isPurchased,
 }: CourseHierarchyProps) => {
+  const t = useTranslations("course.sidebar");
   const [expandedChapters, setExpandedChapters] = useState<Set<string>>(
     new Set(currentChapterId ? [currentChapterId] : [])
   );
@@ -86,9 +89,9 @@ export const CourseHierarchy = ({
   return (
     <div className="bg-white rounded-lg border">
       <div className="p-4 border-b">
-        <h3 className="font-semibold text-lg">Course Content</h3>
+        <h3 className="font-semibold text-lg">{t("course_content")}</h3>
         <p className="text-sm text-gray-600">
-          {content.chapters.length} chapters • Track your psrogress
+          {t("chapters_progress_desc", { count: content.chapters.length })}
         </p>
       </div>
 
