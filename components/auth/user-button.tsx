@@ -1,6 +1,7 @@
 "use client";
 import { FaUser } from "react-icons/fa";
-import { ExitIcon } from "@radix-ui/react-icons"
+import { ExitIcon } from "@radix-ui/react-icons";
+import { useTranslations } from "next-intl";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +17,7 @@ import { useCurrentUser } from "@/hooks/use-current-user";
 import { LogoutButton } from "@/components/auth/logout-button";
 
 export const UserButton = () => {
+  const t = useTranslations("common");
   const user = useCurrentUser();
 
   return (
@@ -32,7 +34,7 @@ export const UserButton = () => {
         <LogoutButton>
           <DropdownMenuItem>
             <ExitIcon className="h-4 w-4 mr-2" />
-            Logout
+            {t("logout")}
           </DropdownMenuItem>
         </LogoutButton>
       </DropdownMenuContent>

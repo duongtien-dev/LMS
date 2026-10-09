@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
 import {
@@ -30,11 +31,12 @@ const StudentLoginSchema = z.object({
 });
 
 export const StudentLoginForm = () => {
+  const t = useTranslations("auth");
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl");
   const urlError =
     searchParams.get("error") === "OAuthAccountNotLinked"
-      ? "Email already in use with different provider!"
+      ? t("messages.oauthEmailInUse")
       : "";
 
   const [error, setError] = useState<string | undefined>("");
@@ -59,8 +61,8 @@ export const StudentLoginForm = () => {
         });
 
         if (result?.error) {
-          setError("Invalid credentials!");
-          toast.error("Invalid credentials!");
+          setError(t("messages.invalidCredentials"));
+          toast.error(t("messages.invalidCredentials"));
           return;
         }
 
@@ -71,20 +73,20 @@ export const StudentLoginForm = () => {
           const data = await response.json();
 
           if (data.error || data.userType !== "STUDENT") {
-            setError("This account is not registered as a student!");
-            toast.error("This account is not registered as a student!");
+            setError(t("messages.notRegisteredStudent"));
+            toast.error(t("messages.notRegisteredStudent"));
             return;
           }
 
-          setSuccess("Login successful! Redirecting...");
-          toast.success("Login successful!");
+          setSuccess(t("messages.loginSuccess"));
+          toast.success(t("messages.loginSuccessToast"));
           setTimeout(() => {
             window.location.href = callbackUrl || DEFAULT_LOGIN_REDIRECT;
           }, 500);
         }
       } catch {
-        setError("Something went wrong!");
-        toast.error("Something went wrong!");
+        setError(t("messages.somethingWentWrong"));
+        toast.error(t("messages.somethingWentWrong"));
       }
     });
   };
@@ -92,20 +94,20 @@ export const StudentLoginForm = () => {
   return (
     <AuthFormLayout
       icon={GraduationCap}
-      title="Student Login"
-      subtitle="Access your courses and continue learning"
+      title={t("studentLogin.title")}
+      subtitle={t("studentLogin.subtitle")}
       bgGradient="from-blue-50 to-indigo-100"
       iconBg="bg-blue-500"
       footerLinks={[
         {
-          text: "Don't have an account?",
-          linkText: "Register as Student",
+          text: t("studentLogin.noAccount"),
+          linkText: t("studentLogin.registerLink"),
           href: "/auth/student/register",
           color: "text-blue-600 hover:text-blue-700",
         },
         {
-          text: "Are you a teacher?",
-          linkText: "Teacher Login",
+          text: t("studentLogin.isTeacher"),
+          linkText: t("studentLogin.teacherLoginLink"),
           href: "/auth/teacher/login",
           color: "text-purple-600 hover:text-purple-700",
         },
@@ -119,12 +121,12 @@ export const StudentLoginForm = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t("fields.email")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       disabled={isPending}
-                      placeholder="student@example.com"
+                      placeholder={t("fields.emailPlaceholder")}
                       type="email"
                       className="h-11"
                     />
@@ -138,7 +140,7 @@ export const StudentLoginForm = () => {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t("fields.password")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
@@ -163,7 +165,7 @@ export const StudentLoginForm = () => {
             className="w-full h-11 bg-blue-600 hover:bg-blue-700"
             size="lg"
           >
-            {isPending ? "Signing in..." : "Sign In as Student"}
+            {isPending ? t("studentLogin.submitting") : t("studentLogin.submit")}
           </Button>
         </form>
       </Form>

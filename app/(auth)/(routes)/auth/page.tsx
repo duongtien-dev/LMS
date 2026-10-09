@@ -2,17 +2,25 @@
 
 import Link from "next/link";
 import { GraduationCap, BookOpen } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { LanguageToggle } from "@/components/language-toggle";
 
 const AuthSelectionPage = () => {
+  const t = useTranslations("auth.selection");
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4 relative">
+      <div className="absolute top-4 right-4 z-20">
+        <LanguageToggle />
+      </div>
+
       <div className="w-full max-w-5xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-black mb-4">
-            Welcome to LMS Platform
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            {t("title")}
           </h1>
-          <p className="text-xl text-purple-500">Choose your role to continue</p>
+          <p className="text-xl text-purple-300">{t("subtitle")}</p>
         </div>
 
         {/* Cards Container */}
@@ -29,29 +37,28 @@ const AuthSelectionPage = () => {
               </div>
 
               <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                I&apos;m a Student
+                {t("studentTitle")}
               </h2>
               <p className="text-gray-600 mb-6">
-                Access your courses, complete assignments, and track your
-                learning progress.
+                {t("studentDesc")}
               </p>
 
               <div className="space-y-3 mb-6">
                 <div className="flex items-center text-sm text-gray-700">
                   <div className="w-2 h-2 bg-blue-500 rounded-full mr-3" />
-                  <span>Browse and enroll in courses</span>
+                  <span>{t("studentFeature1")}</span>
                 </div>
                 <div className="flex items-center text-sm text-gray-700">
                   <div className="w-2 h-2 bg-blue-500 rounded-full mr-3" />
-                  <span>Track your learning progress</span>
+                  <span>{t("studentFeature2")}</span>
                 </div>
                 <div className="flex items-center text-sm text-gray-700">
                   <div className="w-2 h-2 bg-blue-500 rounded-full mr-3" />
-                  <span>Complete quizzes and earn certificates</span>
+                  <span>{t("studentFeature3")}</span>
                 </div>
                 <div className="flex items-center text-sm text-gray-700">
                   <div className="w-2 h-2 bg-blue-500 rounded-full mr-3" />
-                  <span>Join live classes</span>
+                  <span>{t("studentFeature4")}</span>
                 </div>
               </div>
 
@@ -60,13 +67,13 @@ const AuthSelectionPage = () => {
                   href="/auth/student/login"
                   className="flex-1 bg-blue-500 text-white text-center py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors"
                 >
-                  Sign In
+                  {t("signIn")}
                 </Link>
                 <Link
                   href="/auth/student/register"
                   className="flex-1 border-2 border-blue-500 text-blue-500 text-center py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
                 >
-                  Register
+                  {t("register")}
                 </Link>
               </div>
             </div>
@@ -84,29 +91,28 @@ const AuthSelectionPage = () => {
               </div>
 
               <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                I&apos;m a Teacher
+                {t("teacherTitle")}
               </h2>
               <p className="text-gray-600 mb-6">
-                Create and manage courses, engage with students, and track their
-                progress.
+                {t("teacherDesc")}
               </p>
 
               <div className="space-y-3 mb-6">
                 <div className="flex items-center text-sm text-gray-700">
                   <div className="w-2 h-2 bg-purple-500 rounded-full mr-3" />
-                  <span>Create and publish courses</span>
+                  <span>{t("teacherFeature1")}</span>
                 </div>
                 <div className="flex items-center text-sm text-gray-700">
                   <div className="w-2 h-2 bg-purple-500 rounded-full mr-3" />
-                  <span>Manage course content and materials</span>
+                  <span>{t("teacherFeature2")}</span>
                 </div>
                 <div className="flex items-center text-sm text-gray-700">
                   <div className="w-2 h-2 bg-purple-500 rounded-full mr-3" />
-                  <span>Host live sessions with students</span>
+                  <span>{t("teacherFeature3")}</span>
                 </div>
                 <div className="flex items-center text-sm text-gray-700">
                   <div className="w-2 h-2 bg-purple-500 rounded-full mr-3" />
-                  <span>Monitor student performance</span>
+                  <span>{t("teacherFeature4")}</span>
                 </div>
               </div>
 
@@ -115,13 +121,13 @@ const AuthSelectionPage = () => {
                   href="/auth/teacher/login"
                   className="flex-1 bg-purple-500 text-white text-center py-3 rounded-lg font-semibold hover:bg-purple-600 transition-colors"
                 >
-                  Sign In
+                  {t("signIn")}
                 </Link>
                 <Link
                   href="/auth/teacher/register"
                   className="flex-1 border-2 border-purple-500 text-purple-500 text-center py-3 rounded-lg font-semibold hover:bg-purple-50 transition-colors"
                 >
-                  Register
+                  {t("register")}
                 </Link>
               </div>
             </div>
@@ -134,7 +140,7 @@ const AuthSelectionPage = () => {
             href="/"
             className="text-gray-300 hover:text-white underline text-sm"
           >
-            ← Back to Home
+            &larr; {t("backHome")}
           </Link>
         </div>
       </div>

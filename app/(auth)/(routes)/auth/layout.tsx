@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Autoplay from "embla-carousel-autoplay"
+import { useTranslations } from "next-intl"
 
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -10,6 +11,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel"
 import Image from "next/image"
+import { LanguageToggle } from "@/components/language-toggle"
 
 const reviews = [
   {
@@ -37,19 +39,23 @@ const AuthLayout = ({
 }: {
   children: React.ReactNode
 }) => {
+  const t = useTranslations("auth.layout");
   const plugin = React.useRef(
     Autoplay({ delay: 3000, stopOnInteraction: true })
   )
 
   return (
-    <div className="flex h-screen">
+    <div className="flex h-screen relative">
+      <div className="absolute top-4 right-4 z-20">
+        <LanguageToggle />
+      </div>
       <div className="m-auto bg-slate-50 rounded-md  flex lg:w-[70vw] lg:h-[90vh] md:w-[80vw] md:h-[80vh]">
         <div className="hidden md:flex w-2/5 rounded-tl-md rounded-bl-md bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-custom-primary to-purple-100 flex-col justify-between">
           {/* Content for left div */}
           <div className="m-10 mt-15">
-            <h1 className="md:text-2xl lg:text-4xl font-bold text-left text-white">Elevate Your Learning Experience</h1>
+            <h1 className="md:text-2xl lg:text-4xl font-bold text-left text-white">{t("tagline")}</h1>
             <p className="md:text-sm text-md font-light text-left text-white mt-8">
-              Unlock your potential and embark on a journey of knowledge and growth with our immersive learning experiences.
+              {t("subtagline")}
             </p>
           </div>
 

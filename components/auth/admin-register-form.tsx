@@ -4,6 +4,7 @@ import * as z from "zod";
 import { useForm } from "react-hook-form";
 import { useState, useTransition } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
 import {
@@ -30,6 +31,7 @@ const AdminRegisterSchema = z.object({
 });
 
 export const AdminRegisterForm = () => {
+  const t = useTranslations("auth");
   const [error, setError] = useState<string | undefined>("");
   const [success, setSuccess] = useState<string | undefined>("");
   const [isPending, startTransition] = useTransition();
@@ -61,14 +63,14 @@ export const AdminRegisterForm = () => {
   return (
     <AuthFormLayout
       icon={Shield}
-      title="Admin Registration"
-      subtitle="Create an administrator account with a valid secret key"
+      title={t("adminRegister.title")}
+      subtitle={t("adminRegister.subtitle")}
       bgGradient="from-slate-900 via-slate-800 to-slate-900"
       iconBg="bg-slate-900"
       footerLinks={[
         {
-          text: "Already an admin?",
-          linkText: "Sign In",
+          text: t("adminRegister.hasAccount"),
+          linkText: t("adminRegister.signInLink"),
           href: "/admin/auth",
           color: "text-slate-900 hover:text-slate-700",
         },
@@ -83,12 +85,12 @@ export const AdminRegisterForm = () => {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>{t("fields.name")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       disabled={isPending}
-                      placeholder="Admin Name"
+                      placeholder={t("fields.adminNamePlaceholder")}
                       className="h-11"
                     />
                   </FormControl>
@@ -101,12 +103,12 @@ export const AdminRegisterForm = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t("fields.email")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       disabled={isPending}
-                      placeholder="admin@example.com"
+                      placeholder={t("fields.adminEmailPlaceholder")}
                       type="email"
                       className="h-11"
                     />
@@ -120,7 +122,7 @@ export const AdminRegisterForm = () => {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t("fields.password")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
@@ -139,12 +141,12 @@ export const AdminRegisterForm = () => {
               name="secret"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Admin Secret</FormLabel>
+                  <FormLabel>{t("adminRegister.secret")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       disabled={isPending}
-                      placeholder="Enter admin secret key"
+                      placeholder={t("adminRegister.secretPlaceholder")}
                       type="password"
                       className="h-11"
                     />
@@ -164,7 +166,7 @@ export const AdminRegisterForm = () => {
             className="w-full h-11 bg-slate-900 hover:bg-slate-800"
             size="lg"
           >
-            {isPending ? "Creating account..." : "Register as Admin"}
+            {isPending ? t("adminRegister.submitting") : t("adminRegister.submit")}
           </Button>
         </form>
       </Form>

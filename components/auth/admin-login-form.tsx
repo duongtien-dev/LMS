@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
 import {
@@ -29,11 +30,12 @@ const AdminLoginSchema = z.object({
 });
 
 export const AdminLoginForm = () => {
+  const t = useTranslations("auth");
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl");
   const urlError =
     searchParams.get("error") === "OAuthAccountNotLinked"
-      ? "Email already in use with different provider!"
+      ? t("messages.oauthEmailInUse")
       : "";
 
   const [error, setError] = useState<string | undefined>("");
@@ -58,8 +60,8 @@ export const AdminLoginForm = () => {
         });
 
         if (result?.error) {
-          setError("Invalid credentials!");
-          toast.error("Invalid credentials!");
+          setError(t("messages.invalidCredentials"));
+          toast.error(t("messages.invalidCredentials"));
           return;
         }
 
@@ -70,20 +72,20 @@ export const AdminLoginForm = () => {
           const data = await response.json();
 
           if (data.error || data.role !== "ADMIN") {
-            setError("This account is not registered as an admin!");
-            toast.error("This account is not registered as an admin!");
+            setError(t("messages.notRegisteredAdmin"));
+            toast.error(t("messages.notRegisteredAdmin"));
             return;
           }
 
-          setSuccess("Login successful! Redirecting...");
-          toast.success("Login successful!");
+          setSuccess(t("messages.loginSuccess"));
+          toast.success(t("messages.loginSuccessToast"));
           setTimeout(() => {
             window.location.href = callbackUrl || "/admin";
           }, 500);
         }
       } catch {
-        setError("Something went wrong!");
-        toast.error("Something went wrong!");
+        setError(t("messages.somethingWentWrong"));
+        toast.error(t("messages.somethingWentWrong"));
       }
     });
   };
@@ -91,14 +93,14 @@ export const AdminLoginForm = () => {
   return (
     <AuthFormLayout
       icon={Shield}
-      title="Admin Login"
-      subtitle="Sign in to manage the platform"
+      title={t("adminLogin.title")}
+      subtitle={t("adminLogin.subtitle")}
       bgGradient="from-slate-900 via-slate-800 to-slate-900"
       iconBg="bg-slate-900"
       footerLinks={[
         {
-          text: "Don't have an admin account?",
-          linkText: "Register as Admin",
+          text: t("adminLogin.noAccount"),
+          linkText: t("adminLogin.registerLink"),
           href: "/admin/auth/register",
           color: "text-slate-900 hover:text-slate-700",
         },
@@ -113,12 +115,12 @@ export const AdminLoginForm = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t("fields.email")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       disabled={isPending}
-                      placeholder="admin@example.com"
+                      placeholder={t("fields.adminEmailPlaceholder")}
                       type="email"
                       className="h-11"
                     />
@@ -132,7 +134,7 @@ export const AdminLoginForm = () => {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t("fields.password")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
@@ -157,7 +159,7 @@ export const AdminLoginForm = () => {
             className="w-full h-11 bg-slate-900 hover:bg-slate-800"
             size="lg"
           >
-            {isPending ? "Signing in..." : "Sign In as Admin"}
+            {isPending ? t("adminLogin.submitting") : t("adminLogin.submit")}
           </Button>
         </form>
       </Form>

@@ -4,6 +4,7 @@ import { useCurrentRole } from "@/hooks/use-current-role";
 import { UserRole } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 interface RoleProtectedPageProps {
   children: React.ReactNode;
@@ -16,6 +17,7 @@ export const RoleProtectedPage = ({
   allowedRole, 
   fallbackPath = "/" 
 }: RoleProtectedPageProps) => {
+  const t = useTranslations("auth.error");
   const userRole = useCurrentRole();
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export const RoleProtectedPage = ({
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto"></div>
-          <p className="mt-2 text-gray-600">Verifying access...</p>
+          <p className="mt-2 text-gray-600">{t("verifyingAccess")}</p>
         </div>
       </div>
     );
@@ -41,8 +43,8 @@ export const RoleProtectedPage = ({
     return (
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
-          <h2 className="text-xl font-semibold text-red-600 mb-2">Access Denied</h2>
-          <p className="text-gray-600">You don&apos;t have permission to view this page.</p>
+          <h2 className="text-xl font-semibold text-red-600 mb-2">{t("accessDenied")}</h2>
+          <p className="text-gray-600">{t("noPermission")}</p>
         </div>
       </div>
     );

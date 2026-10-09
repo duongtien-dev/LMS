@@ -4,9 +4,12 @@ import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle, XCircle, Loader2, ShieldCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { newVerification } from "@/actions/new-verification";
+import { LanguageToggle } from "@/components/language-toggle";
 
 export default function NewVerificationPage() {
+  const t = useTranslations("auth.verification");
   const [status, setStatus] = useState<"loading" | "success" | "error">(
     "loading",
   );
@@ -17,7 +20,7 @@ export default function NewVerificationPage() {
   const onSubmit = useCallback(async () => {
     if (!token) {
       setStatus("error");
-      setMessage("Missing verification token.");
+      setMessage(t("missingToken"));
       return;
     }
 
@@ -28,20 +31,24 @@ export default function NewVerificationPage() {
         setMessage(result.error);
       } else {
         setStatus("success");
-        setMessage(result.success || "Email verified successfully!");
+        setMessage(result.success || t("success"));
       }
     } catch {
       setStatus("error");
-      setMessage("Something went wrong.");
+      setMessage(t("missingToken"));
     }
-  }, [token]);
+  }, [token, t]);
 
   useEffect(() => {
     onSubmit();
   }, [onSubmit]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4 relative">
+      <div className="absolute top-4 right-4 z-20">
+        <LanguageToggle />
+      </div>
+
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-8 text-center">
         {/* Icon header */}
         <div className="flex justify-center mb-6">
@@ -51,7 +58,7 @@ export default function NewVerificationPage() {
         </div>
 
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          Email Verification
+          {t("title")}
         </h1>
 
         {/* Status area */}
@@ -59,7 +66,7 @@ export default function NewVerificationPage() {
           {status === "loading" && (
             <>
               <Loader2 className="h-8 w-8 text-blue-500 animate-spin" />
-              <p className="text-gray-600">Verifying your email…</p>
+              <p className="text-gray-600">{t("verifying")}</p>
             </>
           )}
 
@@ -73,7 +80,7 @@ export default function NewVerificationPage() {
                 href="/auth"
                 className="mt-2 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-lg transition-colors"
               >
-                Continue to Login
+                {t("continueLogin")}
               </Link>
             </>
           )}
@@ -88,7 +95,7 @@ export default function NewVerificationPage() {
                 href="/auth"
                 className="mt-2 inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-6 py-2.5 rounded-lg transition-colors"
               >
-                Back to Login
+                {t("backLogin")}
               </Link>
             </>
           )}

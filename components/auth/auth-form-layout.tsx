@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { LanguageToggle } from "@/components/language-toggle";
 
 interface FooterLink {
   text: string;
@@ -42,13 +44,18 @@ export const AuthFormLayout = ({
   backHref = "/",
   backLinkClass = "text-gray-600 hover:text-gray-900",
 }: AuthFormLayoutProps) => {
+  const t = useTranslations("auth.layout");
+
   return (
     <div
       className={cn(
-        "min-h-screen flex items-center justify-center bg-gradient-to-br p-4",
+        "min-h-screen flex items-center justify-center bg-gradient-to-br p-4 relative",
         bgGradient,
       )}
     >
+      <div className="absolute top-4 right-4 z-20">
+        <LanguageToggle />
+      </div>
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-2xl p-8">
           {/* Header */}
@@ -79,7 +86,7 @@ export const AuthFormLayout = ({
                         <div className="w-full border-t border-gray-300" />
                       </div>
                       <div className="relative flex justify-center text-sm">
-                        <span className="px-2 bg-white text-gray-500">Or</span>
+                        <span className="px-2 bg-white text-gray-500">{t("or")}</span>
                       </div>
                     </div>
                   )}
@@ -107,7 +114,7 @@ export const AuthFormLayout = ({
             href={backHref}
             className={cn("text-sm underline", backLinkClass)}
           >
-            &larr; Back to Home
+            &larr; {t("backToHome")}
           </Link>
         </div>
       </div>

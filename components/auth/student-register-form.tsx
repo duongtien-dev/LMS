@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { useState, useTransition } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
 import {
@@ -31,6 +32,7 @@ const StudentRegisterSchema = z.object({
 });
 
 export const StudentRegisterForm = () => {
+  const t = useTranslations("auth");
   const [error, setError] = useState<string | undefined>("");
   const [success, setSuccess] = useState<string | undefined>("");
   const [isPending, startTransition] = useTransition();
@@ -64,20 +66,20 @@ export const StudentRegisterForm = () => {
   return (
     <AuthFormLayout
       icon={GraduationCap}
-      title="Student Registration"
-      subtitle="Create your account and start learning"
+      title={t("studentRegister.title")}
+      subtitle={t("studentRegister.subtitle")}
       bgGradient="from-blue-50 to-indigo-100"
       iconBg="bg-blue-500"
       footerLinks={[
         {
-          text: "Already have an account?",
-          linkText: "Sign In",
+          text: t("studentRegister.hasAccount"),
+          linkText: t("studentRegister.signInLink"),
           href: "/auth/student/login",
           color: "text-blue-600 hover:text-blue-700",
         },
         {
-          text: "Are you a teacher?",
-          linkText: "Register as Teacher",
+          text: t("studentRegister.isTeacher"),
+          linkText: t("studentRegister.teacherRegisterLink"),
           href: "/auth/teacher/register",
           color: "text-purple-600 hover:text-purple-700",
         },
@@ -93,12 +95,12 @@ export const StudentRegisterForm = () => {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>{t("fields.name")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       disabled={isPending}
-                      placeholder="John Doe"
+                      placeholder={t("fields.namePlaceholder")}
                       className="h-11"
                     />
                   </FormControl>
@@ -111,12 +113,12 @@ export const StudentRegisterForm = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t("fields.email")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       disabled={isPending}
-                      placeholder="student@example.com"
+                      placeholder={t("fields.emailPlaceholder")}
                       type="email"
                       className="h-11"
                     />
@@ -130,12 +132,12 @@ export const StudentRegisterForm = () => {
               name="rollNo"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Roll Number / Student ID</FormLabel>
+                  <FormLabel>{t("fields.rollNo")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       disabled={isPending}
-                      placeholder="2024001"
+                      placeholder={t("fields.rollNoPlaceholder")}
                       className="h-11"
                     />
                   </FormControl>
@@ -148,7 +150,7 @@ export const StudentRegisterForm = () => {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t("fields.password")}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
@@ -173,7 +175,7 @@ export const StudentRegisterForm = () => {
             className="w-full h-11 bg-blue-600 hover:bg-blue-700"
             size="lg"
           >
-            {isPending ? "Creating account..." : "Register as Student"}
+            {isPending ? t("studentRegister.submitting") : t("studentRegister.submit")}
           </Button>
         </form>
       </Form>
