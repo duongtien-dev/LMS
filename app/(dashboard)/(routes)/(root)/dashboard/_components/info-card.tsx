@@ -9,12 +9,15 @@ interface InfoCardProps {
   icon: LucideIcon;
 }
 
+import { useTranslations } from "next-intl";
+
 export const InfoCard = ({
   variant,
   icon: Icon,
   numberOfItems,
   label,
 }: InfoCardProps) => {
+  const t = useTranslations("dashboard.dashboard_home");
   return (
     <div className="border rounded-md flex items-center gap-x-2 p-3">
       <IconBadge
@@ -26,7 +29,7 @@ export const InfoCard = ({
           {label}
         </p>
         <p className="text-gray-500 text-sm">
-          {numberOfItems} {numberOfItems === 1 ? "Course" : "Courses"}
+          {numberOfItems} {numberOfItems === 1 ? t("course_unit_single") : t("course_unit_plural")}
         </p>
       </div>
     </div>

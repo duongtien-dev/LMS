@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -9,7 +10,7 @@ import {
   Star, 
   MessageSquare, 
   TrendingUp, 
-  Users,
+  Users, 
   ThumbsUp,
   MessageCircle
 } from "lucide-react";
@@ -41,6 +42,7 @@ interface ReviewData {
 }
 
 export default function ReviewsPage() {
+  const t = useTranslations("teacher.analytics_reviews");
   const [data, setData] = useState<ReviewData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -101,14 +103,14 @@ export default function ReviewsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Reviews & Ratings</h1>
+          <h1 className="text-3xl font-bold">{t("title")}</h1>
           <p className="text-muted-foreground">
-            Student feedback and course ratings
+            {t("subtitle")}
           </p>
         </div>
         <Badge variant="outline" className="text-yellow-600 border-yellow-600">
           <Star className="h-3 w-3 mr-1 fill-yellow-600" />
-          {data?.averageRating?.toFixed(1) || 0} Average Rating
+          {t("avg_badge", { rating: data?.averageRating?.toFixed(1) || 0 })}
         </Badge>
       </div>
 
@@ -118,7 +120,7 @@ export default function ReviewsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <Star className="h-4 w-4" />
-              Average Rating
+              {t("title")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -127,7 +129,7 @@ export default function ReviewsPage() {
               <Star className="h-6 w-6 fill-yellow-500 text-yellow-500" />
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              Out of 5 stars
+              {t("out_of_5")}
             </p>
           </CardContent>
         </Card>
@@ -136,7 +138,7 @@ export default function ReviewsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <MessageSquare className="h-4 w-4" />
-              Total Reviews
+              {t("written_reviews")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -144,7 +146,7 @@ export default function ReviewsPage() {
               {data?.totalReviews || 0}
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              Written reviews
+              {t("written_reviews")}
             </p>
           </CardContent>
         </Card>
@@ -153,7 +155,7 @@ export default function ReviewsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <ThumbsUp className="h-4 w-4" />
-              Positive Reviews
+              {t("positive_reviews")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -161,7 +163,7 @@ export default function ReviewsPage() {
               {data?.ratingDistribution?.[0]?.percentage || 0}%
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              4-5 star ratings
+              {t("star_ratings_4_5")}
             </p>
           </CardContent>
         </Card>
@@ -170,7 +172,7 @@ export default function ReviewsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <TrendingUp className="h-4 w-4" />
-              Review Growth
+              {t("review_growth")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -178,7 +180,7 @@ export default function ReviewsPage() {
               +12%
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              This month
+              {t("this_month")}
             </p>
           </CardContent>
         </Card>
@@ -189,7 +191,7 @@ export default function ReviewsPage() {
         {/* Rating Distribution */}
         <Card>
           <CardHeader>
-            <CardTitle>Rating Distribution</CardTitle>
+            <CardTitle>{t("rating_distribution")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {data?.ratingDistribution?.map((rating) => (
@@ -211,7 +213,7 @@ export default function ReviewsPage() {
         {/* Top Rated Courses */}
         <Card>
           <CardHeader>
-            <CardTitle>Top Rated Courses</CardTitle>
+            <CardTitle>{t("top_rated_courses")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {data?.topRatedCourses?.map((course, index) => (
@@ -222,7 +224,7 @@ export default function ReviewsPage() {
                     <p className="font-medium">{course.title}</p>
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    {course.reviewCount} reviews
+                    {t("reviews_count", { count: course.reviewCount })}
                   </p>
                 </div>
                 <div className="flex items-center gap-1">
@@ -242,7 +244,7 @@ export default function ReviewsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MessageCircle className="h-5 w-5" />
-            Recent Reviews
+            {t("recent_reviews")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -259,7 +261,7 @@ export default function ReviewsPage() {
                         <p className="font-semibold">{review.studentName}</p>
                         {review.verified && (
                           <Badge variant="secondary" className="text-xs">
-                            Verified Purchase
+                            {t("verified_purchase")}
                           </Badge>
                         )}
                       </div>

@@ -18,8 +18,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import DoughnutChart from "@/app/(dashboard)/_components/doughnutChart";
 import BarChart from "@/app/(dashboard)/_components/barChart";
+import { getTranslations } from "next-intl/server";
 
 const TeacherDashboardPage = async () => {
+  const t = await getTranslations("teacher.dashboard");
   const user = await currentUser();
 
   if (!user?.id) {
@@ -97,23 +99,23 @@ const TeacherDashboardPage = async () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Teacher Dashboard</h1>
+          <h1 className="text-3xl font-bold">{t("title")}</h1>
           <p className="text-slate-600">
-            Welcome back, {user.name}! Manage your courses and students.
+            {t("welcome", { name: user.name || "" })}
           </p>
         </div>
         <div className="flex gap-2">
           <Button asChild>
             <Link href="/teacher/courses/create">
               <BookOpen className="w-4 h-4 mr-2" />
-              Create Course
+              {t("create_course")}
             </Link>
           </Button>
           {activeLiveSessions > 0 && (
             <Button variant="destructive" asChild>
               <Link href="/teacher/courses">
                 <Video className="w-4 h-4 mr-2" />
-                {activeLiveSessions} Live Now
+                {t("live_now", { count: activeLiveSessions })}
               </Link>
             </Button>
           )}
@@ -124,13 +126,13 @@ const TeacherDashboardPage = async () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Courses</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("total_courses")}</CardTitle>
             <IconBadge icon={BookOpen} />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalCourses}</div>
             <p className="text-xs text-muted-foreground">
-              {publishedCourses} published
+              {t("published_count", { count: publishedCourses })}
             </p>
           </CardContent>
         </Card>
@@ -138,37 +140,37 @@ const TeacherDashboardPage = async () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Students
+              {t("total_students")}
             </CardTitle>
             <IconBadge icon={Users} />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalStudents}</div>
-            <p className="text-xs text-muted-foreground">Across all courses</p>
+            <p className="text-xs text-muted-foreground">{t("across_courses")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("total_revenue")}</CardTitle>
             <IconBadge icon={IndianRupee} />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
               ₹{totalRevenue.toLocaleString()}
             </div>
-            <p className="text-xs text-muted-foreground">From course sales</p>
+            <p className="text-xs text-muted-foreground">{t("from_sales")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Live Sessions</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("live_sessions")}</CardTitle>
             <IconBadge icon={Video} />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{activeLiveSessions}</div>
-            <p className="text-xs text-muted-foreground">Currently active</p>
+            <p className="text-xs text-muted-foreground">{t("currently_active")}</p>
           </CardContent>
         </Card>
       </div>
@@ -177,13 +179,13 @@ const TeacherDashboardPage = async () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left: Course Publication Status */}
         <DoughnutChart
-          labels={["Published", "Draft"]}
+          labels={[t("published"), t("draft")]}
           data={[publishedCount, Math.max(draftCount, 0)]}
         />
 
         {/* Right: Students per Course */}
         <BarChart
-          title="Students per Course"
+          title={t("students_per_course")}
           labels={topCoursesByStudents.map((c) => c.title)}
           data={topCoursesByStudents.map((c) => c.students)}
         />
@@ -194,7 +196,7 @@ const TeacherDashboardPage = async () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="w-5 h-5" />
-            Quick Actions
+            {t("quick_actions")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -202,21 +204,21 @@ const TeacherDashboardPage = async () => {
             <Button asChild variant="outline" className="h-24 flex-col">
               <Link href="/teacher/courses">
                 <BookOpen className="w-8 h-8 mb-2" />
-                Manage Courses
+                {t("manage_courses")}
               </Link>
             </Button>
 
             <Button asChild variant="outline" className="h-24 flex-col">
               <Link href="/teacher/analytics">
                 <TrendingUp className="w-8 h-8 mb-2" />
-                View Analytics
+                {t("view_analytics")}
               </Link>
             </Button>
 
             <Button asChild variant="outline" className="h-24 flex-col">
               <Link href="/teacher/announcements">
                 <Bell className="w-8 h-8 mb-2" />
-                Announcements
+                {t("announcements")}
               </Link>
             </Button>
           </div>
@@ -228,10 +230,10 @@ const TeacherDashboardPage = async () => {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <BookOpen className="w-5 h-5" />
-            Recent Courses
+            {t("recent_courses")}
           </CardTitle>
           <Button asChild variant="ghost" size="sm">
-            <Link href="/teacher/courses">View All</Link>
+            <Link href="/teacher/courses">{t("view_all")}</Link>
           </Button>
         </CardHeader>
         <CardContent>
@@ -239,14 +241,14 @@ const TeacherDashboardPage = async () => {
             <div className="text-center py-8">
               <BookOpen className="w-12 h-12 text-slate-400 mx-auto mb-4" />
               <h3 className="text-lg font-medium text-slate-600 mb-2">
-                No courses yet
+                {t("no_courses_yet")}
               </h3>
               <p className="text-slate-500 mb-4">
-                Create your first course to start teaching!
+                {t("create_first_course_desc")}
               </p>
               <Button asChild>
                 <Link href="/teacher/courses/create">
-                  Create Your First Course
+                  {t("create_first_course_btn")}
                 </Link>
               </Button>
             </div>
@@ -264,24 +266,32 @@ const TeacherDashboardPage = async () => {
                     <div>
                       <h4 className="font-medium">{course.title}</h4>
                       <div className="flex items-center gap-2 text-sm text-slate-500">
-                        <span>{course.chapters.length} chapters</span>
+                        <span>
+                          {t("chapters_count", {
+                            count: course.chapters.length,
+                          })}
+                        </span>
                         <span>•</span>
-                        <span>{course._count.purchases} students</span>
+                        <span>
+                          {t("students_count", {
+                            count: course._count.purchases,
+                          })}
+                        </span>
                         <span>•</span>
                         {course.isPublished ? (
-                          <Badge variant="default">Published</Badge>
+                          <Badge variant="default">{t("published")}</Badge>
                         ) : (
-                          <Badge variant="secondary">Draft</Badge>
+                          <Badge variant="secondary">{t("draft")}</Badge>
                         )}
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     {course.liveSessions.length > 0 && (
-                      <Badge variant="destructive">Live</Badge>
+                      <Badge variant="destructive">{t("badge_live")}</Badge>
                     )}
                     <Button asChild size="sm" variant="outline">
-                      <Link href={`/teacher/courses/${course.id}`}>Manage</Link>
+                      <Link href={`/teacher/courses/${course.id}`}>{t("manage")}</Link>
                     </Button>
                   </div>
                 </div>

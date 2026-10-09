@@ -15,8 +15,10 @@ type CourseWithProgress = Course & {
     progress: number | null;
   };
   type Courses =  CourseWithProgress[];
-const InstructorIdPage:React.FC<InstructorIdProps> = () => {
+import { useTranslations } from "next-intl";
 
+const InstructorIdPage:React.FC<InstructorIdProps> = () => {
+    const t = useTranslations("dashboard.collections");
     const [instructorCourses, setInstructorCourses] = useState<Courses | null>(null);
     const [loading, setLoading] = useState(true);
     const pathname= usePathname();
@@ -40,7 +42,7 @@ const InstructorIdPage:React.FC<InstructorIdProps> = () => {
     }, [instructorId]);
     
     if(loading || !instructorCourses){
-      return <div>Loading...</div>;
+      return <div>{t("loading")}</div>;
     }
     return (<>
     <CoursesList items={instructorCourses!} />

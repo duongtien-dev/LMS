@@ -9,6 +9,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { Course } from "@prisma/client";
+import { useTranslations } from "next-intl";
 
 import {
   Form,
@@ -38,6 +39,8 @@ export const PriceForm = ({
   initialData,
   courseId
 }: PriceFormProps) => {
+  const t = useTranslations("teacher.course_forms");
+  const tSetup = useTranslations("teacher.course_setup");
   const [isEditing, setIsEditing] = useState(false);
   const toggleEdit = () => setIsEditing((current) => !current);
   const router = useRouter();
@@ -56,25 +59,25 @@ export const PriceForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}`, values);
-      toast.success("Course updated");
+      toast.success(tSetup("course_updated"));
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(tSetup("something_went_wrong"));
     }
   }
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Course price
+        {t("price_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit price
+              {t("price_edit")}
             </>
           )}
         </Button>
@@ -85,11 +88,11 @@ export const PriceForm = ({
           !initialData.price && !initialData.isFree && "text-slate-500 italic"
         )}>
           {initialData.isFree ? (
-            <span className="text-green-600 font-semibold">Free Course</span>
+            <span className="text-green-600 font-semibold">{t("price_free")}</span>
           ) : initialData.price ? (
-            <span className="font-semibold">₹{initialData.price}</span>
+            <span className="font-semibold">${initialData.price}</span>
           ) : (
-            "No price set"
+            t("price_empty")
           )}
         </div>
       )}
@@ -112,11 +115,8 @@ export const PriceForm = ({
                   </FormControl>
                   <div className="space-y-1 leading-none">
                     <label className="text-sm font-medium">
-                      This is a free course
+                      {t("price_free")}
                     </label>
-                    <p className="text-sm text-muted-foreground">
-                      Check this box if you want to make the course free for all students
-                    </p>
                   </div>
                 </FormItem>
               )}
@@ -130,21 +130,18 @@ export const PriceForm = ({
                   <FormItem>
                     <FormControl>
                       <div className="relative">
-                        <span className="absolute left-3 top-2.5 text-slate-600">₹</span>
+                        <span className="absolute left-3 top-2.5 text-slate-600">$</span>
                         <Input
                           type="number"
                           step="0.01"
                           disabled={isSubmitting}
-                          placeholder="Set a price for your course"
+                          placeholder={t("price_placeholder")}
                           className="pl-7"
                           {...field}
                           value={field.value ?? ""}
                         />
                       </div>
                     </FormControl>
-                    <p className="text-xs text-slate-600 mt-1">
-                      Price in Indian Rupees (INR)
-                    </p>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -156,7 +153,7 @@ export const PriceForm = ({
                 disabled={!isValid || isSubmitting}
                 type="submit"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </form>

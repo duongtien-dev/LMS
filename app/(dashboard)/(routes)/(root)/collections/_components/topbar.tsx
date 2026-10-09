@@ -4,14 +4,17 @@ import {  usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+import { useTranslations } from "next-intl";
+
 export const Topbar = () => {
+  const t = useTranslations("dashboard.collections");
   const pathname = usePathname();
 
   const isFavoritesPage = pathname === "/collections/favorites";
   const isWatchlistPage = pathname === "/collections/watch-later";
   return (
     <>
-      <h1 className="text-[12px] sm:text-2xl md:text-3xl  text-white font-semibold ">My Collections</h1>
+      <h1 className="text-[12px] sm:text-2xl md:text-3xl  text-white font-semibold ">{t("title")}</h1>
       <div className="flex space-x-3">
         <Link
           href="/collections/favorites"
@@ -22,7 +25,7 @@ export const Topbar = () => {
               : "bg-custom-primary text-white"
           )}
         >
-          Favorites
+          {t("favorites")}
         </Link>
         <Link
           href="/collections/watch-later"
@@ -33,7 +36,7 @@ export const Topbar = () => {
               : "bg-custom-primary text-white"
           )}
         >
-          Watchlist
+          {t("watchlist")}
         </Link>
       </div>
     </>

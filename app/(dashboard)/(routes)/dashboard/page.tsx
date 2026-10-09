@@ -9,6 +9,7 @@ import DashboardCoursesCard from "../(root)/dashboard/_components/dashboard-cour
 import { trackUserActivity } from "@/lib/trackUserActivity";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 enum UserRole {
   ADMIN = "ADMIN",
@@ -22,6 +23,7 @@ interface CategoryData {
 }
 
 const Dashboard = () => {
+  const t = useTranslations("dashboard.main_dashboard");
   const user = useCurrentUser();
   const [showDialog, setShowDialog] = useState(false);
   const [chartData, setChartData] = useState<{
@@ -57,7 +59,7 @@ const Dashboard = () => {
         const response = await axios.post(`/api/user/trackUserActivity`);
         setCheckInDates(response.data.checkInDates);
         if (response.data.message === "First time" && !checkInShown) {
-          toast.success("Daily Check-in");
+          toast.success(t("daily_checkin"));
           setCheckInShown(true);
         }
       } catch (error) {
@@ -67,7 +69,7 @@ const Dashboard = () => {
 
     fetchData();
     dailyCheckIn();
-  }, [user.id, checkInShown]);
+  }, [user.id, checkInShown, t]);
 
   const handleCloseDialog = () => {
     setShowDialog(false);
@@ -87,13 +89,17 @@ const Dashboard = () => {
           {chartData.data.length === 0 || chartData.labels.length === 0 ? (
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 h-[400px] flex flex-col items-center justify-center">
               <div className="text-gray-400 mb-2">...</div>
-              <p className="text-gray-600 font-medium">No data available</p>
+              <p className="text-gray-600 font-medium">{t("no_chart_data")}</p>
               <p className="text-gray-400 text-sm mt-1">
-                Start enrolling in courses to see progress
+                {t("no_chart_data_desc")}
               </p>
             </div>
           ) : (
-            <DoughnutChart labels={chartData.labels} data={chartData.data} />
+            <DoughnutChart
+              labels={chartData.labels}
+              data={chartData.data}
+              title={t("chart_title")}
+            />
           )}
         </div>
       </div>

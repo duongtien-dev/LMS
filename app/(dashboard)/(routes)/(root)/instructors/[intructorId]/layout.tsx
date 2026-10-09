@@ -6,11 +6,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
+import { useTranslations } from "next-intl";
+
 const InstructorIDPageLayout = ({
   children,
 }: {
   children: React.ReactNode;
 }) => {
+  const t = useTranslations("dashboard.instructors");
   const pathname = usePathname();
   const pathParts = pathname.split("/");
   const instructorId = pathParts[pathParts.length - 1];
@@ -29,7 +32,7 @@ const InstructorIDPageLayout = ({
         setInstructor(response.data);
       } catch (error) {
         console.error("Error fetching instructor data:", error);
-        toast.error("Error fetching instructor data");
+        toast.error(t("error_fetching_data"));
       } finally {
         setLoading(false);
       }
@@ -38,14 +41,14 @@ const InstructorIDPageLayout = ({
     if (instructorId) {
       fetchInstructor();
     }
-  }, [instructorId]);
+  }, [instructorId, t]);
 
   return (
     <>
       <div className="w-full flex items-center justify-between px-6 bg-custom-primary h-16 sm:h-24">
         <h1 className="text-[16px] sm:text-2xl md:text-3xl  text-white font-semibold ">
             {loading ? <>
-            Instructor
+            {t("instructor_default")}
             </>:
           
           <div className="flex items-center space-x-2">
@@ -56,7 +59,7 @@ const InstructorIDPageLayout = ({
               alt="Instructor photo"
               className="rounded-full"
             />
-            <p>{instructor?.name}&apos;s Courses </p>
+            <p>{t("instructor_courses", { name: instructor?.name || "" })}</p>
           </div>
 
 }

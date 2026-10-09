@@ -22,8 +22,10 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import DoughnutChart from "@/app/(dashboard)/_components/doughnutChart";
 import BarChart from "@/app/(dashboard)/_components/barChart";
+import { getTranslations } from "next-intl/server";
 
 const StudentDashboard = async () => {
+  const t = await getTranslations("dashboard.student_dashboard");
   const user = await currentUser();
 
   if (!user?.id) {
@@ -136,23 +138,23 @@ const StudentDashboard = async () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Student Dashboard</h1>
+          <h1 className="text-3xl font-bold">{t("title")}</h1>
           <p className="text-slate-600">
-            Welcome back, {user.name}! Continue your learning journey.
+            {t("welcome", { name: user.name || "" })}
           </p>
         </div>
         <div className="flex gap-2">
           <Button asChild>
             <Link href="/browse">
               <BookOpen className="w-4 h-4 mr-2" />
-              Browse Courses
+              {t("browse_courses")}
             </Link>
           </Button>
           {activeLiveSessions > 0 && (
             <Button variant="destructive" asChild>
               <Link href="/dashboard/live-classes">
                 <Video className="w-4 h-4 mr-2" />
-                {activeLiveSessions} Live Now
+                {t("live_now", { count: activeLiveSessions })}
               </Link>
             </Button>
           )}
@@ -164,20 +166,20 @@ const StudentDashboard = async () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Enrolled Courses
+              {t("enrolled_courses")}
             </CardTitle>
             <IconBadge icon={BookOpen} />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalCourses}</div>
-            <p className="text-xs text-muted-foreground">Active enrollments</p>
+            <p className="text-xs text-muted-foreground">{t("active_enrollments")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Overall Progress
+              {t("overall_progress")}
             </CardTitle>
             <IconBadge icon={TrendingUp} />
           </CardHeader>
@@ -192,7 +194,7 @@ const StudentDashboard = async () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Completed Chapters
+              {t("completed_chapters")}
             </CardTitle>
             <IconBadge icon={CheckCircle} />
           </CardHeader>
@@ -200,18 +202,18 @@ const StudentDashboard = async () => {
             <div className="text-2xl font-bold">
               {completedChapters}/{totalChapters}
             </div>
-            <p className="text-xs text-muted-foreground">Chapters completed</p>
+            <p className="text-xs text-muted-foreground">{t("chapters_completed_desc")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Certificates</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("certificates")}</CardTitle>
             <IconBadge icon={Award} />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{certificates.length}</div>
-            <p className="text-xs text-muted-foreground">Earned certificates</p>
+            <p className="text-xs text-muted-foreground">{t("earned_certificates")}</p>
           </CardContent>
         </Card>
       </div>
@@ -220,7 +222,8 @@ const StudentDashboard = async () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left: Overall Progress Breakdown */}
         <DoughnutChart
-          labels={["Completed", "Remaining"]}
+          title={t("overall_progress")}
+          labels={[t("chart_completed"), t("chart_remaining")]}
           data={[
             completedChapters,
             Math.max(totalChapters - completedChapters, 0),
@@ -229,7 +232,7 @@ const StudentDashboard = async () => {
 
         {/* Right: Progress by Recent Courses */}
         <BarChart
-          title="Recent Course Progress"
+          title={t("chart_recent_progress")}
           labels={recentCourses.map((c) => c.title)}
           data={recentCourses.map((c) => Math.round(c.progress))}
         />
@@ -240,7 +243,7 @@ const StudentDashboard = async () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="w-5 h-5" />
-            Quick Actions
+            {t("quick_actions")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -248,28 +251,28 @@ const StudentDashboard = async () => {
             <Button asChild variant="outline" className="h-24 flex-col">
               <Link href="/dashboard/my-courses">
                 <BookOpen className="w-8 h-8 mb-2" />
-                My Courses
+                {t("my_courses")}
               </Link>
             </Button>
 
             <Button asChild variant="outline" className="h-24 flex-col">
               <Link href="/dashboard/assignments">
                 <Calendar className="w-8 h-8 mb-2" />
-                Assignments
+                {t("assignments")}
               </Link>
             </Button>
 
             <Button asChild variant="outline" className="h-24 flex-col">
               <Link href="/dashboard/certificates">
                 <Award className="w-8 h-8 mb-2" />
-                Certificates
+                {t("certificates")}
               </Link>
             </Button>
 
             <Button asChild variant="outline" className="h-24 flex-col">
               <Link href="/dashboard/live-classes">
                 <Video className="w-8 h-8 mb-2" />
-                Live Classes
+                {t("live_classes")}
               </Link>
             </Button>
           </div>
@@ -281,10 +284,10 @@ const StudentDashboard = async () => {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <Play className="w-5 h-5" />
-            Continue Learning
+            {t("continue_learning")}
           </CardTitle>
           <Button asChild variant="ghost" size="sm">
-            <Link href="/dashboard/my-courses">View All</Link>
+            <Link href="/dashboard/my-courses">{t("view_all")}</Link>
           </Button>
         </CardHeader>
         <CardContent>
@@ -292,13 +295,13 @@ const StudentDashboard = async () => {
             <div className="text-center py-8">
               <BookOpen className="w-12 h-12 text-slate-400 mx-auto mb-4" />
               <h3 className="text-lg font-medium text-slate-600 mb-2">
-                No courses enrolled
+                {t("no_courses_title")}
               </h3>
               <p className="text-slate-500 mb-4">
-                Explore our course catalog and start learning!
+                {t("no_courses_desc")}
               </p>
               <Button asChild>
-                <Link href="/browse">Browse Courses</Link>
+                <Link href="/browse">{t("browse_courses")}</Link>
               </Button>
             </div>
           ) : (
@@ -328,8 +331,10 @@ const StudentDashboard = async () => {
                         <span>{course.category?.name}</span>
                         <span>•</span>
                         <span>
-                          {course.chaptersCompleted}/{course.totalChapters}{" "}
-                          chapters
+                          {t("chapters_summary", {
+                            completed: course.chaptersCompleted,
+                            total: course.totalChapters,
+                          })}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
@@ -345,10 +350,10 @@ const StudentDashboard = async () => {
                   </div>
                   <div className="flex items-center gap-2">
                     {course.liveSessions.length > 0 && (
-                      <Badge variant="destructive">Live</Badge>
+                      <Badge variant="destructive">{t("badge_live")}</Badge>
                     )}
                     <Button asChild size="sm">
-                      <Link href={`/courses/${course.id}`}>Continue</Link>
+                      <Link href={`/courses/${course.id}`}>{t("continue")}</Link>
                     </Button>
                   </div>
                 </div>

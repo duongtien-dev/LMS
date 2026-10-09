@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Library } from "lucide-react";
 import { useParams } from "next/navigation";
 
 export function CourseAnalytics() {
+  const t = useTranslations("teacher.analytics_courses");
   const { courseId } = useParams();
   const [totalEnrollments, setTotalEnrollments] = useState(0);
   const [totalCompletions, setTotalCompletions] = useState(0);
@@ -35,7 +37,7 @@ export function CourseAnalytics() {
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Enrollments</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("total_enrollments")}</CardTitle>
             <Library className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -44,7 +46,7 @@ export function CourseAnalytics() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Completions</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("total_completions")}</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -53,7 +55,7 @@ export function CourseAnalytics() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Average Quiz Score</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("average_quiz_score")}</CardTitle>
             <Library className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>

@@ -7,7 +7,10 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { format } from "date-fns";
 
+import { getTranslations } from "next-intl/server";
+
 const MyAssignmentsPage = async () => {
+  const t = await getTranslations("dashboard.assignments");
   const session = await auth();
   const userId = session?.user?.id;
 
@@ -71,9 +74,9 @@ const MyAssignmentsPage = async () => {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">My Assignments</h1>
+        <h1 className="text-2xl font-bold">{t("title")}</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Track all your assignments across courses
+          {t("subtitle")}
         </p>
       </div>
 
@@ -81,7 +84,7 @@ const MyAssignmentsPage = async () => {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Pending</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("pending")}</CardTitle>
             <Clock className="h-4 w-4 text-yellow-600" />
           </CardHeader>
           <CardContent>
@@ -90,7 +93,7 @@ const MyAssignmentsPage = async () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Submitted</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("submitted")}</CardTitle>
             <CheckCircle className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
@@ -99,7 +102,7 @@ const MyAssignmentsPage = async () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Overdue</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("overdue")}</CardTitle>
             <ClipboardList className="h-4 w-4 text-red-600" />
           </CardHeader>
           <CardContent>
@@ -111,7 +114,7 @@ const MyAssignmentsPage = async () => {
       {/* Overdue Assignments */}
       {overdueAssignments.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-red-600">Overdue Assignments</h2>
+          <h2 className="text-lg font-semibold text-red-600">{t("overdue_title")}</h2>
           <div className="grid gap-4">
             {overdueAssignments.map((assignment) => (
               <Card key={assignment.id} className="border-red-200 dark:border-red-900">
@@ -121,7 +124,7 @@ const MyAssignmentsPage = async () => {
                       <CardTitle className="text-base">{assignment.title}</CardTitle>
                       <CardDescription>{assignment.course.title}</CardDescription>
                     </div>
-                    <Badge variant="destructive">Overdue</Badge>
+                    <Badge variant="destructive">{t("overdue")}</Badge>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -129,18 +132,18 @@ const MyAssignmentsPage = async () => {
                     <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
-                        Due: {assignment.dueDate ? format(new Date(assignment.dueDate), 'PPP') : 'No due date'}
+                        {t("due")}: {assignment.dueDate ? format(new Date(assignment.dueDate), 'PPP') : t("no_due_date")}
                       </div>
                       <div className="flex items-center gap-1">
                         <FileText className="h-4 w-4" />
-                        {assignment.maxScore} marks
+                        {assignment.maxScore} {t("marks")}
                       </div>
                     </div>
                     <Link 
                       href={`/courses/${assignment.courseId}/assignments/${assignment.id}`}
                       className="text-sm font-medium text-blue-600 hover:underline"
                     >
-                      View Details →
+                      {t("view_details")}
                     </Link>
                   </div>
                 </CardContent>
@@ -153,7 +156,7 @@ const MyAssignmentsPage = async () => {
       {/* Pending Assignments */}
       {pendingAssignments.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold">Pending Assignments</h2>
+          <h2 className="text-lg font-semibold">{t("pending_title")}</h2>
           <div className="grid gap-4">
             {pendingAssignments.map((assignment) => (
               <Card key={assignment.id}>
@@ -163,7 +166,7 @@ const MyAssignmentsPage = async () => {
                       <CardTitle className="text-base">{assignment.title}</CardTitle>
                       <CardDescription>{assignment.course.title}</CardDescription>
                     </div>
-                    <Badge variant="secondary">Pending</Badge>
+                    <Badge variant="secondary">{t("pending")}</Badge>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -171,18 +174,18 @@ const MyAssignmentsPage = async () => {
                     <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
-                        Due: {assignment.dueDate ? format(new Date(assignment.dueDate), 'PPP') : 'No due date'}
+                        {t("due")}: {assignment.dueDate ? format(new Date(assignment.dueDate), 'PPP') : t("no_due_date")}
                       </div>
                       <div className="flex items-center gap-1">
                         <FileText className="h-4 w-4" />
-                        {assignment.maxScore} marks
+                        {assignment.maxScore} {t("marks")}
                       </div>
                     </div>
                     <Link 
                       href={`/courses/${assignment.courseId}/assignments/${assignment.id}`}
                       className="text-sm font-medium text-blue-600 hover:underline"
                     >
-                      Start Assignment →
+                      {t("start_assignment")}
                     </Link>
                   </div>
                 </CardContent>
@@ -195,7 +198,7 @@ const MyAssignmentsPage = async () => {
       {/* Submitted Assignments */}
       {submittedAssignments.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold">Submitted Assignments</h2>
+          <h2 className="text-lg font-semibold">{t("submitted_title")}</h2>
           <div className="grid gap-4">
             {submittedAssignments.map((assignment) => {
               const submission = assignment.submissions[0];
@@ -217,11 +220,11 @@ const MyAssignmentsPage = async () => {
                       <div className="flex items-center gap-4 text-sm text-muted-foreground">
                         <div className="flex items-center gap-1">
                           <Calendar className="h-4 w-4" />
-                          Submitted: {format(new Date(submission.submittedAt!), 'PPP')}
+                          {t("submitted_date", { date: format(new Date(submission.submittedAt!), 'PPP') })}
                         </div>
                         {submission.score !== null && (
                           <div className="flex items-center gap-1 font-medium text-green-600">
-                            Score: {submission.score}/{assignment.maxScore}
+                            {t("score")}: {submission.score}/{assignment.maxScore}
                           </div>
                         )}
                       </div>
@@ -229,7 +232,7 @@ const MyAssignmentsPage = async () => {
                         href={`/courses/${assignment.courseId}/assignments/${assignment.id}`}
                         className="text-sm font-medium text-blue-600 hover:underline"
                       >
-                        View Submission →
+                        {t("view_submission")}
                       </Link>
                     </div>
                   </CardContent>
@@ -244,9 +247,9 @@ const MyAssignmentsPage = async () => {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-10">
             <ClipboardList className="h-12 w-12 text-slate-400 mb-4" />
-            <p className="text-lg font-medium text-slate-600 dark:text-slate-400">No assignments yet</p>
+            <p className="text-lg font-medium text-slate-600 dark:text-slate-400">{t("no_assignments")}</p>
             <p className="text-sm text-slate-500 dark:text-slate-500">
-              Enroll in courses to see assignments
+              {t("no_assignments_desc")}
             </p>
           </CardContent>
         </Card>

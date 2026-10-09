@@ -6,7 +6,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import Link from "next/link";
 
+import { getTranslations } from "next-intl/server";
+
 const MyProgressPage = async () => {
+  const t = await getTranslations("dashboard.progress");
   const session = await auth();
   const userId = session?.user?.id;
 
@@ -96,10 +99,10 @@ const MyProgressPage = async () => {
       <div>
         <h1 className="text-2xl font-bold flex items-center gap-2">
           <TrendingUp className="h-7 w-7 text-blue-600" />
-          My Progress
+          {t("title")}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Track your learning journey across all courses
+          {t("subtitle")}
         </p>
       </div>
 
@@ -107,7 +110,7 @@ const MyProgressPage = async () => {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Courses</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("total_courses")}</CardTitle>
             <BookOpen className="h-4 w-4 text-blue-600" />
           </CardHeader>
           <CardContent>
@@ -116,7 +119,7 @@ const MyProgressPage = async () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Completed</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("completed")}</CardTitle>
             <Trophy className="h-4 w-4 text-yellow-600" />
           </CardHeader>
           <CardContent>
@@ -125,7 +128,7 @@ const MyProgressPage = async () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">In Progress</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("in_progress")}</CardTitle>
             <Clock className="h-4 w-4 text-orange-600" />
           </CardHeader>
           <CardContent>
@@ -134,7 +137,7 @@ const MyProgressPage = async () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Overall Progress</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("overall_progress")}</CardTitle>
             <TrendingUp className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
@@ -146,9 +149,9 @@ const MyProgressPage = async () => {
       {/* Overall Progress Bar */}
       <Card>
         <CardHeader>
-          <CardTitle>Overall Learning Progress</CardTitle>
+          <CardTitle>{t("overall_learning_progress")}</CardTitle>
           <CardDescription>
-            {completedChapters} of {totalChapters} chapters completed
+            {t("chapters_completed_summary", { completed: completedChapters, total: totalChapters })}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -158,7 +161,7 @@ const MyProgressPage = async () => {
 
       {/* Course Progress */}
       <div className="space-y-4">
-        <h2 className="text-lg font-semibold">Course-wise Progress</h2>
+        <h2 className="text-lg font-semibold">{t("course_wise_progress")}</h2>
         
         {coursesData.length > 0 ? (
           <div className="grid gap-4">
@@ -169,13 +172,18 @@ const MyProgressPage = async () => {
                     <div className="space-y-1 flex-1">
                       <CardTitle className="text-base">{course.courseTitle}</CardTitle>
                       <CardDescription>
-                        {course.completedChapters} of {course.totalChapters} chapters • {course.passedQuizzes} of {course.totalQuizzes} quizzes passed
+                        {t("course_summary", {
+                          completed: course.completedChapters,
+                          total: course.totalChapters,
+                          passedQuizzes: course.passedQuizzes,
+                          totalQuizzes: course.totalQuizzes,
+                        })}
                       </CardDescription>
                     </div>
                     {course.isCompleted && (
                       <div className="flex items-center gap-1 text-green-600">
                         <CheckCircle className="h-5 w-5" />
-                        <span className="text-sm font-medium">Completed</span>
+                        <span className="text-sm font-medium">{t("completed_badge")}</span>
                       </div>
                     )}
                   </div>
@@ -183,7 +191,7 @@ const MyProgressPage = async () => {
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">Progress</span>
+                      <span className="text-muted-foreground">{t("progress_label")}</span>
                       <span className="font-medium">{course.progressPercentage.toFixed(0)}%</span>
                     </div>
                     <Progress value={course.progressPercentage} className="h-2" />
@@ -193,7 +201,7 @@ const MyProgressPage = async () => {
                     href={`/courses/${course.courseId}`}
                     className="inline-block text-sm font-medium text-blue-600 hover:underline"
                   >
-                    Continue Learning →
+                    {t("continue_learning")}
                   </Link>
                 </CardContent>
               </Card>
@@ -203,9 +211,9 @@ const MyProgressPage = async () => {
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-10">
               <BookOpen className="h-12 w-12 text-slate-400 mb-4" />
-              <p className="text-lg font-medium text-slate-600 dark:text-slate-400">No courses yet</p>
+              <p className="text-lg font-medium text-slate-600 dark:text-slate-400">{t("no_courses")}</p>
               <p className="text-sm text-slate-500 dark:text-slate-500">
-                Enroll in courses to track your progress
+                {t("no_courses_desc")}
               </p>
             </CardContent>
           </Card>

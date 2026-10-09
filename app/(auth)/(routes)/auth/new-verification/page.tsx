@@ -6,7 +6,6 @@ import Link from "next/link";
 import { CheckCircle, XCircle, Loader2, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { newVerification } from "@/actions/new-verification";
-import { LanguageToggle } from "@/components/language-toggle";
 
 export default function NewVerificationPage() {
   const t = useTranslations("auth.verification");
@@ -44,11 +43,7 @@ export default function NewVerificationPage() {
   }, [onSubmit]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4 relative">
-      <div className="absolute top-4 right-4 z-20">
-        <LanguageToggle />
-      </div>
-
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-8 text-center">
         {/* Icon header */}
         <div className="flex justify-center mb-6">

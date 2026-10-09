@@ -13,7 +13,10 @@ type CourseWithProgress = Course & {
 
 type Courses =  CourseWithProgress[];
 
+import { useTranslations } from "next-intl";
+
 const CollectionWatchListPage = () => {
+    const t = useTranslations("dashboard.collections");
     const user = useCurrentUser();
 
   const [watchlistCourses, setwatchlistCourses] = useState<Courses | null>(null);
@@ -40,7 +43,7 @@ const CollectionWatchListPage = () => {
 
 
   if (loading || !watchlistCourses) {
-    return <div>Loading...</div>;
+    return <div>{t("loading")}</div>;
   }
   return (
     <>

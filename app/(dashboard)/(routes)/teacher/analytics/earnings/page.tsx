@@ -13,6 +13,7 @@ import {
   ArrowDownRight
 } from "lucide-react";
 import { OverviewChart } from "../_components/overview-chart";
+import { useTranslations } from "next-intl";
 
 interface EarningsData {
   totalEarnings: number;
@@ -33,6 +34,8 @@ interface EarningsData {
 }
 
 export default function EarningsPage() {
+  const t = useTranslations("teacher.analytics_earnings");
+  const tSide = useTranslations("teacher.analytics_sidebar");
   const [data, setData] = useState<EarningsData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -81,7 +84,7 @@ export default function EarningsPage() {
   }, []);
 
   if (isLoading) {
-    return <div className="p-8">Loading earnings data...</div>;
+    return <div className="p-8">{t("loading")}</div>;
   }
 
   return (
@@ -89,13 +92,13 @@ export default function EarningsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Earnings Analytics</h1>
+          <h1 className="text-3xl font-bold">{t("title")}</h1>
           <p className="text-muted-foreground">
-            Track your revenue and financial performance
+            {t("subtitle")}
           </p>
         </div>
         <Badge variant="outline" className="text-green-600 border-green-600">
-          +${data?.monthlyEarnings?.toFixed(2) || 0} this month
+          {t("this_month_badge", { amount: data?.monthlyEarnings?.toFixed(2) || 0 })}
         </Badge>
       </div>
 
@@ -105,7 +108,7 @@ export default function EarningsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <IndianRupee className="h-4 w-4" />
-              Total Earnings
+              {tSide("total_earnings")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -113,7 +116,7 @@ export default function EarningsPage() {
               ${data?.totalEarnings?.toLocaleString() || 0}
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              All-time revenue
+              {t("all_time_revenue")}
             </p>
           </CardContent>
         </Card>
@@ -122,7 +125,7 @@ export default function EarningsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <Calendar className="h-4 w-4" />
-              Monthly Earnings
+              {t("monthly_earnings")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -138,7 +141,7 @@ export default function EarningsPage() {
               <span className={`text-sm ${data?.monthlyGrowth && data.monthlyGrowth > 0 ? 'text-green-500' : 'text-red-500'}`}>
                 {data?.monthlyGrowth?.toFixed(1) || 0}%
               </span>
-              <span className="text-sm text-muted-foreground">vs last month</span>
+              <span className="text-sm text-muted-foreground">{t("vs_last_month")}</span>
             </div>
           </CardContent>
         </Card>
@@ -147,7 +150,7 @@ export default function EarningsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <TrendingUp className="h-4 w-4" />
-              Average per Student
+              {t("avg_per_student")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -155,7 +158,7 @@ export default function EarningsPage() {
               ${data?.averagePerStudent?.toFixed(2) || 0}
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              Revenue per enrollment
+              {t("rev_per_enrollment")}
             </p>
           </CardContent>
         </Card>
@@ -164,7 +167,7 @@ export default function EarningsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <CreditCard className="h-4 w-4" />
-              Yearly Revenue
+              {t("yearly_revenue")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -172,7 +175,7 @@ export default function EarningsPage() {
               ${data?.yearlyEarnings?.toLocaleString() || 0}
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              Last 12 months
+              {t("last_12_months")}
             </p>
           </CardContent>
         </Card>
@@ -183,7 +186,7 @@ export default function EarningsPage() {
         {/* Earnings Chart */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Earnings Trend (Last 12 Months)</CardTitle>
+            <CardTitle>{t("earnings_trend")}</CardTitle>
           </CardHeader>
           <CardContent>
             <OverviewChart data={data?.earningsChart || []} />
@@ -193,7 +196,7 @@ export default function EarningsPage() {
         {/* Top Performing Courses */}
         <Card>
           <CardHeader>
-            <CardTitle>Top Earning Courses</CardTitle>
+            <CardTitle>{t("top_earning_courses")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {data?.topCourses?.map((course, index) => (
@@ -204,7 +207,7 @@ export default function EarningsPage() {
                     <p className="font-medium">{course.title}</p>
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    {course.enrollments} students enrolled
+                    {t("students_enrolled", { count: course.enrollments })}
                   </p>
                 </div>
                 <div className="text-right">
@@ -212,7 +215,7 @@ export default function EarningsPage() {
                     ${course.earnings.toLocaleString()}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    ${(course.earnings / course.enrollments).toFixed(2)} per student
+                    {t("per_student", { amount: (course.earnings / course.enrollments).toFixed(2) })}
                   </p>
                 </div>
               </div>
@@ -223,32 +226,32 @@ export default function EarningsPage() {
         {/* Payment Methods & Stats */}
         <Card>
           <CardHeader>
-            <CardTitle>Payment Statistics</CardTitle>
+            <CardTitle>{t("payment_statistics")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
-              <span>Successful Payments</span>
+              <span>{t("successful_payments")}</span>
               <span className="font-semibold text-green-600">98.5%</span>
             </div>
             <Progress value={98.5} className="h-2" />
             
             <div className="flex items-center justify-between">
-              <span>Average Processing Time</span>
+              <span>{t("avg_processing_time")}</span>
               <span className="font-semibold">2.3 seconds</span>
             </div>
             
             <div className="flex items-center justify-between">
-              <span>Refund Rate</span>
+              <span>{t("refund_rate")}</span>
               <span className="font-semibold text-red-600">1.2%</span>
             </div>
             <Progress value={1.2} className="h-2" />
             
             <div className="pt-4 border-t">
               <p className="text-sm text-muted-foreground">
-                Next payout: <span className="font-semibold">November 15, 2025</span>
+                {t("next_payout")} <span className="font-semibold">November 15, 2025</span>
               </p>
               <p className="text-sm text-muted-foreground">
-                Pending amount: <span className="font-semibold text-green-600">${data?.monthlyEarnings?.toFixed(2) || 0}</span>
+                {t("pending_amount")} <span className="font-semibold text-green-600">${data?.monthlyEarnings?.toFixed(2) || 0}</span>
               </p>
             </div>
           </CardContent>

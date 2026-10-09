@@ -9,6 +9,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { Course } from "@prisma/client";
+import { useTranslations } from "next-intl";
 
 import {
   Form,
@@ -25,21 +26,22 @@ interface AnnouncementFormProps {
   courseId: string;
 };
 
-const formSchema = z.object({
-  content: z.string().min(1, {
-    message: "content is required",
-  }),
-});
-
 export const AnnouncementForm = ({
   initialData,
   courseId
 }: AnnouncementFormProps) => {
+  const t = useTranslations("teacher.announcements");
   const [isEditing, setIsEditing] = useState(false);
 
   const toggleEdit = () => setIsEditing((current) => !current);
 
   const router = useRouter();
+
+  const formSchema = z.object({
+    content: z.string().min(1, {
+      message: t("content_required"),
+    }),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -53,35 +55,33 @@ export const AnnouncementForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.post(`/api/courses/${courseId}/announcements`, values);
-      toast.success("Announcement Added");
+      toast.success(t("announcement_added"));
       form.reset();
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     }
   }
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Announcement content
+        {t("announcement_content")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Start Writing
+              {t("start_writing")}
             </>
           )}
         </Button>
       </div>
       {!isEditing && (
-        <p className={
-          "text-sm mt-2 text-slate-500 italic"
-        }>
-           No content
+        <p className="text-sm mt-2 text-slate-500 italic">
+          {t("no_content")}
         </p>
       )}
       {isEditing && (
@@ -98,7 +98,7 @@ export const AnnouncementForm = ({
                   <FormControl>
                     <Textarea
                       disabled={isSubmitting}
-                      placeholder="e.g. 'This course is about...'"
+                      placeholder={t("placeholder")}
                       {...field}
                     />
                   </FormControl>
@@ -111,7 +111,7 @@ export const AnnouncementForm = ({
                 disabled={!isValid || isSubmitting}
                 type="submit"
               >
-                Submit
+                {t("submit")}
               </Button>
             </div>
           </form>

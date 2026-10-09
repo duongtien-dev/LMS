@@ -4,7 +4,7 @@ import { getRequestConfig } from 'next-intl/server';
 
 import { COOKIE_NAME_LOCALE, defaultLocale, isLocale } from './config';
 
-const namespaces = ['common', 'course', 'auth'] as const;
+const namespaces = ['common', 'course', 'auth', 'dashboard', 'teacher'] as const;
 
 export default getRequestConfig(async () => {
     const cookieStore = await cookies();

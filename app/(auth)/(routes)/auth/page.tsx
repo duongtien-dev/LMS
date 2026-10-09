@@ -3,24 +3,19 @@
 import Link from "next/link";
 import { GraduationCap, BookOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { LanguageToggle } from "@/components/language-toggle";
 
 const AuthSelectionPage = () => {
   const t = useTranslations("auth.selection");
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4 relative">
-      <div className="absolute top-4 right-4 z-20">
-        <LanguageToggle />
-      </div>
-
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
       <div className="w-full max-w-5xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-black mb-4">
             {t("title")}
           </h1>
-          <p className="text-xl text-purple-300">{t("subtitle")}</p>
+          <p className="text-xl text-purple-500">{t("subtitle")}</p>
         </div>
 
         {/* Cards Container */}

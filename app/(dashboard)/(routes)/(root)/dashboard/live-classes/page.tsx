@@ -8,7 +8,10 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { format } from "date-fns";
 
+import { getTranslations } from "next-intl/server";
+
 const LiveClassesPage = async () => {
+  const t = await getTranslations("dashboard.live_classes");
   const session = await auth();
   const userId = session?.user?.id;
 
@@ -55,9 +58,9 @@ const LiveClassesPage = async () => {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Live Classes</h1>
+        <h1 className="text-2xl font-bold">{t("title")}</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Join live sessions and view recordings
+          {t("subtitle")}
         </p>
       </div>
 
@@ -65,7 +68,7 @@ const LiveClassesPage = async () => {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Live Now</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("live_now")}</CardTitle>
             <PlayCircle className="h-4 w-4 text-red-600 animate-pulse" />
           </CardHeader>
           <CardContent>
@@ -74,7 +77,7 @@ const LiveClassesPage = async () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Upcoming</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("upcoming")}</CardTitle>
             <Calendar className="h-4 w-4 text-blue-600" />
           </CardHeader>
           <CardContent>
@@ -83,7 +86,7 @@ const LiveClassesPage = async () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Past</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("past")}</CardTitle>
             <Video className="h-4 w-4 text-slate-600" />
           </CardHeader>
           <CardContent>
@@ -97,7 +100,7 @@ const LiveClassesPage = async () => {
         <div className="space-y-4">
           <h2 className="text-lg font-semibold text-red-600 flex items-center gap-2">
             <PlayCircle className="h-5 w-5 animate-pulse" />
-            Live Now
+            {t("live_now")}
           </h2>
           <div className="grid gap-4">
             {liveSessions_active.map((session) => (
@@ -108,17 +111,17 @@ const LiveClassesPage = async () => {
                       <CardTitle className="text-base">{session.title}</CardTitle>
                       <CardDescription>{session.course.title}</CardDescription>
                     </div>
-                    <Badge className="bg-red-600 animate-pulse">● LIVE</Badge>
+                    <Badge className="bg-red-600 animate-pulse">{t("live_badge")}</Badge>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <div className="flex items-center justify-between">
                     <div className="text-sm text-muted-foreground">
-                      {session.description || 'No description'}
+                      {session.description || t("no_description")}
                     </div>
                     <Button asChild className="bg-red-600 hover:bg-red-700">
                       <Link href={`/courses/${session.courseId}/live/${session.id}`}>
-                        Join Now →
+                        {t("join_now")}
                       </Link>
                     </Button>
                   </div>
@@ -132,7 +135,7 @@ const LiveClassesPage = async () => {
       {/* Upcoming Sessions */}
       {upcomingSessions.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold">Upcoming Sessions</h2>
+          <h2 className="text-lg font-semibold">{t("upcoming")}</h2>
           <div className="grid gap-4">
             {upcomingSessions.map((session) => (
               <Card key={session.id}>
@@ -142,7 +145,7 @@ const LiveClassesPage = async () => {
                       <CardTitle className="text-base">{session.title}</CardTitle>
                       <CardDescription>{session.course.title}</CardDescription>
                     </div>
-                    <Badge variant="outline">Scheduled</Badge>
+                    <Badge variant="outline">{t("scheduled")}</Badge>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -155,7 +158,7 @@ const LiveClassesPage = async () => {
                     </div>
                     <Button variant="outline" asChild>
                       <Link href={`/courses/${session.courseId}`}>
-                        View Course →
+                        {t("view_course")}
                       </Link>
                     </Button>
                   </div>
@@ -169,7 +172,7 @@ const LiveClassesPage = async () => {
       {/* Past Sessions */}
       {pastSessions.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold">Past Sessions</h2>
+          <h2 className="text-lg font-semibold">{t("past")}</h2>
           <div className="grid gap-4">
             {pastSessions.slice(0, 10).map((session) => (
               <Card key={session.id}>
@@ -179,7 +182,7 @@ const LiveClassesPage = async () => {
                       <CardTitle className="text-base">{session.title}</CardTitle>
                       <CardDescription>{session.course.title}</CardDescription>
                     </div>
-                    <Badge variant="secondary">Ended</Badge>
+                    <Badge variant="secondary">{t("ended")}</Badge>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -187,12 +190,12 @@ const LiveClassesPage = async () => {
                     <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
-                        Ended: {session.endedAt ? format(new Date(session.endedAt), 'PPP') : 'Recently'}
+                        {session.endedAt ? t("ended_date", { date: format(new Date(session.endedAt), 'PPP') }) : t("recently")}
                       </div>
                     </div>
                     <Button variant="outline" asChild>
                       <Link href={`/courses/${session.courseId}`}>
-                        View Course →
+                        {t("view_course")}
                       </Link>
                     </Button>
                   </div>
@@ -207,9 +210,9 @@ const LiveClassesPage = async () => {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-10">
             <Video className="h-12 w-12 text-slate-400 mb-4" />
-            <p className="text-lg font-medium text-slate-600 dark:text-slate-400">No live classes yet</p>
+            <p className="text-lg font-medium text-slate-600 dark:text-slate-400">{t("no_live_classes")}</p>
             <p className="text-sm text-slate-500 dark:text-slate-500">
-              Check back later for scheduled sessions
+              {t("no_live_classes_desc")}
             </p>
           </CardContent>
         </Card>

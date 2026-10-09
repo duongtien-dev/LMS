@@ -2,12 +2,12 @@
 
 import * as z from "zod";
 import axios from "axios";
-import { Pencil, PlusCircle, ImageIcon, File, Loader2, X, Upload, Link as LinkIcon, FileSpreadsheet, Archive } from "lucide-react";
+import { Pencil, PlusCircle, File, Loader2, X, Upload, Link as LinkIcon, FileSpreadsheet, Archive } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { Attachment, Course } from "@prisma/client";
-import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -30,6 +30,8 @@ export const AttachmentForm = ({
   initialData,
   courseId
 }: AttachmentFormProps) => {
+  const t = useTranslations("teacher.course_forms");
+  const tSetup = useTranslations("teacher.course_setup");
   const [isEditing, setIsEditing] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [linkUrl, setLinkUrl] = useState("");
@@ -47,11 +49,11 @@ export const AttachmentForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.post(`/api/courses/${courseId}/attachments`, values);
-      toast.success("Attachment added");
+      toast.success(tSetup("course_updated"));
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(tSetup("something_went_wrong"));
     }
   };
 
@@ -71,10 +73,10 @@ export const AttachmentForm = ({
     try {
       setDeletingId(id);
       await axios.delete(`/api/courses/${courseId}/attachments/${id}`);
-      toast.success("Attachment deleted");
+      toast.success(tSetup("course_deleted"));
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(tSetup("something_went_wrong"));
     } finally {
       setDeletingId(null);
     }
@@ -83,15 +85,15 @@ export const AttachmentForm = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Course attachments
+        {t("attachments_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing && (
-            <>Cancel</>
+            <>{t("cancel")}</>
           )}
           {!isEditing && (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />
-              Add a file
+              {t("attachments_add")}
             </>
           )}
         </Button>
@@ -100,7 +102,7 @@ export const AttachmentForm = ({
         <>
           {initialData.attachments.length === 0 && (
             <p className="text-sm mt-2 text-slate-500 italic">
-              No attachments yet
+              {t("attachments_empty")}
             </p>
           )}
           {initialData.attachments.length > 0 && (
@@ -180,7 +182,6 @@ export const AttachmentForm = ({
                 endpoint="courseAttachment"
                 onChange={(url) => {
                   if (url) {
-                    // Detect file type from URL
                     let fileType = "other";
                     if (url.includes(".pdf")) fileType = "pdf";
                     else if (url.includes(".xls") || url.includes(".xlsx")) fileType = "excel";

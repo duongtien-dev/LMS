@@ -4,7 +4,6 @@ import Link from "next/link";
 import { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
-import { LanguageToggle } from "@/components/language-toggle";
 
 interface FooterLink {
   text: string;
@@ -49,13 +48,10 @@ export const AuthFormLayout = ({
   return (
     <div
       className={cn(
-        "min-h-screen flex items-center justify-center bg-gradient-to-br p-4 relative",
+        "min-h-screen flex items-center justify-center bg-gradient-to-br p-4",
         bgGradient,
       )}
     >
-      <div className="absolute top-4 right-4 z-20">
-        <LanguageToggle />
-      </div>
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-2xl p-8">
           {/* Header */}

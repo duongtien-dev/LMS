@@ -15,7 +15,10 @@ import { format } from "date-fns";
 import Image from "next/image";
 import { StudentCertificatePreview } from "@/components/certificates/student-certificate-preview";
 
+import { getTranslations } from "next-intl/server";
+
 const MyCertificatesPage = async () => {
+  const t = await getTranslations("dashboard.certificates");
   const session = await auth();
   const userId = session?.user?.id;
   const userName = session?.user?.name;
@@ -47,10 +50,10 @@ const MyCertificatesPage = async () => {
       <div>
         <h1 className="text-2xl font-bold flex items-center gap-2">
           <Trophy className="h-7 w-7 text-yellow-600" />
-          My Certificates
+          {t("title")}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          All certificates you&apos;ve earned from completed courses
+          {t("subtitle")}
         </p>
       </div>
 
@@ -58,7 +61,7 @@ const MyCertificatesPage = async () => {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">
-            Total Certificates Earned
+            {t("total_earned")}
           </CardTitle>
           <Award className="h-4 w-4 text-yellow-600" />
         </CardHeader>
@@ -80,7 +83,7 @@ const MyCertificatesPage = async () => {
                     </CardTitle>
                     <CardDescription className="flex items-center gap-2">
                       <Calendar className="h-3 w-3" />
-                      Issued: {format(new Date(certificate.issueDate), "PPP")}
+                      {t("issued", { date: format(new Date(certificate.issueDate), "PPP") })}
                     </CardDescription>
                   </div>
                   <Award className="h-8 w-8 text-yellow-600" />
@@ -98,7 +101,7 @@ const MyCertificatesPage = async () => {
                 {/* Details */}
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Student Name:</span>
+                    <span className="text-muted-foreground">{t("student_name")}</span>
                     <span className="font-medium">
                       {certificate.studentName}
                     </span>
@@ -106,7 +109,7 @@ const MyCertificatesPage = async () => {
 
                   {certificate.grade && (
                     <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Grade:</span>
+                      <span className="text-muted-foreground">{t("grade")}</span>
                       <Badge variant="default">{certificate.grade}</Badge>
                     </div>
                   )}
@@ -114,7 +117,7 @@ const MyCertificatesPage = async () => {
                   {certificate.verificationCode && (
                     <div className="flex items-center justify-between">
                       <span className="text-muted-foreground">
-                        Verification Code:
+                        {t("verification_code")}
                       </span>
                       <code className="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">
                         {certificate.verificationCode}
@@ -125,7 +128,7 @@ const MyCertificatesPage = async () => {
                   {certificate.skills && certificate.skills.length > 0 && (
                     <div className="space-y-1">
                       <span className="text-muted-foreground">
-                        Skills Acquired:
+                        {t("skills_acquired")}
                       </span>
                       <div className="flex flex-wrap gap-1">
                         {certificate.skills.map((skill, idx) => (
@@ -144,7 +147,7 @@ const MyCertificatesPage = async () => {
                   {certificate.hoursCompleted && (
                     <div className="flex items-center justify-between">
                       <span className="text-muted-foreground">
-                        Hours Completed:
+                        {t("hours_completed")}
                       </span>
                       <span className="font-medium">
                         {certificate.hoursCompleted}h
@@ -163,7 +166,7 @@ const MyCertificatesPage = async () => {
                     )}_Certificate.pdf`}
                   >
                     <Download className="h-4 w-4 mr-2" />
-                    Download Certificate
+                    {t("download_certificate")}
                   </a>
                 </Button>
               </CardContent>
@@ -175,11 +178,10 @@ const MyCertificatesPage = async () => {
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Award className="h-16 w-16 text-slate-300 dark:text-slate-700 mb-4" />
             <p className="text-lg font-medium text-slate-600 dark:text-slate-400 mb-2">
-              No certificates yet
+              {t("no_certificates")}
             </p>
             <p className="text-sm text-slate-500 dark:text-slate-500 text-center max-w-md">
-              Complete courses and meet the requirements to earn certificates.
-              They will appear here once issued by your instructor.
+              {t("no_certificates_desc")}
             </p>
           </CardContent>
         </Card>

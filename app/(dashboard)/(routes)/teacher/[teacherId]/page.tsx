@@ -9,12 +9,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { getTranslations } from "next-intl/server";
 
 const TeacherProfilePage = async ({
   params
 }: {
   params: { teacherId: string }
 }) => {
+  const t = await getTranslations("teacher.profile");
   const user = await currentUser();
   const userId = user?.id;
 
@@ -126,18 +128,18 @@ const TeacherProfilePage = async ({
                           </span>
                         </div>
                         <span className="text-slate-600 dark:text-slate-400">
-                          ({totalReviews} {totalReviews === 1 ? "review" : "reviews"})
+                          ({totalReviews} {totalReviews === 1 ? t("reviews_single") : t("reviews_plural")})
                         </span>
                       </div>
                       
                       <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
                         <Users className="w-5 h-5" />
-                        <span className="font-semibold">{totalStudents}</span> students
+                        <span className="font-semibold">{totalStudents}</span> {t("students")}
                       </div>
                       
                       <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
                         <BookOpen className="w-5 h-5" />
-                        <span className="font-semibold">{totalCourses}</span> {totalCourses === 1 ? "course" : "courses"}
+                        <span className="font-semibold">{totalCourses}</span> {totalCourses === 1 ? t("courses_single") : t("courses_plural")}
                       </div>
                     </div>
                   </div>
@@ -190,7 +192,7 @@ const TeacherProfilePage = async ({
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <GraduationCap className="w-5 h-5" />
-                    About Me
+                    {t("about_me")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -207,7 +209,7 @@ const TeacherProfilePage = async ({
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Award className="w-5 h-5" />
-                    Achievements
+                    {t("achievements")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -230,10 +232,10 @@ const TeacherProfilePage = async ({
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <BookOpen className="w-5 h-5" />
-                  Courses by {teacher.name}
+                  {t("courses_by", { name: teacher.name || "" })}
                 </CardTitle>
                 <CardDescription>
-                  {totalCourses} {totalCourses === 1 ? "course" : "courses"} available
+                  {t("courses_available", { count: totalCourses })}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -289,7 +291,7 @@ const TeacherProfilePage = async ({
                                 
                                 <div className="flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400">
                                   <Users className="w-4 h-4" />
-                                  <span>{course.purchases.length} students</span>
+                                  <span>{course.purchases.length} {t("students")}</span>
                                 </div>
 
                                 {course.category && (
@@ -300,14 +302,14 @@ const TeacherProfilePage = async ({
 
                                 {isPurchased && (
                                   <Badge className="text-xs bg-green-500">
-                                    Enrolled
+                                    {t("enrolled")}
                                   </Badge>
                                 )}
                               </div>
 
                               <div className="flex items-center justify-between mt-2">
                                 <div className="text-sm text-slate-600 dark:text-slate-400">
-                                  {course.chapters.length} chapters
+                                  {t("chapters_count", { count: course.chapters.length })}
                                 </div>
                                 
                                 {course.price !== null ? (
@@ -315,7 +317,7 @@ const TeacherProfilePage = async ({
                                     ₹{course.price.toFixed(2)}
                                   </span>
                                 ) : (
-                                  <Badge className="bg-green-500">Free</Badge>
+                                  <Badge className="bg-green-500">{t("free")}</Badge>
                                 )}
                               </div>
                             </div>
@@ -336,14 +338,14 @@ const TeacherProfilePage = async ({
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <TrendingUp className="w-5 h-5" />
-                  Statistics
+                  {t("statistics")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-950 rounded-lg">
                   <div className="flex items-center gap-2">
                     <Users className="w-5 h-5 text-blue-600" />
-                    <span className="text-sm font-medium">Total Students</span>
+                    <span className="text-sm font-medium">{t("total_students")}</span>
                   </div>
                   <span className="text-xl font-bold text-blue-600">{totalStudents}</span>
                 </div>
@@ -351,7 +353,7 @@ const TeacherProfilePage = async ({
                 <div className="flex items-center justify-between p-3 bg-purple-50 dark:bg-purple-950 rounded-lg">
                   <div className="flex items-center gap-2">
                     <BookOpen className="w-5 h-5 text-purple-600" />
-                    <span className="text-sm font-medium">Courses</span>
+                    <span className="text-sm font-medium">{t("courses")}</span>
                   </div>
                   <span className="text-xl font-bold text-purple-600">{totalCourses}</span>
                 </div>
@@ -359,7 +361,7 @@ const TeacherProfilePage = async ({
                 <div className="flex items-center justify-between p-3 bg-yellow-50 dark:bg-yellow-950 rounded-lg">
                   <div className="flex items-center gap-2">
                     <Star className="w-5 h-5 text-yellow-600" />
-                    <span className="text-sm font-medium">Average Rating</span>
+                    <span className="text-sm font-medium">{t("average_rating")}</span>
                   </div>
                   <span className="text-xl font-bold text-yellow-600">
                     {averageRating.toFixed(1)}
@@ -369,7 +371,7 @@ const TeacherProfilePage = async ({
                 <div className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-950 rounded-lg">
                   <div className="flex items-center gap-2">
                     <Award className="w-5 h-5 text-green-600" />
-                    <span className="text-sm font-medium">Reviews</span>
+                    <span className="text-sm font-medium">{t("reviews")}</span>
                   </div>
                   <span className="text-xl font-bold text-green-600">{totalReviews}</span>
                 </div>
@@ -382,7 +384,7 @@ const TeacherProfilePage = async ({
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Star className="w-5 h-5" />
-                    Recent Reviews
+                    {t("recent_reviews")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">

@@ -105,7 +105,7 @@ const DoughnutChart: React.FC<DoughnutChartProps> = ({
           },
           tooltip: {
             callbacks: {
-              label: function (context) {
+              label: function (context: any) {
                 const label = context.label || "";
                 const value = context.parsed || 0;
                 const total = context.dataset.data.reduce(

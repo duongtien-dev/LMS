@@ -11,7 +11,10 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { cn } from "@/lib/utils";
 
+import { useTranslations } from "next-intl";
+
 const NotificationPage = () => {
+  const t = useTranslations("dashboard.notifications");
   const [notification, setNotification] = useState<{
     id?: string;
     courseName?: string;
@@ -66,9 +69,9 @@ const NotificationPage = () => {
       try {
         await axios.patch(`/api/user/notifications/${id}`);
         setNotification(prev => ({ ...prev, isRead: true }));
-        toast.success("Successully, Marked as Read")
+        toast.success(t("success_mark"));
       } catch (error) {
-        toast.error("Failed to mark notification as read");
+        toast.error(t("error_mark"));
         console.error("Failed to mark notification as read:", error);
       }
       finally{
@@ -82,7 +85,7 @@ const NotificationPage = () => {
       <div>
         <div className="flex items-center gap-x-2">
           <IconBadge icon={LayoutDashboard} />
-          <h2 className="text-xl">Your Notification</h2>
+          <h2 className="text-xl">{t("title")}</h2>
         </div>
       </div>
 
@@ -108,11 +111,11 @@ const NotificationPage = () => {
       {!loading && (
     !isRead ? (
       <Button type="button" onClick={handleMarkAsRead}>
-        { markingRead ?  <Loader className="h-4 w-4 text-white animate-spin" /> :  "Mark as Read"} 
+        { markingRead ?  <Loader className="h-4 w-4 text-white animate-spin" /> :  t("mark_as_read")} 
       </Button>
     ) : (
       <Button disabled variant="outline">
-        <CheckCircleIcon className="h-5 w-5 text-custom-primary mr-1" aria-hidden="true" /> Already Read
+        <CheckCircleIcon className="h-5 w-5 text-custom-primary mr-1" aria-hidden="true" /> {t("already_read")}
       </Button>
     )
   )}

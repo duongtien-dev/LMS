@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
 
 interface UpdateDialogProps {
     onClose: () => void;
@@ -19,6 +20,7 @@ interface UpdateDialogProps {
 }
 
 export const UpdateDialog: React.FC<UpdateDialogProps> = ({ onClose, userId }) => {
+    const t = useTranslations("dashboard.profile_update_dialog");
     const [open, setOpen] = useState(true);
     const [rollno, setRollno] = useState("");
 
@@ -59,15 +61,15 @@ export const UpdateDialog: React.FC<UpdateDialogProps> = ({ onClose, userId }) =
             <Dialog open={open} onOpenChange={setOpen}>
                 <DialogContent className="sm:max-w-[450px]">
                     <DialogHeader>
-                        <DialogTitle>Complete your Profile</DialogTitle>
+                        <DialogTitle>{t("title")}</DialogTitle>
                         <DialogDescription>
-                            Enter details to complete your profile. Click save when you&apos;re done.
+                            {t("description")}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         <div className="grid grid-cols-4 items-center gap-4">
                             <Label htmlFor="rollno" className="text-right">
-                                Roll Number
+                                {t("roll_number")}
                             </Label>
                             <Input
                                 id="rollno"
@@ -79,7 +81,7 @@ export const UpdateDialog: React.FC<UpdateDialogProps> = ({ onClose, userId }) =
                     </div>
                     <DialogFooter>
                         <Button onClick={handleClose} type="button">
-                            Save changes
+                            {t("save_changes")}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

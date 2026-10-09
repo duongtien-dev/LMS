@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 
 import { TitleForm } from "./_components/title-form";
@@ -181,6 +182,8 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
     return redirect("/");
   }
 
+  const t = await getTranslations("teacher.course_setup");
+
   const requiredFields = [
     course.title,
     course.description,
@@ -203,8 +206,8 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
         <Banner
           label={
             course.adminComment
-              ? `This course was unpublished by admin: ${course.adminComment}`
-              : "This course is unpublished. It will not be visible to the students."
+              ? t("unpublished_by_admin", { comment: course.adminComment })
+              : t("unpublished_banner")
           }
         />
       )}
@@ -212,9 +215,9 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
       <div className="p-6">
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-y-2">
-            <h1 className="text-2xl font-medium">Course setup</h1>
+            <h1 className="text-2xl font-medium">{t("title")}</h1>
             <span className="text-sm text-slate-700">
-              Complete all fields {completionText}
+              {t("complete_fields", { completionText })}
             </span>
           </div>
           <Actions
@@ -227,7 +230,7 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
           <div>
             <div className="flex items-center gap-x-2">
               <IconBadge icon={LayoutDashboard} />
-              <h2 className="text-xl">Customize your course</h2>
+              <h2 className="text-xl">{t("customize_title")}</h2>
             </div>
             <TitleForm initialData={course} courseId={course.id} />
             <DescriptionForm initialData={course} courseId={course.id} />
@@ -258,35 +261,35 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
             <div>
               <div className="flex items-center gap-x-2">
                 <IconBadge icon={ListChecks} />
-                <h2 className="text-xl">Course chapters</h2>
+                <h2 className="text-xl">{t("chapters_title")}</h2>
               </div>
               <ChaptersForm initialData={course} courseId={course.id} />
             </div>
             <div>
               <div className="flex items-center gap-x-2">
                 <IconBadge icon={File} />
-                <h2 className="text-xl">Resources & Attachments</h2>
+                <h2 className="text-xl">{t("resources_title")}</h2>
               </div>
               <AttachmentForm initialData={course} courseId={course.id} />
             </div>
             <div>
               <div className="flex items-center gap-x-2">
                 <IconBadge icon={GraduationCap} />
-                <h2 className="text-xl">Final Exam</h2>
+                <h2 className="text-xl">{t("final_exam_title")}</h2>
               </div>
               <div className="mt-2">
                 <div className="border bg-slate-100 rounded-md p-4">
                   <div className="font-medium flex items-center justify-between">
-                    Manage Final Exams
+                    {t("manage_final_exams")}
                     <Link href={`/teacher/courses/${course.id}/final-exams`}>
                       <Button variant="ghost">
                         <Pencil className="h-4 w-4 mr-2" />
-                        Manage Exams
+                        {t("manage_exams_btn")}
                       </Button>
                     </Link>
                   </div>
                   <p className="text-sm mt-2">
-                    Create and manage comprehensive final exams for your course
+                    {t("final_exam_desc")}
                   </p>
                 </div>
               </div>
@@ -294,7 +297,7 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
             <div>
               <div className="flex items-center gap-x-2">
                 <IconBadge icon={Award} />
-                <h2 className="text-xl">Certificate Template</h2>
+                <h2 className="text-xl">{t("certificate_template_title")}</h2>
               </div>
               <div className="mt-2">
                 <CertificateManager
@@ -311,3 +314,4 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
 };
 
 export default CourseIdPage;
+

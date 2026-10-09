@@ -3,7 +3,10 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { CoursesList } from "@/components/courses/courses-list";
 
+import { getTranslations } from "next-intl/server";
+
 const MyCoursesPage = async () => {
+  const t = await getTranslations("dashboard.my_courses");
   const session = await auth();
   const userId = session?.user?.id;
 
@@ -55,9 +58,9 @@ const MyCoursesPage = async () => {
   return (
     <div className="p-6 space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">My Courses</h1>
-        <p className="text- text-slate-600 dark:text-slate-400">
-          All courses you&apos;ve enrolled in
+        <h1 className="text-2xl font-bold">{t("title")}</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          {t("subtitle")}
         </p>
       </div>
       <CoursesList items={courses} />

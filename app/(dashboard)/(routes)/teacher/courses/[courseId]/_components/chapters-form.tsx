@@ -9,6 +9,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { Chapter, Course } from "@prisma/client";
+import { useTranslations } from "next-intl";
 
 import {
   Form,
@@ -36,6 +37,8 @@ export const ChaptersForm = ({
   initialData,
   courseId
 }: ChaptersFormProps) => {
+  const t = useTranslations("teacher.course_forms");
+  const tSetup = useTranslations("teacher.course_setup");
   const [isCreating, setIsCreating] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
 
@@ -57,11 +60,11 @@ export const ChaptersForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.post(`/api/courses/${courseId}/chapters`, values);
-      toast.success("Chapter created");
+      toast.success(tSetup("course_updated"));
       toggleCreating();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(tSetup("something_went_wrong"));
     }
   }
 
@@ -72,10 +75,10 @@ export const ChaptersForm = ({
       await axios.put(`/api/courses/${courseId}/chapters/reorder`, {
         list: updateData
       });
-      toast.success("Chapters reordered");
+      toast.success(tSetup("course_updated"));
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(tSetup("something_went_wrong"));
     } finally {
       setIsUpdating(false);
     }
@@ -93,14 +96,14 @@ export const ChaptersForm = ({
         </div>
       )}
       <div className="font-medium flex items-center justify-between">
-        Course chapters
+        {t("chapters_label")}
         <Button onClick={toggleCreating} variant="ghost">
           {isCreating ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />
-              Add a chapter
+              {t("chapters_add")}
             </>
           )}
         </Button>
@@ -119,7 +122,7 @@ export const ChaptersForm = ({
                   <FormControl>
                     <Input
                       disabled={isSubmitting}
-                      placeholder="e.g. 'Introduction to the course'"
+                      placeholder={t("chapters_placeholder")}
                       {...field}
                     />
                   </FormControl>
@@ -131,7 +134,7 @@ export const ChaptersForm = ({
               disabled={!isValid || isSubmitting}
               type="submit"
             >
-              Create
+              {t("chapters_create")}
             </Button>
           </form>
         </Form>
@@ -141,7 +144,7 @@ export const ChaptersForm = ({
           "text-sm mt-2",
           !initialData.chapters.length && "text-slate-500 italic"
         )}>
-          {!initialData.chapters.length && "No chapters"}
+          {!initialData.chapters.length && t("chapters_empty")}
           <ChaptersList
             onEdit={onEdit}
             onReorder={onReorder}
@@ -151,7 +154,7 @@ export const ChaptersForm = ({
       )}
       {!isCreating && (
         <p className="text-xs text-muted-foreground mt-4">
-          Drag and drop to reorder the chapters
+          {t("chapters_reorder_hint")}
         </p>
       )}
     </div>

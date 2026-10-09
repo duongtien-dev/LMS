@@ -30,10 +30,12 @@ import {
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetStudentAnalyticsQuery } from "@/lib/storeApi";
+import { useTranslations } from "next-intl";
 
 const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#8884D8"];
 
 export default function StudentAnalyticsPage() {
+  const t = useTranslations("dashboard.student_analytics");
   const { data, isLoading } = useGetStudentAnalyticsQuery();
 
   useEffect(() => {
@@ -56,7 +58,7 @@ export default function StudentAnalyticsPage() {
   if (!data) {
     return (
       <div className="p-6">
-        <p className="text-muted-foreground">No analytics data available</p>
+        <p className="text-muted-foreground">{t("no_data")}</p>
       </div>
     );
   }
@@ -71,9 +73,9 @@ export default function StudentAnalyticsPage() {
     <RoleProtectedPage allowedRole={UserRole.USER}>
       <div className="p-6 space-y-6">
         <div>
-          <h1 className="text-3xl font-bold">Your Learning Analytics</h1>
+          <h1 className="text-3xl font-bold">{t("title")}</h1>
           <p className="text-muted-foreground mt-1">
-            Track your progress and performance
+            {t("subtitle")}
           </p>
         </div>
 
@@ -82,7 +84,7 @@ export default function StudentAnalyticsPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Total Courses
+                {t("total_courses")}
               </CardTitle>
               <BookOpen className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
@@ -91,28 +93,28 @@ export default function StudentAnalyticsPage() {
                 {data.overview.totalCourses}
               </div>
               <p className="text-xs text-muted-foreground">
-                {data.overview.completedCourses} completed
+                {t("completed_count", { count: data.overview.completedCourses })}
               </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Watch Time</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("watch_time")}</CardTitle>
               <Clock className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
                 {formatTime(data.overview.totalWatchTime)}
               </div>
-              <p className="text-xs text-muted-foreground">Total time spent</p>
+              <p className="text-xs text-muted-foreground">{t("total_time_spent")}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Average Progress
+                {t("average_progress")}
               </CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
@@ -129,21 +131,21 @@ export default function StudentAnalyticsPage() {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">In Progress</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("in_progress")}</CardTitle>
               <Target className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
                 {data.overview.inProgressCourses}
               </div>
-              <p className="text-xs text-muted-foreground">Active courses</p>
+              <p className="text-xs text-muted-foreground">{t("active_courses")}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Certificates
+                {t("certificates")}
               </CardTitle>
               <Award className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
@@ -151,14 +153,14 @@ export default function StudentAnalyticsPage() {
               <div className="text-2xl font-bold">
                 {data.overview.certificatesEarned}
               </div>
-              <p className="text-xs text-muted-foreground">Earned</p>
+              <p className="text-xs text-muted-foreground">{t("earned")}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Quiz Performance
+                {t("quiz_performance")}
               </CardTitle>
               <Trophy className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
@@ -174,7 +176,7 @@ export default function StudentAnalyticsPage() {
                   : 0}
                 %
               </div>
-              <p className="text-xs text-muted-foreground">Average score</p>
+              <p className="text-xs text-muted-foreground">{t("average_score")}</p>
             </CardContent>
           </Card>
         </div>
@@ -182,7 +184,7 @@ export default function StudentAnalyticsPage() {
         {/* Course Progress */}
         <Card>
           <CardHeader>
-            <CardTitle>Course Progress</CardTitle>
+            <CardTitle>{t("course_progress")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -193,7 +195,10 @@ export default function StudentAnalyticsPage() {
                       {course.courseTitle}
                     </span>
                     <span className="text-sm text-muted-foreground">
-                      {course.chaptersCompleted}/{course.totalChapters} chapters
+                      {t("chapters_count", {
+                        completed: course.chaptersCompleted,
+                        total: course.totalChapters,
+                      })}
                     </span>
                   </div>
                   <Progress value={course.progress} />
@@ -208,7 +213,7 @@ export default function StudentAnalyticsPage() {
           {/* Weekly Activity */}
           <Card>
             <CardHeader>
-              <CardTitle>Weekly Activity</CardTitle>
+              <CardTitle>{t("weekly_activity")}</CardTitle>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
@@ -222,13 +227,13 @@ export default function StudentAnalyticsPage() {
                     type="monotone"
                     dataKey="watchTime"
                     stroke="#8884d8"
-                    name="Watch Time (min)"
+                    name={t("watch_time_legend")}
                   />
                   <Line
                     type="monotone"
                     dataKey="chaptersCompleted"
                     stroke="#82ca9d"
-                    name="Chapters Completed"
+                    name={t("chapters_completed_legend")}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -238,7 +243,7 @@ export default function StudentAnalyticsPage() {
           {/* Category Distribution */}
           <Card>
             <CardHeader>
-              <CardTitle>Learning Categories</CardTitle>
+              <CardTitle>{t("learning_categories")}</CardTitle>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
@@ -271,7 +276,7 @@ export default function StudentAnalyticsPage() {
         {data.quizPerformance.length > 0 && (
           <Card>
             <CardHeader>
-              <CardTitle>Quiz Performance</CardTitle>
+              <CardTitle>{t("quiz_performance")}</CardTitle>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
@@ -280,7 +285,7 @@ export default function StudentAnalyticsPage() {
                   <XAxis dataKey="quizTitle" />
                   <YAxis />
                   <Tooltip />
-                  <Bar dataKey="percentage" fill="#8884d8" name="Score %" />
+                  <Bar dataKey="percentage" fill="#8884d8" name={t("score_percent")} />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>

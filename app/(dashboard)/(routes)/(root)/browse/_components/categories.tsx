@@ -32,18 +32,49 @@ const iconMap: Record<string, IconType> = {
   "Textile Technology": GiSewingString,
 };
 
+import { useTranslations } from "next-intl";
+
 export const Categories = ({
   items,
 }: CategoriesProps) => {
+  const t = useTranslations("dashboard.browse.categories");
+  
+  const categoryKeyMap: Record<string, string> = {
+    "All": "all",
+    "Biotechnology": "biotechnology",
+    "Chemical Engineering": "chemical_engineering",
+    "Civil Engineering": "civil_engineering",
+    "Computer Science and Engineering": "computer_science_and_engineering",
+    "Electronics and Communication Engineering": "electronics_and_communication_engineering",
+    "Electrical Engineering": "electrical_engineering",
+    "Industrial and Production Engineering": "industrial_and_production_engineering",
+    "Information Technology": "information_technology",
+    "Instrumentation and Control Engineering": "instrumentation_and_control_engineering",
+    "Mechanical Engineering": "mechanical_engineering",
+    "Textile Technology": "textile_technology",
+  };
+
   const allCategory = { id: "all", name: "All" };
   const categories = [allCategory, ...items];
+
+  const getLabel = (name: string) => {
+    const key = categoryKeyMap[name];
+    if (key) {
+      try {
+        return t(key);
+      } catch {
+        return name;
+      }
+    }
+    return name;
+  };
 
   return (
     <div className="flex items-center gap-x-2 overflow-x-auto pb-2">
       {categories.map((item) => (
         <CategoryItem
           key={item.id}
-          label={item.name}
+          label={getLabel(item.name)}
           icon={iconMap[item.name]}
           value={item.id}
         />

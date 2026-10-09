@@ -10,12 +10,14 @@ interface searchInputProps{
     setValue: React.Dispatch<React.SetStateAction<string>>,
     debouncedValue: string,
 }
+import { useTranslations } from "next-intl";
+
 export function SearchInput({
 value,
 setValue,
 debouncedValue
 }:searchInputProps) {
-
+  const t = useTranslations("dashboard.instructors");
 
   const router = useRouter();
   const pathname = usePathname();
@@ -41,7 +43,7 @@ debouncedValue
       onChange={(e) => setValue(e.target.value)}
       value={value}
       className=" w-[170px] md:w-[300px] pl-9 rounded-full text-xs sm:text-sm bg-slate-100 focus-visible:ring-slate-200"
-      placeholder="Search for Instructor"
+      placeholder={t("search_placeholder")}
     />
   </div>
   )

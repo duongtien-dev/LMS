@@ -4,7 +4,10 @@ import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+import { getTranslations } from "next-intl/server";
+
 const MessagesPage = async () => {
+  const t = await getTranslations("dashboard.messages");
   const user = await currentUser();
 
   if (!user?.id) {
@@ -20,12 +23,12 @@ const MessagesPage = async () => {
     <div className="p-6 space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Messages</CardTitle>
+          <CardTitle>{t("title")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {messages.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              You have no messages yet.
+              {t("no_messages")}
             </p>
           ) : (
             <div className="space-y-4">
@@ -35,7 +38,7 @@ const MessagesPage = async () => {
                   className="border rounded-md p-3 space-y-1 bg-card"
                 >
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>From: Admin</span>
+                    <span>{t("from_admin")}</span>
                     <span>{new Date(message.createdAt).toLocaleString()}</span>
                   </div>
                   <h3 className="font-semibold text-sm">{message.title}</h3>

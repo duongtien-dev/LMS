@@ -36,6 +36,7 @@ import {
   useGetTeacherReviewsQuery,
   useGetTeacherEarningsQuery,
 } from "@/lib/storeApi";
+import { useTranslations } from "next-intl";
 
 type RecentStudent = {
   name: string;
@@ -59,6 +60,8 @@ type EarningsData = {
 };
 
 export function AnalyticsDashboard() {
+  const t = useTranslations("teacher.analytics_dashboard");
+  const tSide = useTranslations("teacher.analytics_sidebar");
   const { data: overview, isLoading: loadingOverview } =
     useGetTeacherOverviewQuery();
   const { data: recentStudentsData, isLoading: loadingStudents } =
@@ -106,14 +109,14 @@ export function AnalyticsDashboard() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Analytics Dashboard
+            {t("title")}
           </h1>
           <p className="text-muted-foreground">
-            Track your teaching performance and earnings
+            {t("subtitle")}
           </p>
         </div>
         <Badge variant="secondary" className="text-sm">
-          Updated {new Date().toLocaleDateString()}
+          {t("updated", { date: new Date().toLocaleDateString() })}
         </Badge>
       </div>
 
@@ -122,7 +125,7 @@ export function AnalyticsDashboard() {
         <Card className="border-l-4 border-l-green-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Earnings
+              {tSide("total_earnings")}
             </CardTitle>
             <IndianRupee className="h-4 w-4 text-green-600" />
           </CardHeader>
@@ -131,7 +134,7 @@ export function AnalyticsDashboard() {
               ${data?.totalEarnings?.toLocaleString() || 0}
             </div>
             <p className="text-xs text-muted-foreground">
-              +${data?.monthlyEarnings || 0} this month
+              {t("this_month_gain", { amount: data?.monthlyEarnings || 0 })}
             </p>
           </CardContent>
         </Card>
@@ -139,7 +142,7 @@ export function AnalyticsDashboard() {
         <Card className="border-l-4 border-l-blue-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Students
+              {tSide("total_students")}
             </CardTitle>
             <Users className="h-4 w-4 text-blue-600" />
           </CardHeader>
@@ -148,7 +151,7 @@ export function AnalyticsDashboard() {
               {data?.enrollments?.length?.toLocaleString() || 0}
             </div>
             <p className="text-xs text-muted-foreground">
-              Across {data?.totalCourses || 0} courses
+              {t("across_courses", { count: data?.totalCourses || 0 })}
             </p>
           </CardContent>
         </Card>
@@ -156,7 +159,7 @@ export function AnalyticsDashboard() {
         <Card className="border-l-4 border-l-yellow-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Average Rating
+              {tSide("average_rating")}
             </CardTitle>
             <Star className="h-4 w-4 text-yellow-600" />
           </CardHeader>
@@ -166,7 +169,7 @@ export function AnalyticsDashboard() {
               <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
             </div>
             <p className="text-xs text-muted-foreground">
-              From {data?.totalReviews || 0} reviews
+              {t("from_reviews", { count: data?.totalReviews || 0 })}
             </p>
           </CardContent>
         </Card>
@@ -174,7 +177,7 @@ export function AnalyticsDashboard() {
         <Card className="border-l-4 border-l-purple-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Completion Rate
+              {tSide("completion_rate")}
             </CardTitle>
             <Target className="h-4 w-4 text-purple-600" />
           </CardHeader>
@@ -194,10 +197,10 @@ export function AnalyticsDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5" />
-              Enrollment Trends
+              {t("enrollment_trends")}
             </CardTitle>
             <CardDescription>
-              Monthly enrollment data for your courses
+              {t("enrollment_trends_desc")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -210,7 +213,7 @@ export function AnalyticsDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Users className="h-5 w-5" />
-              Recent Students
+              {t("recent_students")}
             </CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4">
@@ -242,15 +245,15 @@ export function AnalyticsDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <IndianRupee className="h-5 w-5" />
-              Earnings Over Time
+              {t("earnings_over_time")}
             </CardTitle>
             <CardDescription>
-              Monthly earnings across all courses
+              {t("earnings_over_time_desc")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <LineChart
-              title="Monthly Earnings"
+              title={t("monthly_earnings")}
               labels={(data?.earningsData || []).map((d) => d.month)}
               data={(data?.earningsData || []).map((d) => d.earnings)}
             />
@@ -261,9 +264,9 @@ export function AnalyticsDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Star className="h-5 w-5" />
-              Ratings Distribution
+              {t("ratings_distribution")}
             </CardTitle>
-            <CardDescription>Count of recent reviews by rating</CardDescription>
+            <CardDescription>{t("ratings_dist_desc")}</CardDescription>
           </CardHeader>
           <CardContent>
             {(() => {
@@ -274,7 +277,7 @@ export function AnalyticsDashboard() {
               );
               return (
                 <BarChart
-                  title="Review Ratings"
+                  title={t("review_ratings")}
                   labels={["1★", "2★", "3★", "4★", "5★"]}
                   data={counts}
                 />
@@ -291,7 +294,7 @@ export function AnalyticsDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MessageSquare className="h-5 w-5" />
-              Recent Reviews & Feedback
+              {t("recent_reviews")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -333,7 +336,7 @@ export function AnalyticsDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Award className="h-5 w-5" />
-              Top Performing Courses
+              {t("top_performing")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -368,12 +371,12 @@ export function AnalyticsDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Users className="h-5 w-5" />
-              Students per Top Courses
+              {t("students_per_top_courses")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <BarChart
-              title="Students by Course"
+              title={t("students_by_course")}
               labels={(data?.topPerformingCourses || []).map(
                 (c: any) => c.title,
               )}
@@ -388,12 +391,12 @@ export function AnalyticsDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <IndianRupee className="h-5 w-5" />
-              Earnings by Top Courses
+              {t("earnings_by_top_courses")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <BarChart
-              title="Earnings by Course"
+              title={t("earnings_by_course")}
               labels={(data?.topPerformingCourses || []).map(
                 (c: any) => c.title,
               )}

@@ -11,14 +11,13 @@ import {
   TrendingUp,
   Users,
   BookOpen,
-  Calendar,
   Target,
-  Award,
   Eye,
   Clock,
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 interface AnalyticsData {
   totalEarnings: number;
@@ -34,49 +33,51 @@ interface AnalyticsData {
   avgTimeSpent: string;
 }
 
-const menuItems = [
-  {
-    title: "Overview",
-    href: "/teacher/analytics",
-    icon: BarChart,
-    description: "General analytics",
-  },
-  {
-    title: "Earnings",
-    href: "/teacher/analytics/earnings",
-    icon: IndianRupee,
-    description: "Revenue & payments",
-  },
-  {
-    title: "Reviews & Ratings",
-    href: "/teacher/analytics/reviews",
-    icon: Star,
-    description: "Student feedback",
-  },
-  {
-    title: "Courses",
-    href: "/teacher/analytics/courses",
-    icon: BookOpen,
-    description: "Course performance",
-  },
-  {
-    title: "Students",
-    href: "/teacher/analytics/students",
-    icon: Users,
-    description: "Student analytics",
-  },
-  {
-    title: "Performance",
-    href: "/teacher/analytics/performance",
-    icon: TrendingUp,
-    description: "Growth metrics",
-  },
-];
-
 export function AnalyticsSidebar() {
+  const t = useTranslations("teacher.analytics_sidebar");
+  const tDash = useTranslations("teacher.dashboard");
   const pathname = usePathname();
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+
+  const menuItems = [
+    {
+      title: t("overview"),
+      href: "/teacher/analytics",
+      icon: BarChart,
+      description: t("overview_desc"),
+    },
+    {
+      title: t("earnings"),
+      href: "/teacher/analytics/earnings",
+      icon: IndianRupee,
+      description: t("earnings_desc"),
+    },
+    {
+      title: t("reviews"),
+      href: "/teacher/analytics/reviews",
+      icon: Star,
+      description: t("reviews_desc"),
+    },
+    {
+      title: t("courses"),
+      href: "/teacher/analytics/courses",
+      icon: BookOpen,
+      description: t("courses_desc"),
+    },
+    {
+      title: t("students"),
+      href: "/teacher/analytics/students",
+      icon: Users,
+      description: t("students_desc"),
+    },
+    {
+      title: t("performance"),
+      href: "/teacher/analytics/performance",
+      icon: TrendingUp,
+      description: t("performance_desc"),
+    },
+  ];
 
   useEffect(() => {
     async function fetchData() {
@@ -97,14 +98,14 @@ export function AnalyticsSidebar() {
     <div className="w-80 bg-background border-r p-6 overflow-y-auto">
       {/* Quick Stats */}
       <div className="mb-6">
-        <h2 className="text-lg font-semibold mb-4">Quick Stats</h2>
+        <h2 className="text-lg font-semibold mb-4">{t("quick_stats")}</h2>
         <div className="space-y-3">
           <Card className="bg-gradient-to-r from-green-50 to-green-100 border-green-200">
             <CardContent className="p-3">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-green-700 font-medium">
-                    Total Earnings
+                    {t("total_earnings")}
                   </p>
                   <p className="text-xl font-bold text-green-800">
                     ₹
@@ -123,7 +124,7 @@ export function AnalyticsSidebar() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-blue-700 font-medium">
-                    Average Rating
+                    {t("average_rating")}
                   </p>
                   <div className="flex items-center gap-1">
                     <p className="text-xl font-bold text-blue-800">
@@ -144,7 +145,7 @@ export function AnalyticsSidebar() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-purple-700 font-medium">
-                    Total Students
+                    {t("total_students")}
                   </p>
                   <p className="text-xl font-bold text-purple-800">
                     {isLoading
@@ -162,7 +163,7 @@ export function AnalyticsSidebar() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-orange-700 font-medium">
-                    Completion Rate
+                    {t("completion_rate")}
                   </p>
                   <p className="text-xl font-bold text-orange-800">
                     {isLoading ? "..." : `${data?.completionRate || 0}%`}
@@ -177,7 +178,7 @@ export function AnalyticsSidebar() {
 
       {/* Navigation Menu */}
       <div className="mb-6">
-        <h2 className="text-lg font-semibold mb-4">Analytics Sections</h2>
+        <h2 className="text-lg font-semibold mb-4">{t("sections")}</h2>
         <nav className="space-y-2">
           {menuItems.map((item) => (
             <Link
@@ -202,12 +203,12 @@ export function AnalyticsSidebar() {
 
       {/* Monthly Summary */}
       <div className="mb-6">
-        <h2 className="text-lg font-semibold mb-4">This Month</h2>
+        <h2 className="text-lg font-semibold mb-4">{t("this_month")}</h2>
         <div className="space-y-3">
           <div className="flex items-center justify-between p-2 bg-muted rounded">
             <div className="flex items-center gap-2">
               <IndianRupee className="h-4 w-4 text-green-600" />
-              <span className="text-sm">Earnings</span>
+              <span className="text-sm">{t("earnings")}</span>
             </div>
             <span className="text-sm font-semibold">
               ₹
@@ -218,7 +219,7 @@ export function AnalyticsSidebar() {
           <div className="flex items-center justify-between p-2 bg-muted rounded">
             <div className="flex items-center gap-2">
               <Users className="h-4 w-4 text-blue-600" />
-              <span className="text-sm">New Students</span>
+              <span className="text-sm">{t("new_students")}</span>
             </div>
             <span className="text-sm font-semibold">
               {isLoading ? "..." : data?.monthlyEnrollments || 0}
@@ -228,7 +229,7 @@ export function AnalyticsSidebar() {
           <div className="flex items-center justify-between p-2 bg-muted rounded">
             <div className="flex items-center gap-2">
               <MessageSquare className="h-4 w-4 text-purple-600" />
-              <span className="text-sm">Reviews</span>
+              <span className="text-sm">{t("reviews")}</span>
             </div>
             <span className="text-sm font-semibold">
               {isLoading ? "..." : data?.totalReviews || 0}
@@ -238,7 +239,7 @@ export function AnalyticsSidebar() {
           <div className="flex items-center justify-between p-2 bg-muted rounded">
             <div className="flex items-center gap-2">
               <Eye className="h-4 w-4 text-orange-600" />
-              <span className="text-sm">Total Views</span>
+              <span className="text-sm">{t("total_views")}</span>
             </div>
             <span className="text-sm font-semibold">
               {isLoading ? "..." : data?.totalViews?.toLocaleString() || 0}
@@ -248,7 +249,7 @@ export function AnalyticsSidebar() {
           <div className="flex items-center justify-between p-2 bg-muted rounded">
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-gray-600" />
-              <span className="text-sm">Avg Time</span>
+              <span className="text-sm">{t("avg_time")}</span>
             </div>
             <span className="text-sm font-semibold">
               {isLoading ? "..." : data?.avgTimeSpent || "0 min"}
@@ -259,16 +260,16 @@ export function AnalyticsSidebar() {
 
       {/* Course Status */}
       <div>
-        <h2 className="text-lg font-semibold mb-4">Courses</h2>
+        <h2 className="text-lg font-semibold mb-4">{t("courses")}</h2>
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Total Courses</span>
+            <span className="text-muted-foreground">{tDash("total_courses")}</span>
             <span className="font-semibold">
               {isLoading ? "..." : data?.totalCourses || 0}
             </span>
           </div>
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Active Courses</span>
+            <span className="text-muted-foreground">{t("active_courses")}</span>
             <span className="font-semibold text-green-600">
               {isLoading ? "..." : data?.activeCourses || 0}
             </span>

@@ -7,8 +7,10 @@ import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useDebounce } from "@/hooks/use-debounce";
 
-export function SearchInput() {
+import { useTranslations } from "next-intl";
 
+export function SearchInput() {
+  const t = useTranslations("dashboard.browse");
   const [value, setValue] = useState("")
   const debouncedValue = useDebounce(value);
 
@@ -39,7 +41,7 @@ export function SearchInput() {
       onChange={(e) => setValue(e.target.value)}
       value={value}
       className="w-full md:w-[300px] pl-9 rounded-full bg-slate-100 focus-visible:ring-slate-200"
-      placeholder="Search for a course"
+      placeholder={t("search_placeholder")}
     />
   </div>
   )

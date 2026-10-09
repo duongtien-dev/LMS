@@ -13,7 +13,10 @@ type CourseWithProgress = Course & {
 
 type Courses = CourseWithProgress[];
 
+import { useTranslations } from "next-intl";
+
 const CollectionFavoritePage = () => {
+  const t = useTranslations("dashboard.collections");
   const user = useCurrentUser();
 
   const [favoriteCourses, setfavoriteCourses] = useState<Courses | null>(null);
@@ -39,7 +42,7 @@ const CollectionFavoritePage = () => {
   }, [user]);
 
   if (loading || !favoriteCourses) {
-    return <div>Loading...</div>;
+    return <div>{t("loading")}</div>;
   }
   return (
     <>

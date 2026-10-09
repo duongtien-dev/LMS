@@ -16,19 +16,19 @@ import { LanguageToggle } from "@/components/language-toggle"
 const reviews = [
   {
     text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere purus ac arcu cursus, nec laoreet ipsum venenatis.',
-    imageUrl: '/image.png',
+    imageUrl: '/photo.svg',
     name: 'John Doe',
     job: 'Professor',
   },
   {
     text: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.',
-    imageUrl: '/image.png',
+    imageUrl: '/photo.svg',
     name: 'Jane Doe',
     job: 'Professor',
   },
   {
     text: 'Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.',
-    imageUrl: '/image.png',
+    imageUrl: '/photo.svg',
     name: 'Alice Smith',
     job: 'Professor',
   }

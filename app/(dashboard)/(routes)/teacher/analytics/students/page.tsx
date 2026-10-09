@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -44,6 +45,7 @@ interface StudentData {
 }
 
 export default function StudentsPage() {
+  const t = useTranslations("teacher.analytics_students");
   const [data, setData] = useState<StudentData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -101,13 +103,13 @@ export default function StudentsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Student Analytics</h1>
+          <h1 className="text-3xl font-bold">{t("title")}</h1>
           <p className="text-muted-foreground">
-            Track student engagement and performance
+            {t("subtitle")}
           </p>
         </div>
         <Badge variant="outline" className="text-blue-600 border-blue-600">
-          {data?.activeStudents || 0} Active Students
+          {t("active_badge", { count: data?.activeStudents || 0 })}
         </Badge>
       </div>
 
@@ -117,7 +119,7 @@ export default function StudentsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <Users className="h-4 w-4" />
-              Total Students
+              {t("all_time_enrollments")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -125,7 +127,7 @@ export default function StudentsPage() {
               {data?.totalStudents || 0}
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              All-time enrollments
+              {t("all_time_enrollments")}
             </p>
           </CardContent>
         </Card>
@@ -134,7 +136,7 @@ export default function StudentsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <UserCheck className="h-4 w-4" />
-              Active Students
+              {t("active_students")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -142,7 +144,7 @@ export default function StudentsPage() {
               {data?.activeStudents || 0}
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              Currently learning
+              {t("currently_learning")}
             </p>
           </CardContent>
         </Card>
@@ -151,7 +153,7 @@ export default function StudentsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <Target className="h-4 w-4" />
-              Completion Rate
+              {t("completion_time")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -166,7 +168,7 @@ export default function StudentsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <Calendar className="h-4 w-4" />
-              Monthly Enrollments
+              {t("monthly_enrollments")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -174,7 +176,7 @@ export default function StudentsPage() {
               +{data?.monthlyEnrollments || 0}
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              This month
+              {t("monthly_enrollments")}
             </p>
           </CardContent>
         </Card>
@@ -187,7 +189,7 @@ export default function StudentsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Users className="h-5 w-5" />
-              Recent Students
+              {t("recent_students")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -225,7 +227,7 @@ export default function StudentsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Award className="h-5 w-5" />
-              Top Performing Students
+              {t("top_performing")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -239,15 +241,15 @@ export default function StudentsPage() {
                   <div className="grid grid-cols-3 gap-4 mt-2 text-xs text-muted-foreground">
                     <div>
                       <p className="font-medium text-gray-900">{student.coursesCompleted}</p>
-                      <p>Completed</p>
+                      <p>{t("completed_label")}</p>
                     </div>
                     <div>
                       <p className="font-medium text-gray-900">{student.totalTime}</p>
-                      <p>Study Time</p>
+                      <p>{t("study_time_label")}</p>
                     </div>
                     <div>
                       <p className="font-medium text-green-600">{student.averageScore}%</p>
-                      <p>Avg Score</p>
+                      <p>{t("avg_score_label")}</p>
                     </div>
                   </div>
                 </div>
@@ -263,24 +265,24 @@ export default function StudentsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="h-5 w-5" />
-              Learning Activity
+              {t("learning_activity")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex justify-between items-center">
-              <span className="text-sm">Average Session Time</span>
+              <span className="text-sm">{t("avg_session_time")}</span>
               <span className="font-semibold">{data?.averageTimeSpent || "0 min"}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm">Daily Active Students</span>
+              <span className="text-sm">{t("daily_active")}</span>
               <span className="font-semibold">{Math.floor((data?.activeStudents || 0) * 0.6)}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm">Weekly Retention</span>
+              <span className="text-sm">{t("weekly_retention")}</span>
               <span className="font-semibold text-green-600">78%</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm">Course Completion Time</span>
+              <span className="text-sm">{t("completion_time")}</span>
               <span className="font-semibold">2.3 weeks avg</span>
             </div>
           </CardContent>
@@ -290,28 +292,28 @@ export default function StudentsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BookOpen className="h-5 w-5" />
-              Learning Progress
+              {t("learning_progress")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-3">
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-sm">Beginner Level</span>
+                  <span className="text-sm">{t("beginner_level")}</span>
                   <span className="text-sm text-muted-foreground">45%</span>
                 </div>
                 <Progress value={45} className="h-2" />
               </div>
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-sm">Intermediate Level</span>
+                  <span className="text-sm">{t("intermediate_level")}</span>
                   <span className="text-sm text-muted-foreground">35%</span>
                 </div>
                 <Progress value={35} className="h-2" />
               </div>
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-sm">Advanced Level</span>
+                  <span className="text-sm">{t("advanced_level")}</span>
                   <span className="text-sm text-muted-foreground">20%</span>
                 </div>
                 <Progress value={20} className="h-2" />
@@ -324,24 +326,24 @@ export default function StudentsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5" />
-              Engagement Metrics
+              {t("engagement_metrics")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex justify-between items-center">
-              <span className="text-sm">Assignment Submission</span>
+              <span className="text-sm">{t("assignment_submission")}</span>
               <span className="font-semibold text-green-600">92%</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm">Discussion Participation</span>
+              <span className="text-sm">{t("discussion_participation")}</span>
               <span className="font-semibold">67%</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm">Quiz Performance</span>
+              <span className="text-sm">{t("quiz_performance")}</span>
               <span className="font-semibold text-blue-600">85%</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm">Video Watch Rate</span>
+              <span className="text-sm">{t("video_watch_rate")}</span>
               <span className="font-semibold">89%</span>
             </div>
           </CardContent>

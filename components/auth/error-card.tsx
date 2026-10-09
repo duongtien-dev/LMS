@@ -3,16 +3,12 @@
 import { ExclamationTriangleIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { LanguageToggle } from "@/components/language-toggle";
 
 export const ErrorCard = () => {
   const t = useTranslations("auth.error");
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-orange-100 p-4 relative">
-      <div className="absolute top-4 right-4 z-20">
-        <LanguageToggle />
-      </div>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-orange-100 p-4">
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-2xl p-8 text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">

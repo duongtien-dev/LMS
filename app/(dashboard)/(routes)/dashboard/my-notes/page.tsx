@@ -35,6 +35,7 @@ import toast from "react-hot-toast";
 import { formatDistanceToNow } from "date-fns";
 import jsPDF from "jspdf";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 interface Note {
   id: string;
@@ -53,6 +54,7 @@ interface Note {
 }
 
 const MyNotesPage = () => {
+  const t = useTranslations("dashboard.notes");
   const [notes, setNotes] = useState<Note[]>([]);
   const [filteredNotes, setFilteredNotes] = useState<Note[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -78,11 +80,11 @@ const MyNotesPage = () => {
       setFilteredNotes(response.data);
     } catch (error) {
       console.error("Error fetching notes:", error);
-      toast.error("Failed to load notes");
+      toast.error(t("failed_load"));
     } finally {
       setIsLoading(false);
     }
-  }, [searchQuery, selectedCourse]);
+  }, [searchQuery, selectedCourse, t]);
 
   useEffect(() => {
     fetchNotes();
@@ -104,11 +106,11 @@ const MyNotesPage = () => {
   const handleDeleteNote = async (noteId: string, courseId: string) => {
     try {
       await axios.delete(`/api/courses/${courseId}/student-notes/${noteId}`);
-      toast.success("Note deleted");
+      toast.success(t("deleted_success"));
       fetchNotes();
     } catch (error) {
       console.error("Error deleting note:", error);
-      toast.error("Failed to delete note");
+      toast.error(t("delete_failed"));
     }
   };
 
@@ -125,7 +127,7 @@ const MyNotesPage = () => {
       // Title
       pdf.setFontSize(20);
       pdf.setFont("helvetica", "bold");
-      pdf.text("My Course Notes", margin, yPosition);
+      pdf.text(t("title"), margin, yPosition);
       yPosition += 12;
 
       // Subtitle
@@ -171,7 +173,7 @@ const MyNotesPage = () => {
           // Note header
           pdf.setFontSize(11);
           pdf.setFont("helvetica", "bold");
-          let headerText = `Note ${index + 1}`;
+          let headerText = t("note_index", { index: index + 1 });
           if (note.chapter) {
             headerText += ` - ${note.chapter.title}`;
           }
@@ -189,8 +191,8 @@ const MyNotesPage = () => {
           yPosition += lineHeight;
 
           // Content
-          pdf.setFont("helvetica", "normal");
           pdf.setFontSize(10);
+          pdf.setFont("helvetica", "normal");
           const lines = pdf.splitTextToSize(note.content, pageWidth - 2 * margin);
           lines.forEach((line: string) => {
             if (yPosition > pageHeight - 25) {
@@ -212,10 +214,10 @@ const MyNotesPage = () => {
         : `all-notes-${Date.now()}.pdf`;
       
       pdf.save(filename);
-      toast.success("Notes exported successfully");
+      toast.success(t("export_success"));
     } catch (error) {
       console.error("Error exporting PDF:", error);
-      toast.error("Failed to export notes");
+      toast.error(t("export_failed"));
     } finally {
       setIsExporting(false);
     }
@@ -233,9 +235,9 @@ const MyNotesPage = () => {
     <div className="p-6 space-y-6">
       <div className="flex flex-col gap-4">
         <div>
-          <h1 className="text-2xl font-bold">My Notes</h1>
+          <h1 className="text-2xl font-bold">{t("title")}</h1>
           <p className="text-muted-foreground">
-            All your notes from courses in one place
+            {t("subtitle")}
           </p>
         </div>
 
@@ -243,7 +245,7 @@ const MyNotesPage = () => {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search notes..."
+              placeholder={t("search_placeholder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-9"
@@ -252,10 +254,10 @@ const MyNotesPage = () => {
           <Select value={selectedCourse} onValueChange={setSelectedCourse}>
             <SelectTrigger className="w-full sm:w-[200px]">
               <Filter className="h-4 w-4 mr-2" />
-              <SelectValue placeholder="Filter by course" />
+              <SelectValue placeholder={t("filter_by_course")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Courses</SelectItem>
+              <SelectItem value="all">{t("all_courses")}</SelectItem>
               {courses.map((course) => (
                 <SelectItem key={course.id} value={course.id}>
                   {course.title}
@@ -273,7 +275,7 @@ const MyNotesPage = () => {
             ) : (
               <FileDown className="h-4 w-4 mr-2" />
             )}
-            Export PDF
+            {t("export_pdf")}
           </Button>
         </div>
 
@@ -281,8 +283,10 @@ const MyNotesPage = () => {
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <BookOpen className="h-4 w-4" />
             <span>
-              {filteredNotes.length} {filteredNotes.length === 1 ? "note" : "notes"}
-              {selectedCourse !== "all" && " in this course"}
+              {filteredNotes.length === 1
+                ? t("notes_count_single", { count: filteredNotes.length })
+                : t("notes_count_plural", { count: filteredNotes.length })}
+              {selectedCourse !== "all" && ` ${t("in_this_course")}`}
             </span>
           </div>
         )}
@@ -298,8 +302,8 @@ const MyNotesPage = () => {
             <FileText className="h-12 w-12 text-muted-foreground mb-4" />
             <p className="text-muted-foreground text-center">
               {searchQuery
-                ? "No notes found matching your search"
-                : "No notes yet. Start taking notes while watching courses!"}
+                ? t("no_notes_found")
+                : t("no_notes_yet")}
             </p>
           </CardContent>
         </Card>
@@ -357,19 +361,18 @@ const MyNotesPage = () => {
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>Delete Note</AlertDialogTitle>
+                        <AlertDialogTitle>{t("delete_dialog_title")}</AlertDialogTitle>
                         <AlertDialogDescription>
-                          Are you sure you want to delete this note? This action
-                          cannot be undone.
+                          {t("delete_dialog_desc")}
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                         <AlertDialogAction
                           onClick={() => handleDeleteNote(note.id, note.course.id)}
                           className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                         >
-                          Delete
+                          {t("delete")}
                         </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
@@ -387,7 +390,7 @@ const MyNotesPage = () => {
                       handleNavigateToChapter(note.course.id, note.chapter?.id)
                     }
                   >
-                    Go to chapter →
+                    {t("go_to_chapter")}
                   </Button>
                 )}
               </CardContent>

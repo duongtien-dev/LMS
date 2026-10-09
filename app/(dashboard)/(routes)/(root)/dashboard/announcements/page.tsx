@@ -7,7 +7,10 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { format } from "date-fns";
 
+import { getTranslations } from "next-intl/server";
+
 const AnnouncementsPage = async () => {
+  const t = await getTranslations("dashboard.announcements");
   const session = await auth();
   const userId = session?.user?.id;
 
@@ -61,23 +64,23 @@ const AnnouncementsPage = async () => {
       <div>
         <h1 className="text-2xl font-bold flex items-center gap-2">
           <Bell className="h-7 w-7" />
-          Announcements
+          {t("title")}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Stay updated with course announcements
+          {t("subtitle")}
         </p>
       </div>
 
       {/* Stats */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Total Announcements</CardTitle>
+          <CardTitle className="text-sm font-medium">{t("total_announcements")}</CardTitle>
           <Bell className="h-4 w-4 text-blue-600" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{announcements.length}</div>
           <p className="text-xs text-muted-foreground mt-1">
-            {todayAnnouncements.length} new today
+            {t("new_today", { count: todayAnnouncements.length })}
           </p>
         </CardContent>
       </Card>
@@ -94,8 +97,8 @@ const AnnouncementsPage = async () => {
                   <div className="flex items-start justify-between">
                     <div className="space-y-1 flex-1">
                       <div className="flex items-center gap-2">
-                        <CardTitle className="text-base">Announcement</CardTitle>
-                        {isToday && <Badge variant="default">New</Badge>}
+                        <CardTitle className="text-base">{t("announcement_label")}</CardTitle>
+                        {isToday && <Badge variant="default">{t("new_badge")}</Badge>}
                       </div>
                       <CardDescription className="flex items-center gap-4">
                         <span className="flex items-center gap-1">
@@ -116,13 +119,13 @@ const AnnouncementsPage = async () => {
                   </p>
                   <div className="mt-4 flex items-center justify-between">
                     <p className="text-xs text-muted-foreground">
-                      Posted on {format(new Date(announcement.createdAt), 'PPP')}
+                      {t("posted_on", { date: format(new Date(announcement.createdAt), 'PPP') })}
                     </p>
                     <Link 
                       href={`/courses/${announcement.courseId}`}
                       className="text-sm font-medium text-blue-600 hover:underline"
                     >
-                      View Course →
+                      {t("view_course")}
                     </Link>
                   </div>
                 </CardContent>
@@ -134,9 +137,9 @@ const AnnouncementsPage = async () => {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-10">
             <Bell className="h-12 w-12 text-slate-400 mb-4" />
-            <p className="text-lg font-medium text-slate-600 dark:text-slate-400">No announcements yet</p>
+            <p className="text-lg font-medium text-slate-600 dark:text-slate-400">{t("no_announcements")}</p>
             <p className="text-sm text-slate-500 dark:text-slate-500">
-              Announcements from your courses will appear here
+              {t("no_announcements_desc")}
             </p>
           </CardContent>
         </Card>

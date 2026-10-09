@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
@@ -20,54 +21,54 @@ interface CourseNavbarProps {
   courseId: string;
 }
 
-const routes = [
+const routesConfig = [
   {
-    label: "Setup",
+    key: "setup",
     href: "",
     icon: LayoutDashboard,
   },
   {
-    label: "Chapters",
+    key: "chapters",
     href: "/chapters",
     icon: ListChecks,
   },
   {
-    label: "Quizzes",
+    key: "quizzes",
     href: "/quizzes",
     icon: FileQuestion,
   },
   {
-    label: "Assignments",
+    key: "assignments",
     href: "/assignments",
     icon: ClipboardList,
   },
   {
-    label: "Final Exams",
+    key: "final_exams",
     href: "/final-exams",
     icon: GraduationCap,
   },
   {
-    label: "Certificates",
+    key: "certificates",
     href: "/certificates",
     icon: Award,
   },
   {
-    label: "Live Sessions",
+    key: "live_sessions",
     href: "/live-sessions",
     icon: Video,
   },
   {
-    label: "Resources",
+    key: "resources",
     href: "/resources",
     icon: FileText,
   },
   {
-    label: "Students",
+    key: "students",
     href: "/students",
     icon: Users,
   },
   {
-    label: "Analytics",
+    key: "analytics",
     href: "/analytics",
     icon: BarChart,
   },
@@ -75,10 +76,11 @@ const routes = [
 
 export const CourseNavbar = ({ courseId }: CourseNavbarProps) => {
   const pathname = usePathname();
+  const t = useTranslations("teacher.course_nav");
 
   return (
     <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b bg-white dark:bg-slate-900 px-6 py-4">
-      {routes.map((route) => {
+      {routesConfig.map((route) => {
         const href = `/teacher/courses/${courseId}${route.href}`;
         const isActive = 
           (pathname === href) || 
@@ -99,10 +101,11 @@ export const CourseNavbar = ({ courseId }: CourseNavbarProps) => {
             )}
           >
             <Icon className="h-4 w-4" />
-            <span>{route.label}</span>
+            <span>{t(route.key as any)}</span>
           </Link>
         );
       })}
     </div>
   );
 };
+

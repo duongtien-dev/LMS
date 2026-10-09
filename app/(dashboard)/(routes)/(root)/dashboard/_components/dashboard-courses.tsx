@@ -23,9 +23,12 @@ type DashboardCourses = {
   additionalCourses: CourseWithProgress[];
 };
 
+import { useTranslations } from "next-intl";
+
 const DashboardCoursesCard: React.FC<DashboardCoursesCardProps> = ({
   userId,
 }) => {
+  const t = useTranslations("dashboard.dashboard_home");
   const [dashboardCourses, setDashboardCourses] =
     useState<DashboardCourses | null>(null);
   const [loading, setLoading] = useState(true); // State for loading indicator
@@ -58,12 +61,12 @@ const DashboardCoursesCard: React.FC<DashboardCoursesCardProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <InfoCard
           icon={Clock}
-          label="In Progress"
+          label={t("in_progress")}
           numberOfItems={coursesInProgress.length}
         />
         <InfoCard
           icon={CheckCircle}
-          label="Completed"
+          label={t("completed")}
           numberOfItems={completedCourses.length}
           variant="success"
         />
@@ -72,7 +75,7 @@ const DashboardCoursesCard: React.FC<DashboardCoursesCardProps> = ({
       {/* Section for User Courses */}
       {(coursesInProgress.length > 0 || completedCourses.length > 0) && (
         <div className="mt-4">
-          <h2 className="text-xl font-normal pb-2">Your Courses</h2>
+          <h2 className="text-xl font-normal pb-2">{t("your_courses")}</h2>
           <CoursesList items={[...coursesInProgress, ...completedCourses]} />
         </div>
       )}
@@ -80,7 +83,7 @@ const DashboardCoursesCard: React.FC<DashboardCoursesCardProps> = ({
       {/* Section for Recommended/Suggested Courses */}
       {additionalCourses.length > 0 && (
         <div className="mt-8">
-          <h2 className="text-xl font-normal pb-2">Recommended Courses</h2>
+          <h2 className="text-xl font-normal pb-2">{t("recommended_courses")}</h2>
           <CoursesList items={additionalCourses} />
         </div>
       )}
@@ -90,7 +93,7 @@ const DashboardCoursesCard: React.FC<DashboardCoursesCardProps> = ({
         completedCourses.length === 0 &&
         additionalCourses.length === 0 && (
           <div className="text-center text-sm text-muted-foreground mt-10">
-            No courses found
+            {t("no_courses_found")}
           </div>
         )}
     </div>
