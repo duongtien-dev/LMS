@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -48,6 +49,7 @@ type ProfileFormValues = {
 };
 
 export default function ProfilePage() {
+  const t = useTranslations("settings.profile");
   const user = useCurrentUser();
   const { update } = useSession();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -134,18 +136,18 @@ export default function ProfilePage() {
         body: JSON.stringify(payload),
       });
 
-      if (!res.ok) throw new Error("Failed to update");
+      if (!res.ok) throw new Error(t("update_failed"));
 
       // Update the session to reflect new image
       await update();
 
-      toast.success("Profile updated successfully!");
+      toast.success(t("update_success"));
 
       // Refresh to show updated image in navbar
       window.location.reload();
     } catch (err) {
       console.error("[PROFILE_UPDATE]", err);
-      toast.error("Failed to update profile");
+      toast.error(t("update_error"));
     } finally {
       setIsSubmitting(false);
     }
@@ -163,11 +165,11 @@ export default function ProfilePage() {
     <div className="max-w-4xl mx-auto p-6">
       <Card>
         <CardHeader>
-          <CardTitle>Profile</CardTitle>
+          <CardTitle>{t("title")}</CardTitle>
           <CardDescription>
             {user.userType === "STUDENT"
-              ? "Manage your student profile"
-              : "Manage your instructor profile"}
+              ? t("student_desc")
+              : t("teacher_desc")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -175,7 +177,7 @@ export default function ProfilePage() {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="md:col-span-1 space-y-4">
-                  <Label>Avatar</Label>
+                  <Label>{t("avatar")}</Label>
                   <div className="flex items-center gap-4">
                     <Avatar className="h-16 w-16">
                       <AvatarImage
@@ -201,10 +203,10 @@ export default function ProfilePage() {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Full Name</FormLabel>
+                        <FormLabel>{t("full_name")}</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="Enter your full name"
+                            placeholder={t("full_name_placeholder")}
                             {...field}
                           />
                         </FormControl>
@@ -220,7 +222,7 @@ export default function ProfilePage() {
                         name="dateOfBirth"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Date of Birth</FormLabel>
+                            <FormLabel>{t("date_of_birth")}</FormLabel>
                             <FormControl>
                               <Input type="date" {...field} />
                             </FormControl>
@@ -233,18 +235,18 @@ export default function ProfilePage() {
                         name="gender"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Gender</FormLabel>
+                            <FormLabel>{t("gender")}</FormLabel>
                             <Select
                               value={field.value}
                               onValueChange={field.onChange}
                             >
                               <SelectTrigger>
-                                <SelectValue placeholder="Select gender" />
+                                <SelectValue placeholder={t("select_gender")} />
                               </SelectTrigger>
                               <SelectContent>
-                                <SelectItem value="male">Male</SelectItem>
-                                <SelectItem value="female">Female</SelectItem>
-                                <SelectItem value="other">Other</SelectItem>
+                                <SelectItem value="male">{t("gender_male")}</SelectItem>
+                                <SelectItem value="female">{t("gender_female")}</SelectItem>
+                                <SelectItem value="other">{t("gender_other")}</SelectItem>
                               </SelectContent>
                             </Select>
                             <FormMessage />
@@ -261,10 +263,10 @@ export default function ProfilePage() {
                         name="headline"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Professional Headline</FormLabel>
+                            <FormLabel>{t("headline")}</FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="e.g., Senior Web Developer & Instructor"
+                                placeholder={t("headline_placeholder")}
                                 {...field}
                               />
                             </FormControl>
@@ -277,11 +279,11 @@ export default function ProfilePage() {
                         name="bio"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>About Me</FormLabel>
+                            <FormLabel>{t("about_me")}</FormLabel>
                             <FormControl>
                               <Textarea
                                 rows={5}
-                                placeholder="Tell students about yourself..."
+                                placeholder={t("about_me_placeholder")}
                                 {...field}
                               />
                             </FormControl>
@@ -291,12 +293,12 @@ export default function ProfilePage() {
                       />
 
                       <div className="space-y-2">
-                        <Label>Achievements</Label>
+                        <Label>{t("achievements")}</Label>
                         <div className="flex gap-2">
                           <Input
                             value={newAchievement}
                             onChange={(e) => setNewAchievement(e.target.value)}
-                            placeholder="Add an achievement"
+                            placeholder={t("add_achievement_placeholder")}
                             onKeyDown={(e) => {
                               if (e.key === "Enter") {
                                 e.preventDefault();
@@ -334,7 +336,7 @@ export default function ProfilePage() {
 
                       <Separator />
                       <div className="space-y-4">
-                        <Label>Social Links</Label>
+                        <Label>{t("social_links")}</Label>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
                             <Label htmlFor="linkedin" className="text-sm">
@@ -411,7 +413,7 @@ export default function ProfilePage() {
                 {isSubmitting && (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 )}
-                Save Changes
+                {t("save_changes")}
               </Button>
             </form>
           </Form>

@@ -1,0 +1,48 @@
+{
+  "navbar": {
+    "settings": "Cài đặt"
+  },
+  "settings": {
+    "title": "Cài đặt tài khoản",
+    "description": "Quản lý mật khẩu và các tùy chọn bảo mật của bạn.",
+    "current_password": "Mật khẩu hiện tại",
+    "current_password_placeholder": "Nhập mật khẩu hiện tại",
+    "current_password_desc": "Bắt buộc khi đổi mật khẩu",
+    "new_password": "Mật khẩu mới",
+    "new_password_placeholder": "Nhập mật khẩu mới",
+    "new_password_desc": "Để trống nếu muốn giữ nguyên mật khẩu hiện tại",
+    "save_changes": "Lưu thay đổi",
+    "danger_zone": "Khu vực nguy hiểm",
+    "danger_zone_desc": "Xóa vĩnh viễn tài khoản của bạn",
+    "delete_warning": "Khi bạn xóa tài khoản, hành động này không thể hoàn tác. Hãy chắc chắn.",
+    "delete_account": "Xóa tài khoản",
+    "delete_confirm": "Bạn có chắc chắn muốn xóa tài khoản? Hành động này không thể hoàn tác.",
+    "delete_pending_feature": "Chức năng xóa tài khoản đang được phát triển",
+    "something_went_wrong": "Đã có lỗi xảy ra!"
+  },
+  "profile": {
+    "title": "Hồ sơ cá nhân",
+    "student_desc": "Quản lý hồ sơ học viên của bạn",
+    "teacher_desc": "Quản lý hồ sơ giảng viên của bạn",
+    "avatar": "Ảnh đại diện",
+    "full_name": "Họ và tên",
+    "full_name_placeholder": "Nhập họ và tên của bạn",
+    "date_of_birth": "Ngày sinh",
+    "gender": "Giới tính",
+    "select_gender": "Chọn giới tính",
+    "gender_male": "Nam",
+    "gender_female": "Nữ",
+    "gender_other": "Khác",
+    "headline": "Tiêu đề chuyên môn",
+    "headline_placeholder": "Ví dụ: Lập trình viên Web cao cấp & Giảng viên",
+    "about_me": "Giới thiệu bản thân",
+    "about_me_placeholder": "Chia sẻ với học viên về bạn...",
+    "achievements": "Thành tích",
+    "add_achievement_placeholder": "Thêm một thành tích",
+    "social_links": "Mạng xã hội",
+    "save_changes": "Lưu thay đổi",
+    "update_success": "Cập nhật hồ sơ thành công!",
+    "update_error": "Cập nhật hồ sơ thất bại",
+    "update_failed": "Không thể cập nhật"
+  }
+}

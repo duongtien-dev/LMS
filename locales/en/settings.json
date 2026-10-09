@@ -1,0 +1,48 @@
+{
+  "navbar": {
+    "settings": "Settings"
+  },
+  "settings": {
+    "title": "Account Settings",
+    "description": "Manage your password and security options.",
+    "current_password": "Current Password",
+    "current_password_placeholder": "Enter current password",
+    "current_password_desc": "Required to change your password",
+    "new_password": "New Password",
+    "new_password_placeholder": "Enter new password",
+    "new_password_desc": "Leave blank to keep current password",
+    "save_changes": "Save Changes",
+    "danger_zone": "Danger Zone",
+    "danger_zone_desc": "Delete your account permanently",
+    "delete_warning": "Once you delete your account, there is no going back. Please be certain.",
+    "delete_account": "Delete Account",
+    "delete_confirm": "Are you sure you want to delete your account? This action cannot be undone.",
+    "delete_pending_feature": "Delete account functionality will be implemented",
+    "something_went_wrong": "Something went wrong!"
+  },
+  "profile": {
+    "title": "Profile",
+    "student_desc": "Manage your student profile",
+    "teacher_desc": "Manage your instructor profile",
+    "avatar": "Avatar",
+    "full_name": "Full Name",
+    "full_name_placeholder": "Enter your full name",
+    "date_of_birth": "Date of Birth",
+    "gender": "Gender",
+    "select_gender": "Select gender",
+    "gender_male": "Male",
+    "gender_female": "Female",
+    "gender_other": "Other",
+    "headline": "Professional Headline",
+    "headline_placeholder": "e.g., Senior Web Developer & Instructor",
+    "about_me": "About Me",
+    "about_me_placeholder": "Tell students about yourself...",
+    "achievements": "Achievements",
+    "add_achievement_placeholder": "Add an achievement",
+    "social_links": "Social Links",
+    "save_changes": "Save Changes",
+    "update_success": "Profile updated successfully!",
+    "update_error": "Failed to update profile",
+    "update_failed": "Failed to update"
+  }
+}
