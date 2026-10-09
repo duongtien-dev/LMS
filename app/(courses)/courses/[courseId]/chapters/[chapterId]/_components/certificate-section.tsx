@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import Link from "next/link";
 import { Award, Download, ExternalLink } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -22,6 +23,7 @@ interface CertificateSectionProps {
 }
 
 export const CertificateSection = ({ courseId, userId }: CertificateSectionProps) => {
+  const t = useTranslations("course.chapter");
   const [certificate, setCertificate] = useState<Certificate | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -55,11 +57,11 @@ export const CertificateSection = ({ courseId, userId }: CertificateSectionProps
       <div>
         <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
           <Award className="h-5 w-5" />
-          Certificate
+          {t("certificate_section_title")}
         </h3>
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
           <p className="text-amber-800 text-sm">
-            Complete all chapters, quizzes, and assignments to earn your certificate of completion.
+            {t("certificate_hint")}
           </p>
         </div>
       </div>
@@ -70,32 +72,32 @@ export const CertificateSection = ({ courseId, userId }: CertificateSectionProps
     <div>
       <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
         <Award className="h-5 w-5 text-yellow-600" />
-        Certificate Earned!
+        {t("certificate_section_earned")}
       </h3>
       <div className="bg-green-50 border border-green-200 rounded-lg p-4">
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <h4 className="font-medium text-green-800">Certificate of Completion</h4>
+            <h4 className="font-medium text-green-800">{t("certificate_section_title")}</h4>
             <p className="text-sm text-green-700 mt-1">
-              Congratulations! You have successfully completed this course.
+              {t("congratulations_completed")}
             </p>
             <div className="flex items-center gap-4 mt-3 text-xs text-green-600">
-              <div>Score: {certificate.percentage}%</div>
-              <div>Issued: {new Date(certificate.issueDate).toLocaleDateString()}</div>
-              <div>Code: {certificate.verificationCode}</div>
+              <div>{t("score")} {certificate.percentage}%</div>
+              <div>{t("issued")} {new Date(certificate.issueDate).toLocaleDateString()}</div>
+              <div>{t("code")} {certificate.verificationCode}</div>
             </div>
           </div>
           <div className="flex gap-2 ml-4">
             <Link href={`/courses/${courseId}/certificate`}>
               <Button size="sm" variant="outline">
                 <ExternalLink className="h-4 w-4 mr-1" />
-                View
+                {t("view")}
               </Button>
             </Link>
             {certificate.certificateUrl && (
               <Button size="sm">
                 <Download className="h-4 w-4 mr-1" />
-                Download
+                {t("download")}
               </Button>
             )}
           </div>

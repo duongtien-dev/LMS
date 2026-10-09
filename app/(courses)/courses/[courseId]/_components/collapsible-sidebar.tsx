@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   ChevronDown,
   ChevronRight,
@@ -48,6 +49,7 @@ export const CollapsibleSidebar = ({
   hasCertificate,
   canAccessCertificate,
 }: CollapsibleSidebarProps) => {
+  const t = useTranslations("course.sidebar");
   const [expandedChapters, setExpandedChapters] = useState<Set<string>>(
     new Set() // Start with all chapters collapsed to avoid hydration issues
   );
@@ -218,14 +220,14 @@ export const CollapsibleSidebar = ({
                           {assignment.title}
                           {!assignment.isPublished &&
                             isInstructor &&
-                            " (Draft)"}
+                            ` (${t("draft")})`}
                         </Link>
                         {isGraded && (
                           <CheckCircle className="w-3.5 h-3.5 text-green-500" />
                         )}
                         {isSubmitted && !isGraded && (
                           <span className="text-xs text-blue-500 bg-blue-100 px-1 py-0.5 rounded">
-                            Submitted
+                            {t("submitted")}
                           </span>
                         )}
                       </div>
@@ -252,7 +254,7 @@ export const CollapsibleSidebar = ({
               href={`/courses/${courseId}/final-exam`}
               className="flex-1 text-sm font-medium hover:text-indigo-600 transition-colors"
             >
-              🎓 Final Exam
+              🎓 {t("final_exam")}
             </Link>
             <div className="flex items-center gap-1">
               {finalExamCompleted && finalExamScore !== null && (
@@ -262,11 +264,11 @@ export const CollapsibleSidebar = ({
               )}
               {finalExamCompleted ? (
                 <span className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded">
-                  Passed
+                  {t("passed")}
                 </span>
               ) : finalExam.questions?.length > 0 ? (
                 <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
-                  {finalExam.questions.length} Questions
+                  {t("questions_count", { count: finalExam.questions.length })}
                 </span>
               ) : null}
             </div>
@@ -275,7 +277,7 @@ export const CollapsibleSidebar = ({
             <div className="px-3 pb-3">
               <p className="text-xs text-gray-500">
                 {finalExam.description ||
-                  `Complete all chapters to unlock the final exam (${finalExam.passingScore}% required to pass)`}
+                  t("final_exam_lock_desc", { score: finalExam.passingScore })}
               </p>
             </div>
           )}
@@ -302,22 +304,22 @@ export const CollapsibleSidebar = ({
                 href={`/courses/${courseId}/certificate`}
                 className="flex-1 text-sm font-medium hover:text-yellow-600 transition-colors"
               >
-                🏆 Certificate of Completion
+                🏆 {t("certificate_title")}
               </Link>
             ) : (
               <span className="flex-1 text-sm font-medium text-gray-400 cursor-not-allowed">
-                🏆 Certificate of Completion
-                {!certificateTemplate && " (Not Set Up)"}
+                🏆 {t("certificate_title")}
+                {!certificateTemplate && ` ${t("certificate_not_setup")}`}
               </span>
             )}
             {hasCertificate && (
               <span className="text-xs text-yellow-600 bg-yellow-100 px-2 py-1 rounded">
-                Earned
+                {t("certificate_earned")}
               </span>
             )}
             {!certificateTemplate && isInstructor && (
               <span className="text-xs text-orange-600 bg-orange-100 px-2 py-1 rounded">
-                Setup Required
+                {t("setup_required")}
               </span>
             )}
           </div>
@@ -325,13 +327,12 @@ export const CollapsibleSidebar = ({
             {!certificateTemplate ? (
               <p className="text-xs text-orange-500">
                 {isInstructor
-                  ? "Set up a certificate template in course settings to enable certificates"
-                  : "Certificate not available - instructor needs to set up certificate template"}
+                  ? t("certificate_instructor_hint")
+                  : t("certificate_student_hint")}
               </p>
             ) : !canAccessCertificate ? (
               <p className="text-xs text-gray-500">
-                Complete all chapters and pass the final exam to earn your
-                certificate
+                {t("certificate_unlock_hint")}
               </p>
             ) : null}
           </div>

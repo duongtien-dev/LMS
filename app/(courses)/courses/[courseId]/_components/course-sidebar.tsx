@@ -1,5 +1,6 @@
 import { Chapter, Course, UserProgress } from "@prisma/client";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 
 import { db } from "@/lib/db";
 import { CourseProgress } from "@/components/courses/course-progress";
@@ -175,6 +176,7 @@ export const CourseSidebar = async ({
 
   const finalExamAvailable = !!finalExam && finalExam.questions.length > 0;
 
+  const t = await getTranslations("course.sidebar");
   const completionText = `(${progress.completedChapters}/${progress.totalChapters})`;
 
   return (
@@ -187,13 +189,13 @@ export const CourseSidebar = async ({
           <h1 className="font-semibold ">{course.title}</h1>
           {progress.progressPercentage === 100 && (
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-green-100 text-green-700 uppercase tracking-wide">
-              Completed
+              {t("completed_badge")}
             </span>
           )}
         </div>
         {(purchased || isInstructor) && (
           <div className="mt-4">
-            <p>Completed Chapters {completionText}</p>
+            <p>{t("completed_chapters", { completionText })}</p>
             <div className="py-4">
               <CourseProgress
                 variant="success"
@@ -230,7 +232,7 @@ export const CourseSidebar = async ({
               <div className="flex items-center gap-2 mb-2">
                 <AlertTriangle className="w-4 h-4 text-red-600" />
                 <span className="text-sm font-semibold text-red-800">
-                  Urgent Assignments ({urgentAssignments.length})
+                  {t("urgent_assignments", { count: urgentAssignments.length })}
                 </span>
               </div>
               <div className="space-y-1">
@@ -246,17 +248,17 @@ export const CourseSidebar = async ({
                       <span className="font-medium">{assignment.title}</span>
                       <span className="ml-2">
                         {isOverdue
-                          ? `${Math.abs(diffDays)} days overdue`
+                          ? t("days_overdue", { days: Math.abs(diffDays) })
                           : diffDays === 0
-                          ? "Due today"
-                          : `Due in ${diffDays} days`}
+                          ? t("due_today")
+                          : t("due_in_days", { days: diffDays })}
                       </span>
                     </div>
                   );
                 })}
                 {urgentAssignments.length > 3 && (
                   <div className="text-xs text-red-600">
-                    +{urgentAssignments.length - 3} more...
+                    {t("more_items", { count: urgentAssignments.length - 3 })}
                   </div>
                 )}
               </div>
@@ -268,10 +270,10 @@ export const CourseSidebar = async ({
         {/* Course Content Header */}
         <div className="px-6 py-3 border-b border-gray-200">
           <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-            Course Content
+            {t("course_content")}
           </h3>
           <p className="text-xs text-gray-500 mt-1">
-            {course.chapters.length} chapters • Track your progress
+            {t("chapters_progress_desc", { count: course.chapters.length })}
           </p>
         </div>
 
@@ -297,7 +299,7 @@ export const CourseSidebar = async ({
           <div className="mt-4 pt-4 border-t border-gray-200">
             <div className="px-6 pb-2">
               <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-                Attachments
+                {t("attachments")}
               </h3>
             </div>
             <div className="px-6">

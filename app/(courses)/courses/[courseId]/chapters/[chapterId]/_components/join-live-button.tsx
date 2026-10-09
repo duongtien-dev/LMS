@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Video } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 interface JoinLiveClassButtonProps {
   courseId: string;
@@ -15,6 +16,7 @@ export const JoinLiveClassButton = ({
   liveSessionId,
   isLive
 }: JoinLiveClassButtonProps) => {
+  const t = useTranslations("course.chapter");
   const router = useRouter();
 
   if (!isLive) return null;
@@ -28,14 +30,14 @@ export const JoinLiveClassButton = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 bg-white rounded-full animate-pulse" />
-          <span className="text-white font-semibold">Live Class in Progress</span>
+          <span className="text-white font-semibold">{t("live_in_progress")}</span>
         </div>
         <Button
           onClick={handleJoinLive}
           className="bg-white text-red-600 hover:bg-red-50 font-semibold"
         >
           <Video className="w-4 h-4 mr-2" />
-          Join Now
+          {t("join_now")}
         </Button>
       </div>
     </div>

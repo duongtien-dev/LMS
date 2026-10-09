@@ -5,6 +5,7 @@ import { CheckCircle, XCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { useConfettiStore } from "@/hooks/use-confetti-store";
@@ -22,6 +23,7 @@ export const CourseProgressButton = ({
   isCompleted,
   nextChapterId,
 }: CourseProgressButtonProps) => {
+  const t = useTranslations("course.chapter");
   const router = useRouter();
   const confetti = useConfettiStore();
   const [isLoading, setIsLoading] = useState(false);
@@ -73,7 +75,7 @@ export const CourseProgressButton = ({
       variant={isCompleted ? "outline" : "default"}
       className="w-full md:w-auto"
     >
-      {isCompleted ? "Not completed" : "Mark as complete"}
+      {isCompleted ? t("not_completed") : t("mark_as_complete")}
       <Icon className="h-4 w-4 ml-2" />
     </Button>
   );

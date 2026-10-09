@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Play, PlayCircle, CheckCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 interface ChapterVideo {
@@ -25,6 +26,8 @@ export const VideoPlaylist = ({
   onVideoSelect,
   completedVideos = []
 }: VideoPlaylistProps) => {
+  const t = useTranslations("course.chapter");
+
   if (videos.length === 0) {
     return null;
   }
@@ -33,7 +36,7 @@ export const VideoPlaylist = ({
     <div className="bg-white border rounded-lg p-4">
       <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
         <PlayCircle className="h-5 w-5" />
-        Chapter Videos ({videos.length})
+        {t("chapter_videos", { count: videos.length })}
       </h3>
       
       <div className="space-y-2">

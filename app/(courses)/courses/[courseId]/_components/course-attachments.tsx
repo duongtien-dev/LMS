@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { FileText, Download, Loader2 } from "lucide-react";
 import axios from "axios";
 
@@ -17,6 +18,7 @@ interface CourseAttachmentsProps {
 }
 
 export const CourseAttachments = ({ courseId }: CourseAttachmentsProps) => {
+  const t = useTranslations("course.sidebar");
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -40,7 +42,7 @@ export const CourseAttachments = ({ courseId }: CourseAttachmentsProps) => {
     return (
       <div className="px-6 py-4 flex items-center justify-center">
         <Loader2 className="w-4 h-4 animate-spin text-gray-400" />
-        <span className="ml-2 text-sm text-gray-500">Loading attachments...</span>
+        <span className="ml-2 text-sm text-gray-500">{t("loading_attachments")}</span>
       </div>
     );
   }
@@ -48,7 +50,7 @@ export const CourseAttachments = ({ courseId }: CourseAttachmentsProps) => {
   if (attachments.length === 0) {
     return (
       <div className="px-6 py-4">
-        <p className="text-sm text-gray-500 italic">No attachments available</p>
+        <p className="text-sm text-gray-500 italic">{t("no_attachments")}</p>
       </div>
     );
   }

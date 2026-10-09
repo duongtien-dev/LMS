@@ -3,6 +3,7 @@
 import axios from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart } from "lucide-react";
 
@@ -19,9 +20,8 @@ export const CoursePurchaseButton = ({
   isFree,
   isPurchased = false,
 }: CoursePurchaseButtonProps) => {
+  const t = useTranslations("course.chapter");
   const [isLoading, setIsLoading] = useState(false);
-
-
 
   const onClick = async () => {
     try {
@@ -32,7 +32,7 @@ export const CoursePurchaseButton = ({
         const response = await axios.post(`/api/courses/${courseId}/enroll`);
 
         if (response.data.success) {
-          toast.success("Successfully enrolled in the course!");
+          toast.success(t("success_enroll"));
           // Redirect with success parameter to trigger state update
           window.location.href = `/courses/${courseId}/chapters?success=1`;
         } else {
@@ -68,7 +68,7 @@ export const CoursePurchaseButton = ({
         size="lg"
         className="w-full md:w-auto bg-green-600 hover:bg-green-700"
       >
-        ✓ Start Learning
+        ✓ {t("start_learning")}
       </Button>
     );
   }
@@ -89,8 +89,8 @@ export const CoursePurchaseButton = ({
   };
 
   const buttonText = isFree || !price 
-    ? "Enroll for Free" 
-    : `Buy for ₹${price}`;
+    ? t("enroll_for_free") 
+    : t("buy_for_price", { price: price.toString() });
 
   return (
     <div className="space-y-2">
@@ -101,7 +101,7 @@ export const CoursePurchaseButton = ({
         className="w-full md:w-auto"
       >
         <ShoppingCart className="w-4 h-4 mr-2" />
-        {isLoading ? "Processing..." : buttonText}
+        {isLoading ? t("processing") : buttonText}
       </Button>
       
       {/* Debug button for development */}

@@ -1,6 +1,7 @@
 // ChapterIdPage.tsx
 
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import {
   File,
   FileText,
@@ -46,6 +47,7 @@ const ChapterIdPage = async ({
 }: {
   params: { courseId: string; chapterId: string };
 }) => {
+  const t = await getTranslations("course.chapter");
   const user = await currentUser();
   let userId = user?.id ?? "";
 
@@ -91,16 +93,16 @@ const ChapterIdPage = async ({
   const activeLiveSession =
     purchased || isInstructor
       ? await db.liveSession.findFirst({
-          where: {
-            courseId: params.courseId,
-            isLive: true,
-          },
-          select: {
-            id: true,
-            title: true,
-            isLive: true,
-          },
-        })
+        where: {
+          courseId: params.courseId,
+          isLive: true,
+        },
+        select: {
+          id: true,
+          title: true,
+          isLive: true,
+        },
+      })
       : null;
 
   // Fetch quiz data using getQuizData function
@@ -175,7 +177,7 @@ const ChapterIdPage = async ({
   const averageRating =
     courseRatings.length > 0
       ? courseRatings.reduce((sum, r) => sum + r.rating, 0) /
-        courseRatings.length
+      courseRatings.length
       : 0;
   const totalRatings = courseRatings.length;
 
@@ -190,21 +192,21 @@ const ChapterIdPage = async ({
   const chapterAssignments =
     purchased || isInstructor
       ? await db.assignment.findMany({
-          where: {
-            chapterId: params.chapterId,
-            isPublished: true,
-          },
-          include: {
-            submissions: {
-              where: {
-                studentId: userId,
-              },
+        where: {
+          chapterId: params.chapterId,
+          isPublished: true,
+        },
+        include: {
+          submissions: {
+            where: {
+              studentId: userId,
             },
           },
-          orderBy: {
-            dueDate: "asc",
-          },
-        })
+        },
+        orderBy: {
+          dueDate: "asc",
+        },
+      })
       : [];
 
   return (
@@ -216,13 +218,13 @@ const ChapterIdPage = async ({
         {userProgress?.isCompleted && (
           <Banner
             variant="success"
-            label="You already completed this chapter."
+            label={t("already_completed")}
           />
         )}
         {isLocked && (
           <Banner
             variant="warning"
-            label="You need to enroll in this course to watch this chapter."
+            label={t("need_enroll_banner")}
           />
         )}
         <div className="flex flex-col max-w-4xl mx-auto pb-20 p-4 space-y-6 lg:mr-80">
@@ -231,7 +233,7 @@ const ChapterIdPage = async ({
             <Link href="/dashboard">
               <Button variant="ghost" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Back to Courses
+                {t("back_to_courses")}
               </Button>
             </Link>
 
@@ -246,11 +248,10 @@ const ChapterIdPage = async ({
                     {[...Array(5)].map((_, i) => (
                       <svg
                         key={i}
-                        className={`w-4 h-4 ${
-                          i < Math.floor(averageRating)
+                        className={`w-4 h-4 ${i < Math.floor(averageRating)
                             ? "text-amber-400 fill-amber-400"
                             : "text-gray-300"
-                        }`}
+                          }`}
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
                         fill="currentColor"
@@ -261,7 +262,7 @@ const ChapterIdPage = async ({
                   </div>
                 </div>
                 <span className="text-sm text-gray-600">
-                  ({totalRatings} {totalRatings === 1 ? "rating" : "ratings"})
+                  {t("ratings_count", { count: totalRatings })}
                 </span>
               </div>
             )}
@@ -287,20 +288,20 @@ const ChapterIdPage = async ({
               <div className="aspect-video bg-slate-200 rounded-lg flex items-center justify-center">
                 <div className="text-center">
                   <Lock className="h-8 w-8 mx-auto mb-2 text-slate-500" />
-                  <p className="text-slate-600">This chapter is locked</p>
+                  <p className="text-slate-600">{t("chapter_locked")}</p>
                   <p className="text-sm text-slate-500 mt-1">
                     {currentChapterAccess?.reason === "Course not purchased"
-                      ? "Purchase the course to access this content"
+                      ? t("lock_reason_purchase")
                       : currentChapterAccess?.reason ===
                         "Previous chapter not completed"
-                      ? "Complete the previous chapter to unlock this content"
-                      : "This content is currently unavailable"}
+                        ? t("lock_reason_previous")
+                        : t("lock_reason_unavailable")}
                   </p>
                 </div>
               </div>
             ) : (
               <div className="aspect-video bg-slate-100 rounded-lg flex items-center justify-center">
-                <p className="text-slate-500">No video available</p>
+                <p className="text-slate-500">{t("no_video")}</p>
               </div>
             )}
           </div>
@@ -311,7 +312,7 @@ const ChapterIdPage = async ({
               <div className="flex flex-col gap-2">
                 <div className="text-sm text-gray-600 flex items-center gap-2">
                   <BookOpen className="h-4 w-4" />
-                  {course.title} → Chapter{" "}
+                  {course.title} → {t("chapter_label")}{" "}
                   {allChapters.findIndex((ch) => ch.id === params.chapterId) +
                     1}
                 </div>
@@ -347,7 +348,7 @@ const ChapterIdPage = async ({
               <div className="p-4 border-t">
                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5" />
-                  Chapter Quizzes ({quizzes.length})
+                  {t("chapter_quizzes", { count: quizzes.length })}
                 </h3>
                 <div className="space-y-3">
                   {quizzes.map((quiz) => {
@@ -371,14 +372,14 @@ const ChapterIdPage = async ({
                               <div>
                                 <h4 className="font-medium">{quiz.title}</h4>
                                 <p className="text-sm text-gray-600">
-                                  {quiz.timeline} minutes
+                                  {t("minutes", { count: quiz.timeline })}
                                 </p>
                               </div>
                             </div>
                             <Badge
                               variant={isCompleted ? "default" : "secondary"}
                             >
-                              {isCompleted ? "Completed" : "Start Quiz"}
+                              {isCompleted ? t("submitted_badge") : t("start_quiz")}
                             </Badge>
                           </div>
                         </div>
@@ -420,7 +421,7 @@ const ChapterIdPage = async ({
               <div className="mt-8 pt-8 border-t">
                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                   <FileText className="h-5 w-5" />
-                  Chapter Assignments
+                  {t("chapter_assignments")}
                 </h3>
                 <div className="space-y-3">
                   {chapterAssignments.map((assignment) => {
@@ -446,7 +447,7 @@ const ChapterIdPage = async ({
                                 <div className="flex items-center gap-1">
                                   <Calendar className="h-3 w-3" />
                                   <span>
-                                    Due:{" "}
+                                    {t("due")}{" "}
                                     {format(
                                       new Date(assignment.dueDate),
                                       "PPp"
@@ -455,7 +456,7 @@ const ChapterIdPage = async ({
                                 </div>
                                 <div className="flex items-center gap-1">
                                   <Clock className="h-3 w-3" />
-                                  <span>{assignment.maxScore} points</span>
+                                  <span>{t("points", { count: assignment.maxScore })}</span>
                                 </div>
                               </div>
                             </div>
@@ -468,7 +469,7 @@ const ChapterIdPage = async ({
                                     </Badge>
                                   ) : (
                                     <Badge className="bg-green-500">
-                                      Submitted
+                                      {t("submitted_badge")}
                                     </Badge>
                                   )}
                                   {submission.isLate && (
@@ -476,17 +477,17 @@ const ChapterIdPage = async ({
                                       variant="destructive"
                                       className="text-xs"
                                     >
-                                      Late
+                                      {t("late_badge")}
                                     </Badge>
                                   )}
                                 </>
                               ) : (
                                 <>
                                   {isOverdue ? (
-                                    <Badge variant="destructive">Overdue</Badge>
+                                    <Badge variant="destructive">{t("overdue_badge")}</Badge>
                                   ) : (
                                     <Badge variant="secondary">
-                                      Not Submitted
+                                      {t("not_submitted_badge")}
                                     </Badge>
                                   )}
                                 </>
@@ -519,7 +520,7 @@ const ChapterIdPage = async ({
                 {/* Course Tags */}
                 {course.tags && course.tags.length > 0 && (
                   <div>
-                    <h3 className="text-lg font-semibold mb-3">Course Tags</h3>
+                    <h3 className="text-lg font-semibold mb-3">{t("course_tags")}</h3>
                     <div className="flex flex-wrap gap-2">
                       {course.tags.map((tag, index) => (
                         <Badge key={index} variant="outline">
@@ -534,7 +535,7 @@ const ChapterIdPage = async ({
                 {course.prerequisites && course.prerequisites.length > 0 && (
                   <div>
                     <h3 className="text-lg font-semibold mb-3">
-                      Prerequisites
+                      {t("prerequisites")}
                     </h3>
                     <ul className="list-disc list-inside space-y-1 text-sm">
                       {course.prerequisites.map((prerequisite, index) => (
@@ -550,7 +551,7 @@ const ChapterIdPage = async ({
                 {course.highlights && course.highlights.length > 0 && (
                   <div>
                     <h3 className="text-lg font-semibold mb-3">
-                      What You&apos;ll Learn
+                      {t("what_you_will_learn")}
                     </h3>
                     <ul className="list-disc list-inside space-y-1 text-sm">
                       {course.highlights.map((highlight, index) => (
@@ -571,7 +572,7 @@ const ChapterIdPage = async ({
                 {/* Course Rating */}
                 <div>
                   <h3 className="text-lg font-semibold mb-4">
-                    Rate This Course
+                    {t("rate_this_course")}
                   </h3>
                   <CourseRating
                     courseId={params.courseId}
@@ -605,20 +606,20 @@ const ChapterIdPage = async ({
               quizzes:
                 ch.id === params.chapterId
                   ? quizzes.map((q) => ({
-                      id: q.id,
-                      title: q.title,
-                      isCompleted: !incompleteQuizzes.find(
-                        (iq) => iq.id === q.id
-                      ),
-                    }))
+                    id: q.id,
+                    title: q.title,
+                    isCompleted: !incompleteQuizzes.find(
+                      (iq) => iq.id === q.id
+                    ),
+                  }))
                   : [],
               assignments:
                 ch.id === params.chapterId
                   ? chapterAssignments.map((a) => ({
-                      id: a.id,
-                      title: a.title,
-                      isCompleted: a.submissions.length > 0,
-                    }))
+                    id: a.id,
+                    title: a.title,
+                    isCompleted: a.submissions.length > 0,
+                  }))
                   : [],
             })),
           }}
@@ -627,7 +628,7 @@ const ChapterIdPage = async ({
 
         {/* Attachments */}
         <div className="flex flex-col">
-          <h2 className="text-lg font-medium ml-4 pb-4">Attachments</h2>
+          <h2 className="text-lg font-medium ml-4 pb-4">{t("attachments_title")}</h2>
           {!!attachments.length && (
             <>
               {attachments.map((attachment) => (

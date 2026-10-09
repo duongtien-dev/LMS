@@ -3,6 +3,7 @@
 import { Separator } from "@/components/ui/separator";
 import { File } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import SkeletonLoaderAttachments from "./skeleton-loader-attachments";
 
 interface AttachmentProps {
@@ -20,7 +21,7 @@ interface AttachmentProps {
 export const CourseProgressButton = ({
     attachments
 }: AttachmentProps) => {
- 
+    const t = useTranslations("course.chapter");
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -35,7 +36,7 @@ export const CourseProgressButton = ({
   return (
     <div className="flex flex-col">
              
-           <h2 className="text-lg font-medium ml-4 pb-4">Attachments</h2>
+           <h2 className="text-lg font-medium ml-4 pb-4">{t("attachments_title")}</h2>
             {!!attachments.length && (
             <>
                 {attachments.map((attachment) => (

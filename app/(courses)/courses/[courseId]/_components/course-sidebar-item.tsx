@@ -3,6 +3,7 @@
 import { CheckCircle, Lock, PlayCircle, HelpCircle, FileText, Award, ChevronDown, ChevronRight, GraduationCap } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { LucideIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -41,6 +42,7 @@ export const CourseSidebarItem = ({
   dueDate,
   maxScore,
 }: CourseSidebarItemProps) => {
+  const t = useTranslations("course.sidebar");
   const pathname = usePathname();
   const router = useRouter();
 
@@ -109,11 +111,11 @@ export const CourseSidebarItem = ({
     if (type === "assignment" && submissionStatus) {
       switch (submissionStatus) {
         case "graded":
-          return "Graded";
+          return t("graded");
         case "submitted":
-          return "Submitted";
+          return t("submitted");
         case "pending":
-          return "Pending";
+          return t("pending");
         default:
           return "";
       }
@@ -221,7 +223,7 @@ export const CourseSidebarItem = ({
         {/* Status indicators */}
         {isLocked && lockReason === "Previous chapter not completed" && (
           <span className="text-xs text-orange-600 bg-orange-100 px-2 py-1 rounded">
-            Complete previous
+            {t("complete_previous")}
           </span>
         )}
         
@@ -244,12 +246,12 @@ export const CourseSidebarItem = ({
                 !isAssignmentOverdue && daysUntilDue > 3 && "bg-gray-100 text-gray-600"
               )}>
                 {isAssignmentOverdue 
-                  ? `${Math.abs(daysUntilDue)} days overdue`
+                  ? t("days_overdue", { days: Math.abs(daysUntilDue) })
                   : daysUntilDue === 0 
-                  ? "Due today"
+                  ? t("due_today")
                   : daysUntilDue === 1
-                  ? "Due tomorrow"
-                  : `${daysUntilDue} days left`
+                  ? t("due_tomorrow")
+                  : t("days_left", { days: daysUntilDue })
                 }
               </span>
             )}
@@ -267,7 +269,7 @@ export const CourseSidebarItem = ({
             "text-xs px-2 py-1 rounded",
             !isLocked ? "text-green-600 bg-green-100" : "text-gray-600 bg-gray-100"
           )}>
-            {!isLocked ? "Available" : "Locked"}
+            {!isLocked ? t("available") : t("locked")}
           </span>
         )}
       </div>
