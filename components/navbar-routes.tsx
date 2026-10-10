@@ -10,7 +10,10 @@ import { Button } from "@/components/ui/button";
 import { EnhancedNotificationBell } from "@/components/notifications/enhanced-notification-bell";
 import { LanguageToggle } from "@/components/language-toggle";
 
+import { useTranslations } from "next-intl";
+
 export const NavbarRoutes = () => {
+  const t = useTranslations("common");
   const user = useCurrentUser();
   const pathname = usePathname();
 
@@ -30,7 +33,7 @@ export const NavbarRoutes = () => {
   return (
     <>
       <p className="text-lg md:text-2xl ">
-        Welcome,{" "}
+        {t("welcome")},{" "}
         <span className="text-custom-primary font-medium">{formattedName}</span>
       </p>
       <div className="ml-auto flex items-center space-x-4">
@@ -43,19 +46,19 @@ export const NavbarRoutes = () => {
           <Link href="/dashboard">
             <Button size="sm" variant="ghost">
               <LogOut className="h-4 w-4 mr-2" />
-              Exit
+              {t("exit")}
             </Button>
           </Link>
         ) : isTeacher ? (
           <Link href="/teacher/courses">
             <Button size="sm" variant="outline">
-              Teacher mode
+              {t("teacher_mode")}
             </Button>
           </Link>
         ) : isAdmin && !isAdminPage ? (
           <Link href="/admin">
             <Button size="sm" variant="outline">
-              Admin panel
+              {t("admin_panel")}
             </Button>
           </Link>
         ) : null}

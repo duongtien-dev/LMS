@@ -1,4 +1,33 @@
 {
+  "sidebar": {
+    "dashboard": "Bảng điều khiển",
+    "my_courses": "Khóa học của tôi",
+    "browse_courses": "Khám phá khóa học",
+    "analytics": "Phân tích",
+    "certificates": "Chứng chỉ",
+    "favorites": "Yêu thích",
+    "watch_later": "Xem sau",
+    "my_progress": "Tiến độ học tập",
+    "my_notes": "Ghi chú của tôi",
+    "messages": "Tin nhắn",
+    "profile": "Hồ sơ",
+    "courses": "Khóa học",
+    "announcements": "Thông báo",
+    "course_setup": "Thiết lập khóa học",
+    "chapters": "Chương học",
+    "quizzes": "Bài kiểm tra",
+    "assignments": "Bài tập",
+    "final_exams": "Kỳ thi cuối khóa",
+    "live_sessions": "Buổi học trực tiếp",
+    "resources": "Tài liệu học tập",
+    "students": "Học viên",
+    "course_overview": "Tổng quan khóa học",
+    "course_content": "Nội dung khóa học",
+    "notes": "Ghi chú",
+    "certificate": "Chứng chỉ",
+    "live_classes": "Lớp học trực tuyến",
+    "rate_course": "Đánh giá khóa học"
+  },
   "browse": {
     "search_placeholder": "Tìm kiếm khóa học...",
     "categories": {
@@ -139,13 +168,19 @@
   },
   "notifications": {
     "title": "Thông báo của bạn",
+    "header": "Thông báo",
     "mark_as_read": "Đánh dấu đã đọc",
     "already_read": "Đã đọc",
     "success_mark": "Đã đánh dấu đã đọc thành công",
-    "error_mark": "Không thể đánh dấu thông báo là đã đọc"
+    "error_mark": "Không thể đánh dấu thông báo là đã đọc",
+    "mark_all_read": "Đánh dấu tất cả đã đọc",
+    "mark_all_success": "Đã đánh dấu tất cả là đã đọc",
+    "teacher_image_alt": "Ảnh đại diện giảng viên"
   },
   "main_dashboard": {
     "chart_title": "Tiến độ khóa học",
+    "default_chart_title": "Biểu đồ",
+    "activity_calendar": "Lịch hoạt động",
     "no_chart_data": "Chưa có dữ liệu",
     "no_chart_data_desc": "Bắt đầu đăng ký khóa học để theo dõi tiến độ",
     "daily_checkin": "Điểm danh hàng ngày"

@@ -1,4 +1,33 @@
 {
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "my_courses": "My Courses",
+    "browse_courses": "Browse Courses",
+    "analytics": "Analytics",
+    "certificates": "Certificates",
+    "favorites": "Favorites",
+    "watch_later": "Watch Later",
+    "my_progress": "My Progress",
+    "my_notes": "My Notes",
+    "messages": "Messages",
+    "profile": "Profile",
+    "courses": "Courses",
+    "announcements": "Announcements",
+    "course_setup": "Course Setup",
+    "chapters": "Chapters",
+    "quizzes": "Quizzes",
+    "assignments": "Assignments",
+    "final_exams": "Final Exams",
+    "live_sessions": "Live Sessions",
+    "resources": "Resources",
+    "students": "Students",
+    "course_overview": "Course Overview",
+    "course_content": "Course Content",
+    "notes": "Notes",
+    "certificate": "Certificate",
+    "live_classes": "Live Classes",
+    "rate_course": "Rate Course"
+  },
   "browse": {
     "search_placeholder": "Search for a course",
     "categories": {
@@ -139,13 +168,19 @@
   },
   "notifications": {
     "title": "Your Notification",
+    "header": "Notifications",
     "mark_as_read": "Mark as Read",
     "already_read": "Already Read",
     "success_mark": "Successfully marked as read",
-    "error_mark": "Failed to mark notification as read"
+    "error_mark": "Failed to mark notification as read",
+    "mark_all_read": "Mark All as Read",
+    "mark_all_success": "Successfully marked all as read",
+    "teacher_image_alt": "Teacher image"
   },
   "main_dashboard": {
     "chart_title": "Course Progress",
+    "default_chart_title": "Chart",
+    "activity_calendar": "Activity Calendar",
     "no_chart_data": "No data available",
     "no_chart_data_desc": "Start enrolling in courses to see progress",
     "daily_checkin": "Daily Check-in"

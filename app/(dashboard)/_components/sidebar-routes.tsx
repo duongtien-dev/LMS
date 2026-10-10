@@ -14,10 +14,8 @@ import {
   Award,
   Video,
   FileText,
-  Settings,
   Users,
   BookOpen,
-  GraduationCap,
   Clock,
   Star,
   TrendingUp,
@@ -25,209 +23,13 @@ import {
   User,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { SidebarItem } from "./sidebar-item";
-import { FaChalkboardTeacher } from "react-icons/fa";
-import { useEffect, useState } from "react";
-
-const studentRoutes = [
-  {
-    icon: Layout,
-    label: "Dashboard",
-    href: "/student/dashboard",
-  },
-  {
-    icon: BookOpen,
-    label: "My Courses",
-    href: "/dashboard/my-courses",
-  },
-  {
-    icon: Compass,
-    label: "Browse Courses",
-    href: "/browse",
-  },
-  {
-    icon: BarChart,
-    label: "Analytics",
-    href: "/student/analytics",
-  },
-  {
-    icon: Award,
-    label: "Certificates",
-    href: "/dashboard/certificates",
-  },
-  {
-    icon: Heart,
-    label: "Favorites",
-    href: "/collections/favorites",
-  },
-  {
-    icon: Clock,
-    label: "Watch Later",
-    href: "/collections/watch-later",
-  },
-  {
-    icon: TrendingUp,
-    label: "My Progress",
-    href: "/dashboard/progress",
-  },
-  {
-    icon: FileText,
-    label: "My Notes",
-    href: "/dashboard/my-notes",
-  },
-  {
-    icon: MessageSquare,
-    label: "Messages",
-    href: "/dashboard/messages",
-  },
-  {
-    icon: User,
-    label: "Profile",
-    href: "/profile",
-  },
-];
-
-const teacherRoutes = [
-  {
-    icon: Layout,
-    label: "Dashboard",
-    href: "/teacher/dashboard",
-  },
-  {
-    icon: List,
-    label: "Courses",
-    href: "/teacher/courses",
-  },
-  {
-    icon: BarChart,
-    label: "Analytics",
-    href: "/teacher/analytics",
-  },
-  {
-    icon: Bell,
-    label: "Announcements",
-    href: "/teacher/announcements",
-  },
-  {
-    icon: MessageSquare,
-    label: "Messages",
-    href: "/dashboard/messages",
-  },
-  {
-    icon: User,
-    label: "Profile",
-    href: "/profile",
-  },
-];
-
-const getTeacherCourseRoutes = (courseId: string) => [
-  {
-    icon: LayoutDashboard,
-    label: "Course Setup",
-    href: `/teacher/courses/${courseId}`,
-  },
-  {
-    icon: ListChecks,
-    label: "Chapters",
-    href: `/teacher/courses/${courseId}/chapters`,
-  },
-  {
-    icon: FileQuestion,
-    label: "Quizzes",
-    href: `/teacher/courses/${courseId}/quizzes`,
-  },
-  {
-    icon: ClipboardList,
-    label: "Assignments",
-    href: `/teacher/courses/${courseId}/assignments`,
-  },
-  {
-    icon: Award,
-    label: "Final Exams",
-    href: `/teacher/courses/${courseId}/final-exams`,
-  },
-  {
-    icon: Award,
-    label: "Certificates",
-    href: `/teacher/courses/${courseId}/certificates`,
-  },
-  {
-    icon: Video,
-    label: "Live Sessions",
-    href: `/teacher/courses/${courseId}/live-sessions`,
-  },
-  {
-    icon: FileText,
-    label: "Resources",
-    href: `/teacher/courses/${courseId}/resources`,
-  },
-  {
-    icon: Users,
-    label: "Students",
-    href: `/teacher/courses/${courseId}/students`,
-  },
-  {
-    icon: BarChart,
-    label: "Analytics",
-    href: `/teacher/courses/${courseId}/analytics`,
-  },
-];
-
-const getStudentCourseRoutes = (courseId: string) => [
-  {
-    icon: BookOpen,
-    label: "Course Overview",
-    href: `/courses/${courseId}`,
-  },
-  {
-    icon: ListChecks,
-    label: "Course Content",
-    href: `/courses/${courseId}#chapters`,
-  },
-  {
-    icon: ClipboardList,
-    label: "Assignments",
-    href: `/courses/${courseId}/assignments`,
-  },
-  {
-    icon: FileQuestion,
-    label: "Quizzes",
-    href: `/courses/${courseId}/quizzes`,
-  },
-  {
-    icon: FileText,
-    label: "Notes",
-    href: `/courses/${courseId}/notes`,
-  },
-  {
-    icon: Award,
-    label: "Certificate",
-    href: `/courses/${courseId}/certificate`,
-  },
-  {
-    icon: Video,
-    label: "Live Classes",
-    href: `/courses/${courseId}/live`,
-  },
-  {
-    icon: MessageSquare,
-    label: "Announcements",
-    href: `/courses/${courseId}/announcements`,
-  },
-  {
-    icon: TrendingUp,
-    label: "My Progress",
-    href: `/courses/${courseId}/progress`,
-  },
-  {
-    icon: Star,
-    label: "Rate Course",
-    href: `/courses/${courseId}/rating`,
-  },
-];
+import { useEffect, useMemo, useState } from "react";
 
 export const SidebarRoutes = () => {
+  const t = useTranslations("dashboard.sidebar");
   const pathname = usePathname();
   const [teacherCourseId, setTeacherCourseId] = useState<string | null>(null);
   const [studentCourseId, setStudentCourseId] = useState<string | null>(null);
@@ -249,6 +51,209 @@ export const SidebarRoutes = () => {
       setStudentCourseId(null);
     }
   }, [pathname]);
+
+  const studentRoutes = useMemo(
+    () => [
+      {
+        icon: Layout,
+        label: t("dashboard"),
+        href: "/student/dashboard",
+      },
+      {
+        icon: BookOpen,
+        label: t("my_courses"),
+        href: "/dashboard/my-courses",
+      },
+      {
+        icon: Compass,
+        label: t("browse_courses"),
+        href: "/browse",
+      },
+      {
+        icon: BarChart,
+        label: t("analytics"),
+        href: "/student/analytics",
+      },
+      {
+        icon: Award,
+        label: t("certificates"),
+        href: "/dashboard/certificates",
+      },
+      {
+        icon: Heart,
+        label: t("favorites"),
+        href: "/collections/favorites",
+      },
+      {
+        icon: Clock,
+        label: t("watch_later"),
+        href: "/collections/watch-later",
+      },
+      {
+        icon: TrendingUp,
+        label: t("my_progress"),
+        href: "/dashboard/progress",
+      },
+      {
+        icon: FileText,
+        label: t("my_notes"),
+        href: "/dashboard/my-notes",
+      },
+      {
+        icon: MessageSquare,
+        label: t("messages"),
+        href: "/dashboard/messages",
+      },
+      {
+        icon: User,
+        label: t("profile"),
+        href: "/profile",
+      },
+    ],
+    [t]
+  );
+
+  const teacherRoutes = useMemo(
+    () => [
+      {
+        icon: Layout,
+        label: t("dashboard"),
+        href: "/teacher/dashboard",
+      },
+      {
+        icon: List,
+        label: t("courses"),
+        href: "/teacher/courses",
+      },
+      {
+        icon: BarChart,
+        label: t("analytics"),
+        href: "/teacher/analytics",
+      },
+      {
+        icon: Bell,
+        label: t("announcements"),
+        href: "/teacher/announcements",
+      },
+      {
+        icon: MessageSquare,
+        label: t("messages"),
+        href: "/dashboard/messages",
+      },
+      {
+        icon: User,
+        label: t("profile"),
+        href: "/profile",
+      },
+    ],
+    [t]
+  );
+
+  const getTeacherCourseRoutes = (courseId: string) => [
+    {
+      icon: LayoutDashboard,
+      label: t("course_setup"),
+      href: `/teacher/courses/${courseId}`,
+    },
+    {
+      icon: ListChecks,
+      label: t("chapters"),
+      href: `/teacher/courses/${courseId}/chapters`,
+    },
+    {
+      icon: FileQuestion,
+      label: t("quizzes"),
+      href: `/teacher/courses/${courseId}/quizzes`,
+    },
+    {
+      icon: ClipboardList,
+      label: t("assignments"),
+      href: `/teacher/courses/${courseId}/assignments`,
+    },
+    {
+      icon: Award,
+      label: t("final_exams"),
+      href: `/teacher/courses/${courseId}/final-exams`,
+    },
+    {
+      icon: Award,
+      label: t("certificates"),
+      href: `/teacher/courses/${courseId}/certificates`,
+    },
+    {
+      icon: Video,
+      label: t("live_sessions"),
+      href: `/teacher/courses/${courseId}/live-sessions`,
+    },
+    {
+      icon: FileText,
+      label: t("resources"),
+      href: `/teacher/courses/${courseId}/resources`,
+    },
+    {
+      icon: Users,
+      label: t("students"),
+      href: `/teacher/courses/${courseId}/students`,
+    },
+    {
+      icon: BarChart,
+      label: t("analytics"),
+      href: `/teacher/courses/${courseId}/analytics`,
+    },
+  ];
+
+  const getStudentCourseRoutes = (courseId: string) => [
+    {
+      icon: BookOpen,
+      label: t("course_overview"),
+      href: `/courses/${courseId}`,
+    },
+    {
+      icon: ListChecks,
+      label: t("course_content"),
+      href: `/courses/${courseId}#chapters`,
+    },
+    {
+      icon: ClipboardList,
+      label: t("assignments"),
+      href: `/courses/${courseId}/assignments`,
+    },
+    {
+      icon: FileQuestion,
+      label: t("quizzes"),
+      href: `/courses/${courseId}/quizzes`,
+    },
+    {
+      icon: FileText,
+      label: t("notes"),
+      href: `/courses/${courseId}/notes`,
+    },
+    {
+      icon: Award,
+      label: t("certificate"),
+      href: `/courses/${courseId}/certificate`,
+    },
+    {
+      icon: Video,
+      label: t("live_classes"),
+      href: `/courses/${courseId}/live`,
+    },
+    {
+      icon: MessageSquare,
+      label: t("announcements"),
+      href: `/courses/${courseId}/announcements`,
+    },
+    {
+      icon: TrendingUp,
+      label: t("my_progress"),
+      href: `/courses/${courseId}/progress`,
+    },
+    {
+      icon: Star,
+      label: t("rate_course"),
+      href: `/courses/${courseId}/rating`,
+    },
+  ];
 
   const isTeacherPage = pathname?.includes("/teacher");
 
@@ -285,7 +290,7 @@ export const SidebarRoutes = () => {
             label={route.label}
             href={route.href}
           />
-        ),
+        )
       )}
     </div>
   );

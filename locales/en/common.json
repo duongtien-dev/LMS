@@ -15,5 +15,8 @@
   "register": "Register",
   "language": "Language",
   "vietnamese": "Tiếng Việt",
-  "english": "English"
+  "english": "English",
+  "profile": "Profile",
+  "settings": "Settings",
+  "dismiss_announcement": "Dismiss announcement"
 }

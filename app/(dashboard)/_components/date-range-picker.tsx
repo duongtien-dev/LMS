@@ -1,23 +1,26 @@
 "use client";
 import * as React from "react";
-import {  parseISO } from "date-fns";
+import { parseISO } from "date-fns";
 import { Calendar } from "@/components/ui/calendar";
+import { useTranslations } from "next-intl";
 
-interface CalendarDateRangePickerProps{
-  checkInDates: string[]
+interface CalendarDateRangePickerProps {
+  checkInDates: string[];
 }
 const CalendarDateRangePicker = ({
-  checkInDates
-}:CalendarDateRangePickerProps ) => {
-  
+  checkInDates,
+}: CalendarDateRangePickerProps) => {
+  const t = useTranslations("dashboard.main_dashboard");
   const parsedDates = checkInDates.map((dateString) => parseISO(dateString));
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3">
-      <h3 className="text-sm font-semibold mb-2 text-gray-700">Activity Calendar</h3>
+      <h3 className="text-sm font-semibold mb-2 text-gray-700">
+        {t("activity_calendar")}
+      </h3>
       <Calendar
         mode="single"
         className="rounded-md"
-        modifiers={{selected: parsedDates}}
+        modifiers={{ selected: parsedDates }}
         modifiersClassNames={{ selected: "calendar-dates" }}
       />
     </div>
@@ -25,3 +28,4 @@ const CalendarDateRangePicker = ({
 };
 
 export default CalendarDateRangePicker;
+

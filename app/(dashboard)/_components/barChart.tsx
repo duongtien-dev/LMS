@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { Chart } from "chart.js";
+import { useTranslations } from "next-intl";
 
 interface BarChartProps {
   labels: string[];
@@ -12,11 +13,13 @@ interface BarChartProps {
 const BarChart: React.FC<BarChartProps> = ({
   labels,
   data,
-  title = "Chart",
+  title,
   isCurrency = false,
 }) => {
+  const t = useTranslations("dashboard.main_dashboard");
   const chartRef = useRef<Chart | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const displayTitle = title ?? t("default_chart_title");
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -96,7 +99,7 @@ const BarChart: React.FC<BarChartProps> = ({
 
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-      <h3 className="text-sm font-semibold mb-3 text-gray-700">{title}</h3>
+      <h3 className="text-sm font-semibold mb-3 text-gray-700">{displayTitle}</h3>
       <div className="relative w-full" style={{ height: "320px" }}>
         <canvas ref={canvasRef} className="w-full h-full"></canvas>
       </div>
@@ -105,3 +108,4 @@ const BarChart: React.FC<BarChartProps> = ({
 };
 
 export default BarChart;
+

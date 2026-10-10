@@ -5,6 +5,7 @@ import axios from "axios";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Megaphone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 type GlobalAnnouncement = {
   id: string;
@@ -13,6 +14,7 @@ type GlobalAnnouncement = {
 };
 
 export const GlobalAnnouncementBanner = () => {
+  const t = useTranslations("common");
   const [announcement, setAnnouncement] = useState<GlobalAnnouncement | null>(
     null,
   );
@@ -64,7 +66,7 @@ export const GlobalAnnouncementBanner = () => {
           size="icon"
           className="h-10 w-10 absolute top-1 right-1 hover:bg-muted-foreground/10 flex-shrink-0 z-10 rounded-full border border-muted-foreground/20"
           onClick={handleDismiss}
-          aria-label="Dismiss announcement"
+          aria-label={t("dismiss_announcement")}
         >
           <X className="h-5 w-5" />
         </Button>
@@ -72,3 +74,4 @@ export const GlobalAnnouncementBanner = () => {
     </div>
   );
 };
+

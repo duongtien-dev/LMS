@@ -10,6 +10,8 @@ import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { NotificationCategory } from "@/lib/events/types";
 
+export const dynamic = "force-dynamic";
+
 const DEFAULT_CATEGORY_PREFERENCES: Record<string, boolean> = {
   [NotificationCategory.COURSE]: true,
   [NotificationCategory.LIVE_SESSION]: true,

@@ -4,12 +4,14 @@ import { CourseCard } from "@/components/courses/course-card";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { CourseWithProgressWithCategory } from "@/types/course";
+import { useTranslations } from "next-intl";
 
 interface CoursesListProps {
   items: CourseWithProgressWithCategory[];
 }
 
 export const CoursesList = ({ items }: CoursesListProps) => {
+  const t = useTranslations("dashboard.dashboard_home");
   const path = usePathname();
   const isCollectionPage = path.includes("collection");
   const isInstructorPage = path.includes("instructors");
@@ -51,9 +53,10 @@ export const CoursesList = ({ items }: CoursesListProps) => {
 
       {items.length === 0 && (
         <div className="text-center text-sm text-muted-foreground mt-10">
-          No courses found
+          {t("no_courses_found")}
         </div>
       )}
     </>
   );
 };
+
