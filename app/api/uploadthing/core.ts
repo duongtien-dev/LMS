@@ -113,7 +113,7 @@ export const ourFileRouter = {
       console.log("[UploadThing] Certificate template upload completed:", res.file?.name);
     }),
   
-  certificatePdf: f({ pdf: { maxFileSize: "10MB", maxFileCount: 1 } })
+  certificatePdf: f({ pdf: { maxFileSize: "16MB", maxFileCount: 1 } })
     .middleware(async () => {
       const result = await handleAuth();
       console.log("[UploadThing] Certificate PDF upload authorized:", result);

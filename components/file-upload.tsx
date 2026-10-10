@@ -78,7 +78,8 @@ export const FileUpload = ({
       endpoint={endpoint}
       onClientUploadComplete={(res) => {
         if (res && res.length > 0) {
-          onChange(res[0].url);
+          const file = res[0] as any;
+          onChange(file.ufsUrl || file.url);
           toast.success("Upload complete!");
         }
       }}

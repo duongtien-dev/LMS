@@ -2,7 +2,7 @@ import { UTApi } from "uploadthing/server";
 
 // Server-side UploadThing API client
 const utapi = new UTApi({
-  apiKey: process.env.UPLOADTHING_TOKEN || process.env.UPLOADTHING_SECRET,
+  token: process.env.UPLOADTHING_TOKEN,
 });
 
 /**
@@ -15,12 +15,12 @@ export async function uploadPdfToUT(
   try {
     console.log("[UPLOADTHING] Starting upload...", { filename, bufferSize: pdfBuffer.length });
     
-    if (!process.env.UPLOADTHING_TOKEN && !process.env.UPLOADTHING_SECRET) {
-      throw new Error("UPLOADTHING_TOKEN or UPLOADTHING_SECRET environment variable is not set");
+    if (!process.env.UPLOADTHING_TOKEN) {
+      throw new Error("UPLOADTHING_TOKEN environment variable is not set");
     }
 
     // Convert buffer to File-like object
-    const file = new File([pdfBuffer], filename, {
+    const file = new File([new Uint8Array(pdfBuffer)], filename, {
       type: "application/pdf",
     });
 
@@ -35,12 +35,14 @@ export async function uploadPdfToUT(
     
     console.log("[UPLOADTHING] Upload response:", response);
     
-    if (response[0]?.data?.url) {
-      const url = response[0].data.url;
+    const res = Array.isArray(response) ? response[0] : response;
+    const url = res?.data?.ufsUrl || res?.data?.url;
+    
+    if (url) {
       console.log("[UPLOADTHING] Upload successful:", url);
       return url;
-    } else if (response[0]?.error) {
-      throw new Error(`UploadThing error: ${response[0].error.message || 'Unknown error'}`);
+    } else if (res?.error) {
+      throw new Error(`UploadThing error: ${res.error.message || 'Unknown error'}`);
     } else {
       throw new Error("Upload failed: No URL returned");
     }

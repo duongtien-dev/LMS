@@ -345,9 +345,10 @@ export function SubmitAssignmentForm({
                   endpoint="assignmentSubmission"
                   onClientUploadComplete={(res) => {
                     if (res?.[0]) {
-                      setFileUrl(res[0].url);
-                      setFileName(res[0].name);
-                      setFileSize(res[0].size);
+                      const file = res[0] as any;
+                      setFileUrl(file.ufsUrl || file.url);
+                      setFileName(file.name);
+                      setFileSize(file.size);
                       toast.success("File uploaded!");
                     }
                   }}
