@@ -24,5 +24,23 @@
     "description": "Hành động này không thể hoàn tác.",
     "cancel": "Hủy",
     "continue": "Tiếp tục"
+  },
+  "user_info": {
+    "id": "ID",
+    "name": "Tên",
+    "email": "Email",
+    "role": "Vai trò"
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "new_count": "{count} mới",
+    "read_all": "Đọc tất cả",
+    "all": "Tất cả",
+    "none": "Chưa có thông báo nào",
+    "view_all": "Xem tất cả thông báo",
+    "just_now": "Vừa xong",
+    "minutes_ago": "{count} phút trước",
+    "hours_ago": "{count} giờ trước",
+    "days_ago": "{count} ngày trước"
   }
 }

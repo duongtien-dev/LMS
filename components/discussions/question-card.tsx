@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { formatDistanceToNow } from "date-fns";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 interface QuestionCardProps {
   id: string;
@@ -69,6 +70,7 @@ export const QuestionCard = ({
   onDelete,
   onClick,
 }: QuestionCardProps) => {
+  const t = useTranslations("course.discussions");
   const [isDeleting, setIsDeleting] = useState(false);
 
   const isOwner = userId === currentUserId;
@@ -102,7 +104,7 @@ export const QuestionCard = ({
                 {isResolved && (
                   <Badge className="flex items-center gap-1 bg-green-600 hover:bg-green-700">
                     <CheckCircle2 className="h-3 w-3" />
-                    Resolved
+                    {t("resolved_badge")}
                   </Badge>
                 )}
               </div>
@@ -137,19 +139,19 @@ export const QuestionCard = ({
                 </AlertDialogTrigger>
                 <AlertDialogContent onClick={(e) => e.stopPropagation()}>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Delete Question</AlertDialogTitle>
+                    <AlertDialogTitle>{t("delete_question_title")}</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Are you sure you want to delete this question? This action cannot be undone.
+                      {t("delete_question_desc")}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={handleDelete}
                       disabled={isDeleting}
                       className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     >
-                      {isDeleting ? "Deleting..." : "Delete"}
+                      {isDeleting ? t("deleting") : t("delete")}
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
@@ -194,7 +196,7 @@ export const QuestionCard = ({
           </div>
           <div className="flex items-center gap-1 text-sm text-muted-foreground">
             <MessageSquare className="h-4 w-4" />
-            <span>{repliesCount} {repliesCount === 1 ? "reply" : "replies"}</span>
+            <span>{t("replies_label", { count: repliesCount })}</span>
           </div>
           {isOwner && !isResolved && repliesCount > 0 && (
             <Button
@@ -207,7 +209,7 @@ export const QuestionCard = ({
               className="ml-auto"
             >
               <CheckCircle2 className="h-4 w-4 mr-2" />
-              Mark as Resolved
+              {t("mark_as_resolved")}
             </Button>
           )}
         </div>

@@ -22,6 +22,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 interface Discussion {
   id: string;
@@ -64,6 +65,7 @@ export const DiscussionsPanel = ({
   chapterId,
   currentUserId,
 }: DiscussionsPanelProps) => {
+  const t = useTranslations("course.discussions");
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
   const [selectedDiscussion, setSelectedDiscussion] = useState<Discussion | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -84,7 +86,7 @@ export const DiscussionsPanel = ({
       setDiscussions(response.data);
     } catch (error) {
       console.error("Error fetching discussions:", error);
-      toast.error("Failed to load discussions");
+      toast.error(t("failed_load"));
     } finally {
       setIsLoading(false);
     }
@@ -101,11 +103,11 @@ export const DiscussionsPanel = ({
         content,
         chapterId,
       });
-      toast.success("Question posted");
+      toast.success(t("question_posted"));
       fetchDiscussions();
     } catch (error) {
       console.error("Error creating question:", error);
-      toast.error("Failed to post question");
+      toast.error(t("failed_post_question"));
       throw error;
     }
   };
@@ -123,7 +125,7 @@ export const DiscussionsPanel = ({
       }
     } catch (error) {
       console.error("Error voting:", error);
-      toast.error("Failed to vote");
+      toast.error(t("failed_vote"));
     }
   };
 
@@ -132,26 +134,26 @@ export const DiscussionsPanel = ({
       await axios.patch(`/api/courses/${courseId}/discussions/${discussionId}`, {
         action: "resolve",
       });
-      toast.success("Question marked as resolved");
+      toast.success(t("question_resolved"));
       fetchDiscussions();
       setSelectedDiscussion(null);
     } catch (error) {
       console.error("Error resolving discussion:", error);
-      toast.error("Failed to resolve question");
+      toast.error(t("failed_resolve"));
     }
   };
 
   const handleDeleteDiscussion = async (discussionId: string) => {
     try {
       await axios.delete(`/api/courses/${courseId}/discussions/${discussionId}`);
-      toast.success("Question deleted");
+      toast.success(t("question_deleted"));
       fetchDiscussions();
       if (selectedDiscussion?.id === discussionId) {
         setSelectedDiscussion(null);
       }
     } catch (error) {
       console.error("Error deleting discussion:", error);
-      toast.error("Failed to delete question");
+      toast.error(t("failed_delete_question"));
     }
   };
 
@@ -164,7 +166,7 @@ export const DiscussionsPanel = ({
         `/api/courses/${courseId}/discussions/${selectedDiscussion.id}/replies`,
         { content: replyContent }
       );
-      toast.success("Reply posted");
+      toast.success(t("reply_posted"));
       setReplyContent("");
       
       // Refresh discussion details
@@ -176,7 +178,7 @@ export const DiscussionsPanel = ({
       fetchDiscussions();
     } catch (error) {
       console.error("Error posting reply:", error);
-      toast.error("Failed to post reply");
+      toast.error(t("failed_post_reply"));
     } finally {
       setIsSubmittingReply(false);
     }
@@ -199,7 +201,7 @@ export const DiscussionsPanel = ({
       }
     } catch (error) {
       console.error("Error voting reply:", error);
-      toast.error("Failed to vote");
+      toast.error(t("failed_vote_reply"));
     }
   };
 
@@ -211,7 +213,7 @@ export const DiscussionsPanel = ({
         `/api/courses/${courseId}/discussions/${selectedDiscussion.id}/replies/${replyId}`,
         { action: "mark-best" }
       );
-      toast.success("Marked as best answer");
+      toast.success(t("marked_best_answer"));
       
       // Refresh discussion details
       const response = await axios.get(`/api/courses/${courseId}/discussions?chapterId=${chapterId}`);
@@ -222,7 +224,7 @@ export const DiscussionsPanel = ({
       fetchDiscussions();
     } catch (error) {
       console.error("Error marking best answer:", error);
-      toast.error("Failed to mark best answer");
+      toast.error(t("failed_mark_best"));
     }
   };
 
@@ -231,12 +233,12 @@ export const DiscussionsPanel = ({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <Select value={filter} onValueChange={setFilter}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Filter discussions" />
+            <SelectValue placeholder={t("filter_placeholder")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Questions</SelectItem>
-            <SelectItem value="unresolved">Unresolved</SelectItem>
-            <SelectItem value="resolved">Resolved</SelectItem>
+            <SelectItem value="all">{t("all_questions")}</SelectItem>
+            <SelectItem value="unresolved">{t("unresolved")}</SelectItem>
+            <SelectItem value="resolved">{t("resolved")}</SelectItem>
           </SelectContent>
         </Select>
         <AskQuestion onSubmit={handleCreateQuestion} />
@@ -251,7 +253,7 @@ export const DiscussionsPanel = ({
           <div className="text-center py-12 text-muted-foreground">
             <MessageSquare className="h-12 w-12 mx-auto mb-4 opacity-50" />
             <p className="text-sm">
-              No questions yet. Be the first to ask!
+              {t("no_questions")}
             </p>
           </div>
         ) : (
@@ -296,14 +298,14 @@ export const DiscussionsPanel = ({
                 <div className="space-y-2">
                   <p className="text-sm whitespace-pre-wrap">{selectedDiscussion.content}</p>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <span>Asked by {selectedDiscussion.userName}</span>
+                    <span>{t("asked_by", { name: selectedDiscussion.userName })}</span>
                     {selectedDiscussion.chapter && <span>• {selectedDiscussion.chapter.title}</span>}
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   <h3 className="font-semibold text-sm">
-                    {selectedDiscussion.replies.length} {selectedDiscussion.replies.length === 1 ? "Reply" : "Replies"}
+                    {t("replies_count", { count: selectedDiscussion.replies.length })}
                   </h3>
                   {selectedDiscussion.replies.map((reply) => (
                     <ReplyCard
@@ -328,7 +330,7 @@ export const DiscussionsPanel = ({
 
                 <div className="space-y-2">
                   <Textarea
-                    placeholder="Write your reply..."
+                    placeholder={t("reply_placeholder")}
                     value={replyContent}
                     onChange={(e) => setReplyContent(e.target.value)}
                     className="min-h-[100px] resize-none"
@@ -339,7 +341,7 @@ export const DiscussionsPanel = ({
                       onClick={handleSubmitReply}
                       disabled={!replyContent.trim() || isSubmittingReply}
                     >
-                      {isSubmittingReply ? "Posting..." : "Post Reply"}
+                      {isSubmittingReply ? t("posting") : t("post_reply")}
                     </Button>
                   </div>
                 </div>

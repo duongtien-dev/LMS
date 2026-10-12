@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
 import { useCurrentUser } from "@/hooks/use-current-user";
+import { useTranslations } from "next-intl";
 
 // ============================================================================
 // Types
@@ -70,6 +71,7 @@ const priorityDot: Record<string, string> = {
 // ============================================================================
 
 export const EnhancedNotificationBell = () => {
+  const t = useTranslations("common.notifications");
   const [notifications, setNotifications] = useState<NotificationV2[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
@@ -258,12 +260,12 @@ export const EnhancedNotificationBell = () => {
     const diffMs = now.getTime() - date.getTime();
     const diffMin = Math.floor(diffMs / 60000);
 
-    if (diffMin < 1) return "Just now";
-    if (diffMin < 60) return `${diffMin}m ago`;
+    if (diffMin < 1) return t("just_now");
+    if (diffMin < 60) return t("minutes_ago", { count: diffMin });
     const diffHours = Math.floor(diffMin / 60);
-    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffHours < 24) return t("hours_ago", { count: diffHours });
     const diffDays = Math.floor(diffHours / 24);
-    if (diffDays < 7) return `${diffDays}d ago`;
+    if (diffDays < 7) return t("days_ago", { count: diffDays });
     return date.toLocaleDateString();
   };
 
@@ -290,10 +292,10 @@ export const EnhancedNotificationBell = () => {
         {/* Header */}
         <div className="p-3 border-b flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h3 className="font-semibold text-sm">Notifications</h3>
+            <h3 className="font-semibold text-sm">{t("title")}</h3>
             {unreadCount > 0 && (
               <Badge variant="secondary" className="text-xs">
-                {unreadCount} new
+                {t("new_count", { count: unreadCount })}
               </Badge>
             )}
           </div>
@@ -309,7 +311,7 @@ export const EnhancedNotificationBell = () => {
                 }}
               >
                 <CheckCheck className="h-3 w-3 mr-1" />
-                Read all
+                {t("read_all")}
               </Button>
             )}
             <Button
@@ -337,7 +339,7 @@ export const EnhancedNotificationBell = () => {
               setFilter(null);
             }}
           >
-            All
+            {t("all")}
           </Button>
           {["LIVE_SESSION", "COURSE", "ASSIGNMENT", "ANNOUNCEMENT"].map(
             (cat) => (
@@ -362,7 +364,7 @@ export const EnhancedNotificationBell = () => {
           {notifications.length === 0 ? (
             <div className="p-8 text-center text-sm text-muted-foreground">
               <Bell className="h-8 w-8 mx-auto mb-2 opacity-30" />
-              No notifications yet
+              {t("none")}
             </div>
           ) : (
             notifications.map((notification) => (
@@ -424,7 +426,7 @@ export const EnhancedNotificationBell = () => {
                   router.push("/notifications");
                 }}
               >
-                View all notifications
+                {t("view_all")}
               </Button>
             </div>
           </>

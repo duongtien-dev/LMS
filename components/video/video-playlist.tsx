@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 interface VideoPlaylistItem {
   id: string;
@@ -28,6 +29,7 @@ export const VideoPlaylist = ({
   onItemClick,
   totalProgress,
 }: VideoPlaylistProps) => {
+  const t = useTranslations("course.video_playlist");
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
   const formatDuration = (seconds: number) => {
@@ -47,9 +49,9 @@ export const VideoPlaylist = ({
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold">Course Progress</p>
+                <p className="text-sm font-semibold">{t("course_progress")}</p>
                 <p className="text-xs text-muted-foreground">
-                  {completedCount} of {items.length} lessons completed
+                  {t("lessons_completed", { completed: completedCount, total: items.length })}
                 </p>
               </div>
               <Badge variant="secondary" className="text-lg font-bold">
@@ -58,8 +60,8 @@ export const VideoPlaylist = ({
             </div>
             <Progress value={totalProgress} className="h-2" />
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span>{formatDuration(totalDuration)} total</span>
-              <span>{items.length} lessons</span>
+              <span>{t("total_duration", { duration: formatDuration(totalDuration) })}</span>
+              <span>{t("lessons_count", { count: items.length })}</span>
             </div>
           </div>
         </CardContent>
@@ -119,12 +121,12 @@ export const VideoPlaylist = ({
                   </h4>
                   {item.isCompleted && (
                     <Badge variant="secondary" className="text-xs bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-100">
-                      Completed
+                      {t("completed")}
                     </Badge>
                   )}
                   {item.isCurrent && (
                     <Badge variant="default" className="text-xs animate-pulse">
-                      Playing
+                      {t("playing")}
                     </Badge>
                   )}
                 </div>
@@ -141,7 +143,7 @@ export const VideoPlaylist = ({
                   variant={item.isCurrent ? "default" : "outline"}
                   className="flex-shrink-0"
                 >
-                  {item.isCurrent ? "Continue" : "Play"}
+                  {item.isCurrent ? t("continue") : t("play")}
                 </Button>
               )}
             </div>

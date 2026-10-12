@@ -30,6 +30,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { cn } from "@/lib/utils";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
+import { useTranslations } from "next-intl";
 
 interface CourseCardProps {
   id: string;
@@ -58,6 +59,7 @@ export const CourseCard = ({
   averageRating,
   totalRatings,
 }: CourseCardProps) => {
+  const t = useTranslations("course.course_card");
   // const [isAddingToWatchLater, setIsAddingToWatchLater] = useState(false); // State to track API call status
   const [isInWatchLater, setIsInWatchLater] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
@@ -68,7 +70,7 @@ export const CourseCard = ({
       .writeText(link)
       .then(() => {})
       .catch((err) => {
-        toast.error("Failed to copy email.");
+        toast.error(t("copy_failed"));
       });
   };
 
@@ -103,17 +105,17 @@ export const CourseCard = ({
         // Remove from Watch Later
         await axios.delete(`/api/user/watch-later/${id}`);
         setIsInWatchLater(false);
-        toast.success("Removed from Watch Later");
+        toast.success(t("removed_watch_later"));
       } else {
         // Add to Watch Later
         await axios.post(`/api/user/watch-later/${id}`);
         setIsInWatchLater(true);
-        toast.success("Added to Watch Later");
+        toast.success(t("added_watch_later"));
       }
     } catch (error: any) {
       if (error.response && error.response.status === 409) {
-        toast.error("Already exists in watch-later");
-      } else toast.error("Failed to toggle Watch Later");
+        toast.error(t("already_watch_later"));
+      } else toast.error(t("toggle_watch_later_failed"));
     } finally {
       //setIsAddingToWatchLater(false); // Reset loading state
     }
@@ -124,17 +126,17 @@ export const CourseCard = ({
       if (isFavorite) {
         await axios.delete(`/api/user/favorite/${id}`);
         setIsFavorite(false);
-        toast.success("Removed from Favorites");
+        toast.success(t("removed_favorites"));
       } else {
         await axios.post(`/api/user/favorite/${id}`);
         setIsFavorite(true);
-        toast.success("Added to Favorites");
+        toast.success(t("added_favorites"));
       }
     } catch (error: any) {
       if (error.response && error.response.status === 409) {
-        toast.error("Already exists in Favorites");
+        toast.error(t("already_favorites"));
       } else {
-        toast.error("Something went wrong");
+        toast.error(t("something_wrong"));
       }
     }
   };
@@ -161,21 +163,21 @@ export const CourseCard = ({
                   )}
                 >
                   <MdOutlineWatchLater className="mr-2" />
-                  {isInWatchLater ? "Remove it" : "Watch Later"}
+                  {isInWatchLater ? t("remove_it") : t("watch_later")}
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="text-xs">
                   <Dialog>
                     <DialogTrigger asChild>
                       <button className="flex text-sm items-center w-full px-2 py-1 hover:bg-gray-100">
                         <IoIosShareAlt className="mr-2" />
-                        Share
+                        {t("share")}
                       </button>
                     </DialogTrigger>
                     <DialogContent className=" sm:max-w-[450px] py-7 ">
                       <DialogHeader>
-                        <DialogTitle>Share this course</DialogTitle>
+                        <DialogTitle>{t("share_title")}</DialogTitle>
                         <DialogDescription>
-                          You can share this course with your friends.
+                          {t("share_desc")}
                         </DialogDescription>
                       </DialogHeader>
                       <div className="flex w-full  items-center justify-between space-x-2">
@@ -185,7 +187,7 @@ export const CourseCard = ({
                           className="border border-gray-300 rounded-md px-3 py-2 overflow-x-scroll whitespace-nowrap"
                         />
                         <Button type="button" onClick={handleCopy}>
-                          Copy
+                          {t("copy")}
                         </Button>
                       </div>
                     </DialogContent>
@@ -208,7 +210,7 @@ export const CourseCard = ({
                 variant="secondary"
                 className="text-[10px] px-2 py-0.5 border-transparent bg-emerald-500 text-white hover:bg-emerald-600"
               >
-                Completed
+                {t("completed")}
               </Badge>
             )}
           </div>
@@ -270,7 +272,7 @@ export const CourseCard = ({
             <div className="flex items-center gap-x-1 text-slate-500">
               <IconBadge size="sm" icon={BookOpen} />
               <span>
-                {chaptersLength} {chaptersLength === 1 ? "Chapter" : "Chapters"}
+                {t("chapters_count", { count: chaptersLength })}
               </span>
             </div>
             <div onClick={toggleFavorite} className="cursor-pointer">
@@ -291,7 +293,7 @@ export const CourseCard = ({
         ) : (
           <Link href={`/courses/${id}/overview`}>
             <div>
-              <Badge variant="new">View Course Details</Badge>
+              <Badge variant="new">{t("view_course_details")}</Badge>
             </div>
           </Link>
         )}

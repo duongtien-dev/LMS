@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { formatDistanceToNow } from "date-fns";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 interface ReplyCardProps {
   id: string;
@@ -62,6 +63,7 @@ export const ReplyCard = ({
   onEdit,
   onDelete,
 }: ReplyCardProps) => {
+  const t = useTranslations("course.discussions");
   const [isDeleting, setIsDeleting] = useState(false);
 
   const isOwner = userId === currentUserId;
@@ -91,7 +93,7 @@ export const ReplyCard = ({
         <div className="absolute top-2 right-2">
           <Badge className="flex items-center gap-1 bg-green-600 hover:bg-green-700">
             <Award className="h-3 w-3" />
-            Best Answer
+            {t("best_answer")}
           </Badge>
         </div>
       )}
@@ -131,19 +133,19 @@ export const ReplyCard = ({
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Delete Reply</AlertDialogTitle>
+                    <AlertDialogTitle>{t("delete_reply_title")}</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Are you sure you want to delete this reply? This action cannot be undone.
+                      {t("delete_reply_desc")}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={handleDelete}
                       disabled={isDeleting}
                       className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     >
-                      {isDeleting ? "Deleting..." : "Delete"}
+                      {isDeleting ? t("deleting") : t("delete")}
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
@@ -188,7 +190,7 @@ export const ReplyCard = ({
               className="ml-auto text-xs"
             >
               <CheckCircle2 className="h-3 w-3 mr-1" />
-              Mark as Best Answer
+              {t("mark_as_best_answer")}
             </Button>
           )}
         </div>

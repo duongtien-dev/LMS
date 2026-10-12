@@ -22,6 +22,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { formatDistanceToNow } from "date-fns";
+import { useTranslations } from "next-intl";
 
 interface NoteCardProps {
   id: string;
@@ -44,6 +45,7 @@ export const NoteCard = ({
   onDelete,
   onSeekTo,
 }: NoteCardProps) => {
+  const t = useTranslations("dashboard.notes");
   const [isDeleting, setIsDeleting] = useState(false);
 
   const formatTime = (seconds: number) => {
@@ -120,19 +122,19 @@ export const NoteCard = ({
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Delete Note</AlertDialogTitle>
+                  <AlertDialogTitle>{t("delete_dialog_title")}</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Are you sure you want to delete this note? This action cannot be undone.
+                    {t("delete_dialog_desc")}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={handleDelete}
                     disabled={isDeleting}
                     className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                   >
-                    {isDeleting ? "Deleting..." : "Delete"}
+                    {isDeleting ? t("deleting") : t("delete")}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

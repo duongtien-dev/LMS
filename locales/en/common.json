@@ -24,5 +24,23 @@
     "description": "This action cannot be undone.",
     "cancel": "Cancel",
     "continue": "Continue"
+  },
+  "user_info": {
+    "id": "ID",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "new_count": "{count} new",
+    "read_all": "Read all",
+    "all": "All",
+    "none": "No notifications yet",
+    "view_all": "View all notifications",
+    "just_now": "Just now",
+    "minutes_ago": "{count}m ago",
+    "hours_ago": "{count}h ago",
+    "days_ago": "{count}d ago"
   }
 }

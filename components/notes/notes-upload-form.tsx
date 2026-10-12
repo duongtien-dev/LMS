@@ -10,6 +10,7 @@ import { FileUpload } from "@/components/file-upload";
 import { Upload, X, Pencil } from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 interface NotesUploadFormProps {
   courseId: string;
@@ -22,6 +23,7 @@ export const NotesUploadForm = ({
   chapterId,
   onSuccess,
 }: NotesUploadFormProps) => {
+  const t = useTranslations("dashboard.notes_upload");
   const [isEditing, setIsEditing] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [title, setTitle] = useState("");
@@ -34,7 +36,7 @@ export const NotesUploadForm = ({
       setIsSubmitting(true);
 
       if (!title || !fileUrl || !fileName) {
-        toast.error("Please fill all required fields");
+        toast.error(t("fill_required"));
         return;
       }
 
@@ -47,7 +49,7 @@ export const NotesUploadForm = ({
         chapterId,
       });
 
-      toast.success("Note uploaded successfully");
+      toast.success(t("upload_success"));
       setTitle("");
       setDescription("");
       setFileUrl("");
@@ -55,7 +57,7 @@ export const NotesUploadForm = ({
       setIsEditing(false);
       onSuccess?.();
     } catch (error) {
-      toast.error("Failed to upload note");
+      toast.error(t("upload_failed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -65,7 +67,7 @@ export const NotesUploadForm = ({
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-xl font-medium">Upload Notes</CardTitle>
+          <CardTitle className="text-xl font-medium">{t("title")}</CardTitle>
           <Button
             onClick={() => setIsEditing(!isEditing)}
             variant="ghost"
@@ -74,12 +76,12 @@ export const NotesUploadForm = ({
             {isEditing ? (
               <>
                 <X className="h-4 w-4 mr-2" />
-                Cancel
+                {t("cancel")}
               </>
             ) : (
               <>
                 <Pencil className="h-4 w-4 mr-2" />
-                Upload New
+                {t("upload_new")}
               </>
             )}
           </Button>
@@ -89,29 +91,29 @@ export const NotesUploadForm = ({
       {isEditing && (
         <CardContent className="space-y-4">
           <div>
-            <Label htmlFor="title">Title *</Label>
+            <Label htmlFor="title">{t("title_label")}</Label>
             <Input
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. 'Chapter 1 Notes'"
+              placeholder={t("title_placeholder")}
               disabled={isSubmitting}
             />
           </div>
 
           <div>
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">{t("description_label")}</Label>
             <Textarea
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Brief description of the notes..."
+              placeholder={t("description_placeholder")}
               disabled={isSubmitting}
             />
           </div>
 
           <div>
-            <Label>Upload File *</Label>
+            <Label>{t("upload_file_label")}</Label>
             <FileUpload
               endpoint="noteFile"
               onChange={(url) => {
@@ -124,7 +126,7 @@ export const NotesUploadForm = ({
             />
             {fileName && (
               <p className="text-sm text-gray-500 mt-2">
-                Selected: {fileName}
+                {t("selected", { name: fileName })}
               </p>
             )}
           </div>
@@ -135,7 +137,7 @@ export const NotesUploadForm = ({
             className="w-full"
           >
             <Upload className="h-4 w-4 mr-2" />
-            {isSubmitting ? "Uploading..." : "Upload Note"}
+            {isSubmitting ? t("uploading") : t("upload_note")}
           </Button>
         </CardContent>
       )}

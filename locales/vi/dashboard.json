@@ -209,6 +209,7 @@
     "delete_dialog_desc": "Bạn có chắc chắn muốn xóa ghi chú này không? Thao tác này không thể hoàn tác.",
     "cancel": "Hủy",
     "delete": "Xóa",
+    "deleting": "Đang xóa...",
     "failed_load": "Không thể tải ghi chú",
     "deleted_success": "Đã xóa ghi chú",
     "delete_failed": "Không thể xóa ghi chú",
@@ -308,5 +309,21 @@
     "recent_quiz_desc": "Các lượt làm bài và điểm số gần đây nhất của bạn",
     "no_quiz_attempts": "Chưa có lượt làm bài nào",
     "score_label": "Điểm"
+  },
+  "notes_upload": {
+    "fill_required": "Vui lòng điền đầy đủ các trường bắt buộc",
+    "upload_success": "Đã tải ghi chú lên thành công",
+    "upload_failed": "Không thể tải ghi chú lên",
+    "title": "Tải lên ghi chú",
+    "cancel": "Hủy",
+    "upload_new": "Tải lên mới",
+    "title_label": "Tiêu đề *",
+    "title_placeholder": "Ví dụ: 'Ghi chú Chương 1'",
+    "description_label": "Mô tả",
+    "description_placeholder": "Mô tả ngắn gọn về ghi chú...",
+    "upload_file_label": "Tải tệp lên *",
+    "selected": "Đã chọn: {name}",
+    "uploading": "Đang tải lên...",
+    "upload_note": "Tải lên ghi chú"
   }
 }

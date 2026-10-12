@@ -14,12 +14,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface AskQuestionProps {
   onSubmit: (title: string, content: string) => Promise<void>;
 }
 
 export const AskQuestion = ({ onSubmit }: AskQuestionProps) => {
+  const t = useTranslations("course.discussions");
   const [isOpen, setIsOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
@@ -48,22 +50,22 @@ export const AskQuestion = ({ onSubmit }: AskQuestionProps) => {
       <DialogTrigger asChild>
         <Button>
           <Plus className="h-4 w-4 mr-2" />
-          Ask a Question
+          {t("ask_button")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
-          <DialogTitle>Ask a Question</DialogTitle>
+          <DialogTitle>{t("ask_title")}</DialogTitle>
           <DialogDescription>
-            Get help from instructors and other students. Be specific and clear about your question.
+            {t("ask_desc")}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="title">Title</Label>
+            <Label htmlFor="title">{t("title_label")}</Label>
             <Input
               id="title"
-              placeholder="Summarize your question in one line..."
+              placeholder={t("title_placeholder")}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               disabled={isSubmitting}
@@ -71,10 +73,10 @@ export const AskQuestion = ({ onSubmit }: AskQuestionProps) => {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="content">Details</Label>
+            <Label htmlFor="content">{t("details_label")}</Label>
             <Textarea
               id="content"
-              placeholder="Provide more details about your question. Include what you've tried and what specific help you need..."
+              placeholder={t("details_placeholder")}
               value={content}
               onChange={(e) => setContent(e.target.value)}
               className="min-h-[150px] resize-none"
@@ -89,13 +91,13 @@ export const AskQuestion = ({ onSubmit }: AskQuestionProps) => {
               onClick={() => setIsOpen(false)}
               disabled={isSubmitting}
             >
-              Cancel
+              {t("cancel")}
             </Button>
             <Button
               type="submit"
               disabled={!title.trim() || !content.trim() || isSubmitting}
             >
-              {isSubmitting ? "Posting..." : "Post Question"}
+              {isSubmitting ? t("posting_question") : t("post_question")}
             </Button>
           </div>
         </form>
