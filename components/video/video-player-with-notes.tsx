@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { UniversalNotes } from "@/components/notes/universal-notes";
 import { UniversalVideoPlayer } from "@/components/video/universal-video-player";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 interface VideoPlayerWithNotesProps {
   url: string;
@@ -38,6 +39,7 @@ export const VideoPlayerWithNotes = ({
   onProgress,
   className = "",
 }: VideoPlayerWithNotesProps) => {
+  const t = useTranslations("course.video_player");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -96,11 +98,11 @@ export const VideoPlayerWithNotes = ({
           setIsFullscreen(true);
         } else {
           console.warn("Fullscreen not supported");
-          toast.error("Fullscreen mode is not supported in your browser");
+          toast.error(t("fullscreen_unsupported"));
         }
       } catch (error) {
         console.error("Error entering fullscreen:", error);
-        toast.error("Could not enter fullscreen mode");
+        toast.error(t("fullscreen_failed"));
       }
     }
   };

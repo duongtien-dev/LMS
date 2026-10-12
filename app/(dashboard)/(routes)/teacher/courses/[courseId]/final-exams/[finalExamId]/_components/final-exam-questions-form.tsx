@@ -6,6 +6,7 @@ import { Plus, Pencil, Trash2 } from "lucide-react";
 import axios from "axios";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -47,6 +48,7 @@ export const FinalExamQuestionsForm = ({
   courseId,
   finalExamId,
 }: FinalExamQuestionsFormProps) => {
+  const t = useTranslations("teacher.final_exam_forms");
   const router = useRouter();
   const [questions, setQuestions] = useState<FinalExamQuestion[]>(initialData);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -99,7 +101,7 @@ export const FinalExamQuestionsForm = ({
 
   const handleSubmit = async () => {
     if (!formData.title.trim() || formData.options.some(opt => !opt.trim())) {
-      toast.error("Please fill in all required fields");
+      toast.error(t("failed"));
       return;
     }
 
@@ -111,7 +113,7 @@ export const FinalExamQuestionsForm = ({
           ...formData,
           options: formData.options.filter(opt => opt.trim()),
         });
-        toast.success("Question updated successfully");
+        toast.success(t("question_updated"));
       } else {
         const position = questions.length;
         await axios.post(`/api/courses/${courseId}/final-exams/${finalExamId}/questions`, {
@@ -119,13 +121,13 @@ export const FinalExamQuestionsForm = ({
           position,
           options: formData.options.filter(opt => opt.trim()),
         });
-        toast.success("Question added successfully");
+        toast.success(t("question_added"));
       }
       
       closeDialog();
       router.refresh();
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }
@@ -134,10 +136,10 @@ export const FinalExamQuestionsForm = ({
   const handleDelete = async (questionId: string) => {
     try {
       await axios.delete(`/api/courses/${courseId}/final-exams/${finalExamId}/questions/${questionId}`);
-      toast.success("Question deleted successfully");
+      toast.success(t("question_deleted"));
       router.refresh();
     } catch (error) {
-      toast.error("Failed to delete question");
+      toast.error(t("failed"));
     }
   };
 

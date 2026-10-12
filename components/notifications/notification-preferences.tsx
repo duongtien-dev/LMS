@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { Bell, Mail, Smartphone, Volume2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 const NOTIFICATION_CATEGORIES = [
   {
@@ -71,6 +72,7 @@ const DIGEST_OPTIONS = [
 ];
 
 export function NotificationPreferences() {
+  const t = useTranslations("course.notify_prefs");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [preferences, setPreferences] = useState({

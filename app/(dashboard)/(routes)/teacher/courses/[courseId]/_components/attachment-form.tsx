@@ -59,7 +59,7 @@ export const AttachmentForm = ({
 
   const handleLinkSubmit = async () => {
     if (!linkUrl) {
-      toast.error("Please enter a URL");
+      toast.error(t("enter_url"));
       return;
     }
     await onSubmit({

@@ -32,6 +32,7 @@ import {
 import axios from "axios";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { LiveSession } from "@prisma/client";
 
 interface LiveSessionsListProps {
@@ -40,6 +41,7 @@ interface LiveSessionsListProps {
 }
 
 export const LiveSessionsList = ({ courseId, liveSessions }: LiveSessionsListProps) => {
+  const t = useTranslations("teacher.live_forms");
   const router = useRouter();
   const [loadingSessionId, setLoadingSessionId] = useState<string | null>(null);
 
@@ -51,12 +53,12 @@ export const LiveSessionsList = ({ courseId, liveSessions }: LiveSessionsListPro
         isLive: true
       });
       
-      toast.success("Live session started!");
+      toast.success(t("started"));
       router.refresh();
       
     } catch (error) {
       console.error("Error starting session:", error);
-      toast.error("Failed to start live session");
+      toast.error(t("start_failed"));
     } finally {
       setLoadingSessionId(null);
     }
@@ -70,31 +72,31 @@ export const LiveSessionsList = ({ courseId, liveSessions }: LiveSessionsListPro
         isLive: false
       });
       
-      toast.success("Live session ended!");
+      toast.success(t("ended"));
       router.refresh();
       
     } catch (error) {
       console.error("Error stopping session:", error);
-      toast.error("Failed to stop live session");
+      toast.error(t("stop_failed"));
     } finally {
       setLoadingSessionId(null);
     }
   };
 
   const deleteLiveSession = async (sessionId: string) => {
-    if (!confirm("Are you sure you want to delete this live session?")) return;
+    if (!confirm(t("confirm_delete"))) return;
     
     try {
       setLoadingSessionId(sessionId);
       
       await axios.delete(`/api/courses/${courseId}/live/${sessionId}`);
       
-      toast.success("Live session deleted!");
+      toast.success(t("deleted"));
       router.refresh();
       
     } catch (error) {
       console.error("Error deleting session:", error);
-      toast.error("Failed to delete live session");
+      toast.error(t("delete_failed"));
     } finally {
       setLoadingSessionId(null);
     }

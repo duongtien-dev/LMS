@@ -48,7 +48,7 @@ export const CoursePurchaseButton = ({
           window.location.assign(url);
         } else {
           console.error("Checkout response:", response.data);
-          toast.error("Checkout failed - please try again");
+          toast.error(t("checkout_failed"));
         }
       }
     } catch (error: any) {
@@ -80,11 +80,11 @@ export const CoursePurchaseButton = ({
         courseId
       });
       console.log('Debug purchase completion:', response.data);
-      toast.success("Purchase marked as completed (debug)");
+      toast.success(t("marked_completed"));
       window.location.href = `/courses/${courseId}/chapters`;
     } catch (error) {
       console.error('Debug purchase error:', error);
-      toast.error("Debug completion failed");
+      toast.error(t("debug_failed"));
     }
   };
 

@@ -168,7 +168,22 @@
   },
   "notes": {
     "my_notes": "My Notes",
-    "personal_notes": "Personal notes for this course"
+    "personal_notes": "Personal notes for this course",
+    "load_failed": "Failed to load notes",
+    "updated": "Note updated",
+    "created": "Note created",
+    "deleted": "Note deleted",
+    "delete_failed": "Failed to delete note",
+    "save_failed": "Failed to save note",
+    "download_started": "Download started",
+    "download_failed": "Failed to download",
+    "confirm_delete": "Are you sure you want to delete this note?",
+    "loading": "Loading notes...",
+    "no_teacher": "No notes uploaded yet",
+    "no_student": "No notes available",
+    "by": "By",
+    "downloads": "downloads",
+    "download": "Download"
   },
   "rating": {
     "rate_this_course": "Rate This Course",
@@ -645,6 +660,51 @@
     "due": "Due",
     "submitted": "submitted",
     "graded": "graded",
-    "pending": "pending"
+    "pending": "pending",
+    "quality_failed": "Unable to load selected quality, reverting to Auto",
+    "pip_unsupported": "Picture-in-Picture not supported",
+    "note_added": "Note added!",
+    "note_deleted": "Note deleted",
+    "bookmark_added": "Bookmark added!",
+    "link_copied": "Link copied to clipboard!",
+    "download_started": "Download started",
+    "fullscreen_unsupported": "Fullscreen mode is not supported in your browser",
+    "fullscreen_failed": "Could not enter fullscreen mode"
+  },
+  "upload": {
+    "complete": "Upload complete!",
+    "too_large": "File too large. Maximum size: {size}MB",
+    "bad_type": "Unsupported file type. Allowed: {types}",
+    "auth_failed": "Authentication failed. Please refresh and try again.",
+    "network": "Network error. Check your internet connection.",
+    "size_exceed": "File size exceeds {size}MB. Your file is {actual}MB",
+    "type_not_allowed": "File type not allowed. Supported: {types}"
+  },
+  "certificate_btn": {
+    "downloaded": "Certificate downloaded!",
+    "download_failed": "Failed to download certificate",
+    "downloading": "Downloading...",
+    "download": "Download Certificate"
+  },
+  "live_polls": {
+    "fill_all": "Please fill in all fields",
+    "created": "Poll created successfully!",
+    "create_failed": "Failed to create poll",
+    "ended": "Poll ended",
+    "end_failed": "Failed to end poll",
+    "deleted": "Poll deleted",
+    "delete_failed": "Failed to delete poll"
+  },
+  "notify_prefs": {
+    "updated": "Preferences updated",
+    "update_failed": "Failed to update preferences",
+    "load_failed": "Failed to load preferences",
+    "saving": "Saving...",
+    "save": "Save Preferences"
+  },
+  "purchase": {
+    "checkout_failed": "Checkout failed - please try again",
+    "marked_completed": "Purchase marked as completed",
+    "debug_failed": "Completion failed"
   }
 }

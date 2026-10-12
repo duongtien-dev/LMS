@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import toast from "react-hot-toast";
 import axios from "axios";
 import { Eye, EyeOff } from "lucide-react";
@@ -18,6 +19,7 @@ export const ChapterPreviewToggle = ({
   chapterId,
   isPreview,
 }: ChapterPreviewToggleProps) => {
+  const t = useTranslations("teacher.course_forms");
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -37,7 +39,7 @@ export const ChapterPreviewToggle = ({
       
       router.refresh();
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
       console.error(error);
     } finally {
       setIsLoading(false);

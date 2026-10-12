@@ -485,5 +485,73 @@
     "edit": "Sửa tiêu đề",
     "cancel": "Hủy",
     "save": "Lưu"
+  },
+  "final_exam_forms": {
+    "created": "Đã tạo bài thi cuối khóa",
+    "updated": "Đã cập nhật tiêu đề bài thi",
+    "update_failed": "Cập nhật tiêu đề bài thi thất bại",
+    "settings_updated": "Đã cập nhật cài đặt bài thi",
+    "settings_failed": "Cập nhật cài đặt bài thi thất bại",
+    "published": "Đã xuất bản bài thi",
+    "unpublished": "Đã gỡ xuất bản bài thi",
+    "deleted": "Đã xóa bài thi",
+    "failed": "Đã có lỗi xảy ra",
+    "publish": "Xuất bản",
+    "unpublish": "Gỡ xuất bản",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "title_label": "Tiêu đề bài thi cuối khóa",
+    "edit": "Sửa tiêu đề",
+    "question_updated": "Đã cập nhật câu hỏi",
+    "question_added": "Đã thêm câu hỏi",
+    "question_deleted": "Đã xóa câu hỏi"
+  },
+  "live_forms": {
+    "title_required": "Vui lòng nhập tiêu đề buổi học",
+    "created": "Đã tạo buổi học trực tiếp!",
+    "create_failed": "Tạo buổi học thất bại",
+    "started": "Đã bắt đầu buổi trực tiếp!",
+    "start_failed": "Bắt đầu buổi trực tiếp thất bại",
+    "ended": "Đã kết thúc buổi trực tiếp!",
+    "stop_failed": "Kết thúc buổi trực tiếp thất bại",
+    "deleted": "Đã xóa buổi trực tiếp",
+    "delete_failed": "Xóa buổi trực tiếp thất bại",
+    "confirm_delete": "Bạn có chắc muốn xóa buổi trực tiếp này?"
+  },
+  "chapter_videos": {
+    "added": "Đã thêm video",
+    "updated": "Đã cập nhật video",
+    "deleted": "Đã xóa video",
+    "failed": "Đã có lỗi xảy ra",
+    "cancel": "Hủy",
+    "save": "Lưu"
+  },
+  "attachment": {
+    "enter_url": "Vui lòng nhập URL"
+  },
+  "certificate_manager": {
+    "saved": "Đã lưu mẫu chứng chỉ!",
+    "save_failed": "Lưu mẫu chứng chỉ thất bại",
+    "uploaded": "Đã tải mẫu chứng chỉ!",
+    "upload_failed": "Tải mẫu thất bại",
+    "preview_failed": "Tải bản xem trước thất bại",
+    "sample_downloaded": "Đã tải chứng chỉ mẫu",
+    "sample_failed": "Tải chứng chỉ mẫu thất bại"
+  },
+  "final_exam_manager": {
+    "created": "Đã tạo bài thi cuối khóa!",
+    "create_failed": "Tạo bài thi thất bại",
+    "questions_generated": "Đã tạo câu hỏi bài thi!",
+    "generate_failed": "Tạo câu hỏi thất bại"
+  },
+  "certificate_template": {
+    "updated": "Đã cập nhật mẫu chứng chỉ",
+    "created": "Đã tạo mẫu chứng chỉ"
+  },
+  "assignments_create": {
+    "updated": "Đã cập nhật bài tập!",
+    "created": "Đã tạo bài tập!",
+    "update_failed": "Cập nhật bài tập thất bại",
+    "create_failed": "Tạo bài tập thất bại"
   }
 }

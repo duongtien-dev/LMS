@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FileUpload } from "@/components/file-upload";
@@ -22,6 +24,7 @@ export const CertificateTemplateForm = ({
   courseId,
   initialData,
 }: CertificateTemplateFormProps) => {
+  const t = useTranslations("teacher.certificate_template");
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [templateUrl, setTemplateUrl] = useState(
@@ -95,15 +98,15 @@ export const CertificateTemplateForm = ({
           `/api/courses/${courseId}/certificate/template`,
           data,
         );
-        toast.success("Certificate template updated");
+        toast.success(t("updated"));
       } else {
         await axios.post(`/api/courses/${courseId}/certificate/template`, data);
-        toast.success("Certificate template created");
+        toast.success(t("created"));
       }
 
       router.refresh();
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }

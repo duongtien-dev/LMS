@@ -8,6 +8,7 @@ import { Pencil, X } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import {
   Form,
@@ -35,6 +36,7 @@ export const TagsForm = ({
   initialData,
   courseId
 }: TagsFormProps) => {
+  const t = useTranslations("teacher.course_forms");
   const [isEditing, setIsEditing] = useState(false);
   const [tagInput, setTagInput] = useState("");
 
@@ -54,11 +56,11 @@ export const TagsForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}`, values);
-      toast.success("Course updated");
+      toast.success(t("save"));
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     }
   };
 
@@ -101,7 +103,7 @@ export const TagsForm = ({
         Course Tags
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />

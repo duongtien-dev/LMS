@@ -8,6 +8,7 @@ import { Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { Form, FormField, FormControl, FormItem, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -32,6 +33,7 @@ export const FinalExamTimelineForm = ({
   courseId,
   finalExamId,
 }: FinalExamTimelineFormProps) => {
+  const t = useTranslations("teacher.final_exam_forms");
   const [isEditing, setIsEditing] = useState(false);
   const router = useRouter();
 
@@ -50,12 +52,12 @@ export const FinalExamTimelineForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}/final-exams/${finalExamId}`, values);
-      toast.success("Final exam settings updated");
+      toast.success(t("settings_updated"));
       toggleEdit();
       router.refresh();
     } catch (error) {
       console.error("[FINAL_EXAM_SETTINGS_UPDATE]", error);
-      toast.error("Failed to update final exam settings");
+      toast.error(t("settings_failed"));
     }
   };
 
@@ -65,7 +67,7 @@ export const FinalExamTimelineForm = ({
         Exam settings
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
@@ -122,9 +124,7 @@ export const FinalExamTimelineForm = ({
               )}
             />
             <div className="flex items-center gap-x-2">
-              <Button disabled={!isValid || isSubmitting} type="submit">
-                Save
-              </Button>
+              <Button disabled={!isValid || isSubmitting} type="submit">{t("save")}</Button>
             </div>
           </form>
         </Form>

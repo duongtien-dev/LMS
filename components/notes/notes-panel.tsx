@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { NoteEditor } from "./note-editor";
 import { NoteCard } from "./note-card";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 import jsPDF from "jspdf";
 
 interface Note {
@@ -34,6 +35,7 @@ export const NotesPanel = ({
   currentVideoTime,
   onSeekTo,
 }: NotesPanelProps) => {
+  const t = useTranslations("course.notes");
   const [notes, setNotes] = useState<Note[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isEditorOpen, setIsEditorOpen] = useState(false);
@@ -54,7 +56,7 @@ export const NotesPanel = ({
       setNotes(response.data);
     } catch (error) {
       console.error("Error fetching notes:", error);
-      toast.error("Failed to load notes");
+      toast.error(t("load_failed"));
     } finally {
       setIsLoading(false);
     }
@@ -72,7 +74,7 @@ export const NotesPanel = ({
           `/api/courses/${courseId}/student-notes/${editingNote.id}`,
           { content, timestamp }
         );
-        toast.success("Note updated");
+        toast.success(t("updated"));
       } else {
         // Create new note
         await axios.post(`/api/courses/${courseId}/student-notes`, {

@@ -168,7 +168,22 @@
   },
   "notes": {
     "my_notes": "Ghi chú của tôi",
-    "personal_notes": "Ghi chú cá nhân cho khóa học này"
+    "personal_notes": "Ghi chú cá nhân cho khóa học này",
+    "load_failed": "Tải ghi chú thất bại",
+    "updated": "Đã cập nhật ghi chú",
+    "created": "Đã tạo ghi chú",
+    "deleted": "Đã xóa ghi chú",
+    "delete_failed": "Xóa ghi chú thất bại",
+    "save_failed": "Lưu ghi chú thất bại",
+    "download_started": "Đã bắt đầu tải",
+    "download_failed": "Tải thất bại",
+    "confirm_delete": "Bạn có chắc muốn xóa ghi chú này?",
+    "loading": "Đang tải ghi chú...",
+    "no_teacher": "Chưa tải lên ghi chú nào",
+    "no_student": "Chưa có ghi chú nào",
+    "by": "Bởi",
+    "downloads": "lượt tải",
+    "download": "Tải xuống"
   },
   "rating": {
     "rate_this_course": "Đánh giá khóa học này",
@@ -645,6 +660,51 @@
     "due": "Hạn nộp",
     "submitted": "đã nộp",
     "graded": "đã chấm",
-    "pending": "chờ nộp"
+    "pending": "chờ nộp",
+    "quality_failed": "Không tải được chất lượng đã chọn, quay về Tự động",
+    "pip_unsupported": "Không hỗ trợ Picture-in-Picture",
+    "note_added": "Đã thêm ghi chú!",
+    "note_deleted": "Đã xóa ghi chú",
+    "bookmark_added": "Đã thêm đánh dấu!",
+    "link_copied": "Đã sao chép liên kết!",
+    "download_started": "Đã bắt đầu tải",
+    "fullscreen_unsupported": "Trình duyệt không hỗ trợ toàn màn hình",
+    "fullscreen_failed": "Không thể vào chế độ toàn màn hình"
+  },
+  "upload": {
+    "complete": "Tải lên hoàn tất!",
+    "too_large": "Tệp quá lớn. Tối đa: {size}MB",
+    "bad_type": "Định dạng không hỗ trợ. Cho phép: {types}",
+    "auth_failed": "Xác thực thất bại. Vui lòng tải lại và thử lại.",
+    "network": "Lỗi mạng. Kiểm tra kết nối internet.",
+    "size_exceed": "Dung lượng vượt quá {size}MB. Tệp của bạn là {actual}MB",
+    "type_not_allowed": "Định dạng không cho phép. Hỗ trợ: {types}"
+  },
+  "certificate_btn": {
+    "downloaded": "Đã tải chứng chỉ!",
+    "download_failed": "Tải chứng chỉ thất bại",
+    "downloading": "Đang tải...",
+    "download": "Tải chứng chỉ"
+  },
+  "live_polls": {
+    "fill_all": "Vui lòng điền đầy đủ thông tin",
+    "created": "Đã tạo bình chọn!",
+    "create_failed": "Tạo bình chọn thất bại",
+    "ended": "Đã kết thúc bình chọn",
+    "end_failed": "Kết thúc bình chọn thất bại",
+    "deleted": "Đã xóa bình chọn",
+    "delete_failed": "Xóa bình chọn thất bại"
+  },
+  "notify_prefs": {
+    "updated": "Đã cập nhật tùy chọn",
+    "update_failed": "Cập nhật tùy chọn thất bại",
+    "load_failed": "Tải tùy chọn thất bại",
+    "saving": "Đang lưu...",
+    "save": "Lưu tùy chọn"
+  },
+  "purchase": {
+    "checkout_failed": "Thanh toán thất bại - vui lòng thử lại",
+    "marked_completed": "Đã đánh dấu giao dịch hoàn tất",
+    "debug_failed": "Hoàn tất thất bại"
   }
 }

@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import * as z from "zod";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -66,6 +67,7 @@ export function CreateAssignmentForm({
   isEditing = false,
   preSelectedChapterId,
 }: CreateAssignmentFormProps) {
+  const t = useTranslations("teacher.assignments_create");
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -128,7 +130,7 @@ export function CreateAssignmentForm({
           `/api/courses/${courseId}/assignments/${initialData.id}`,
           submissionData
         );
-        toast.success("Assignment updated successfully!");
+        toast.success(t("updated"));
         router.push(`/teacher/courses/${courseId}/assignments/${initialData.id}`);
       } else {
         // Create new assignment
@@ -136,13 +138,13 @@ export function CreateAssignmentForm({
           `/api/courses/${courseId}/assignments`,
           submissionData
         );
-        toast.success("Assignment created successfully!");
+        toast.success(t("created"));
         router.push(`/teacher/courses/${courseId}/assignments/${response.data.id}`);
       }
       
       router.refresh();
     } catch (error) {
-      toast.error(isEditing ? "Failed to update assignment" : "Failed to create assignment");
+      toast.error(isEditing ? t("update_failed") : t("create_failed"));
       console.error(error);
     } finally {
       setIsSubmitting(false);

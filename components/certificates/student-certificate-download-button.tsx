@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
+import { useTranslations } from "next-intl";
 
 interface StudentCertificateDownloadButtonProps {
   courseId: string;
@@ -19,6 +20,7 @@ export const StudentCertificateDownloadButton = ({
   className,
   sourceUrl,
 }: StudentCertificateDownloadButtonProps) => {
+  const t = useTranslations("course.certificate_btn");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleDownload = async () => {
@@ -43,10 +45,10 @@ export const StudentCertificateDownloadButton = ({
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
-      toast.success("Certificate downloaded!");
+      toast.success(t("downloaded"));
     } catch (err: any) {
       console.error("Certificate download error:", err);
-      toast.error(err?.response?.data || "Failed to download certificate");
+      toast.error(err?.response?.data || t("download_failed"));
     } finally {
       setIsLoading(false);
     }
@@ -60,7 +62,7 @@ export const StudentCertificateDownloadButton = ({
       disabled={isLoading}
     >
       <Download className="h-4 w-4 mr-2" />
-      {isLoading ? "Downloading..." : "Download Certificate"}
+      {isLoading ? t("downloading") : t("download")}
     </Button>
   );
 };

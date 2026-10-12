@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap, Plus, Eye, Settings, Users, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import axios from "axios";
 import {
   Dialog,
@@ -36,6 +37,7 @@ interface FinalExamManagerProps {
 }
 
 export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManagerProps) => {
+  const t = useTranslations("teacher.final_exam_manager");
   const [isLoading, setIsLoading] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [examConfig, setExamConfig] = useState({
@@ -53,12 +55,12 @@ export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManag
     try {
       setIsLoading(true);
       await axios.post(`/api/courses/${courseId}/final-exam/create`, examConfig);
-      toast.success("Final exam created successfully!");
+      toast.success(t("created"));
       setIsDialogOpen(false);
       // Refresh the page to show updated data
       window.location.reload();
     } catch (error) {
-      toast.error("Failed to create final exam");
+      toast.error(t("create_failed"));
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -69,9 +71,9 @@ export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManag
     try {
       setIsLoading(true);
       await axios.post(`/api/courses/${courseId}/final-exam/generate`);
-      toast.success("Final exam questions generated successfully!");
+      toast.success(t("questions_generated"));
     } catch (error) {
-      toast.error("Failed to generate questions");
+      toast.error(t("generate_failed"));
       console.error(error);
     } finally {
       setIsLoading(false);

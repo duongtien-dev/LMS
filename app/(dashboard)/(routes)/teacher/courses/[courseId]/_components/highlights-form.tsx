@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -36,6 +37,7 @@ export const HighlightsForm = ({
   initialData,
   courseId,
 }: HighlightsFormProps) => {
+  const t = useTranslations("teacher.course_forms");
   const [isEditing, setIsEditing] = useState(false);
   const [highlights, setHighlights] = useState<string[]>(
     initialData.highlights.length > 0 ? initialData.highlights : [""]
@@ -59,11 +61,11 @@ export const HighlightsForm = ({
       await axios.patch(`/api/courses/${courseId}`, {
         highlights: values.highlights.filter(h => h.trim() !== ""),
       });
-      toast.success("Highlights updated");
+      toast.success(t("save"));
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     }
   };
 
@@ -104,7 +106,7 @@ export const HighlightsForm = ({
         Course Highlights
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />

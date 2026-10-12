@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import React, { useState, useRef, useEffect } from "react";
 import {
   Play,
@@ -98,6 +100,7 @@ export const InteractiveVideoPlayer = ({
   showTranscript = false,
   transcript = "",
 }: InteractiveVideoPlayerProps) => {
+  const t = useTranslations("course.video_player");
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -404,7 +407,7 @@ export const InteractiveVideoPlayer = ({
         await videoRef.current?.requestPictureInPicture();
       }
     } catch (error) {
-      toast.error("Picture-in-Picture not supported");
+      toast.error(t("pip_unsupported"));
     }
   };
 
@@ -443,13 +446,13 @@ export const InteractiveVideoPlayer = ({
       };
       setNotes([...notes, newNote]);
       setCurrentNote("");
-      toast.success("Note added!");
+      toast.success(t("note_added"));
     }
   };
 
   const deleteNote = (id: string) => {
     setNotes(notes.filter((note) => note.id !== id));
-    toast.success("Note deleted");
+    toast.success(t("note_deleted"));
   };
 
   const jumpToNote = (timestamp: number) => {
@@ -465,7 +468,7 @@ export const InteractiveVideoPlayer = ({
       label: `Bookmark at ${formatTime(currentTime)}`,
     };
     setBookmarks([...bookmarks, bookmark]);
-    toast.success("Bookmark added!");
+    toast.success(t("bookmark_added"));
   };
 
   const jumpToBookmark = (timestamp: number) => {
@@ -488,7 +491,7 @@ export const InteractiveVideoPlayer = ({
       navigator.share(shareData).catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href);
-      toast.success("Link copied to clipboard!");
+      toast.success(t("link_copied"));
     }
   };
 
@@ -497,7 +500,7 @@ export const InteractiveVideoPlayer = ({
     link.href = url;
     link.download = title || "video";
     link.click();
-    toast.success("Download started");
+    toast.success(t("download_started"));
   };
 
   const toggleLike = () => {

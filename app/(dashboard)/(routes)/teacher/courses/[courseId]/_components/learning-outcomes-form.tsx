@@ -8,6 +8,7 @@ import { Pencil, Plus, X } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Course } from "@prisma/client";
 
 import {
@@ -34,6 +35,7 @@ export const LearningOutcomesForm = ({
   initialData,
   courseId
 }: LearningOutcomesFormProps) => {
+  const t = useTranslations("teacher.course_forms");
   const [isEditing, setIsEditing] = useState(false);
   const [outcomes, setOutcomes] = useState<string[]>(
     initialData?.learningOutcomes || []
@@ -70,11 +72,11 @@ export const LearningOutcomesForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}`, values);
-      toast.success("Learning outcomes updated");
+      toast.success(t("save"));
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     }
   };
 
@@ -84,7 +86,7 @@ export const LearningOutcomesForm = ({
         What you&apos;ll learn
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />

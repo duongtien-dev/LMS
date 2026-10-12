@@ -22,6 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 interface EnhancedVideoPlayerProps {
   url: string;
@@ -36,6 +37,7 @@ export const EnhancedVideoPlayer = ({
   onEnded,
   onProgress,
 }: EnhancedVideoPlayerProps) => {
+  const t = useTranslations("course.video_player");
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -235,7 +237,7 @@ export const EnhancedVideoPlayer = ({
       const handleError = () => {
         // If the quality-specific source fails to load, revert to Auto
         console.error("Failed to load selected quality, reverting to auto");
-        toast.error("Unable to load selected quality, reverting to Auto");
+        toast.error(t("quality_failed"));
         video.removeEventListener("loadeddata", handleLoadedData);
         video.removeEventListener("error", handleError);
 

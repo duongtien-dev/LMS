@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Pencil, PlusCircle, Video, Trash2, GripVertical } from "lucide-react";
 
 import {
@@ -48,6 +49,7 @@ export const ChapterVideosForm = ({
   courseId,
   chapterId,
 }: ChapterVideosFormProps) => {
+  const t = useTranslations("teacher.chapter_videos");
   const [isCreating, setIsCreating] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [videos, setVideos] = useState<ChapterVideo[]>(
@@ -75,12 +77,12 @@ export const ChapterVideosForm = ({
       const newVideo = response.data;
       setVideos([...videos, newVideo]);
 
-      toast.success("Video added");
+      toast.success(t("added"));
       form.reset();
       setIsCreating(false);
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     }
   };
 
@@ -91,10 +93,10 @@ export const ChapterVideosForm = ({
         `/api/courses/${courseId}/chapters/${chapterId}/videos/${videoId}`
       );
       setVideos(videos.filter((v) => v.id !== videoId));
-      toast.success("Video deleted");
+      toast.success(t("deleted"));
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsUpdating(false);
     }
@@ -112,10 +114,10 @@ export const ChapterVideosForm = ({
       );
 
       setVideos(videos.map((v) => (v.id === videoId ? response.data : v)));
-      toast.success("Video updated");
+      toast.success(t("updated"));
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsUpdating(false);
     }
@@ -130,7 +132,7 @@ export const ChapterVideosForm = ({
         </div>
         <Button onClick={() => setIsCreating(!isCreating)} variant="ghost">
           {isCreating ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />

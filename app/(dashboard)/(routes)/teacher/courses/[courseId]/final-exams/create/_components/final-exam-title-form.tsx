@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 import {
   Form,
@@ -33,6 +34,7 @@ interface FinalExamTitleFormProps {
 export const FinalExamTitleForm = ({
   courseId,
 }: FinalExamTitleFormProps) => {
+  const t = useTranslations("teacher.final_exam_forms");
   const router = useRouter();
   
   const form = useForm<z.infer<typeof formSchema>>({
@@ -48,9 +50,9 @@ export const FinalExamTitleForm = ({
     try {
       const response = await axios.post(`/api/courses/${courseId}/final-exams`, values);
       router.push(`/teacher/courses/${courseId}/final-exams/${response.data.id}`);
-      toast.success("Final exam created");
+      toast.success(t("created"));
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     }
   };
 

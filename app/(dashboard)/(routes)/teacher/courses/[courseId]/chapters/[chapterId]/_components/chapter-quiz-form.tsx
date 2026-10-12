@@ -8,6 +8,7 @@ import { Loader2, PlusCircle } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Chapter, Quiz } from "@prisma/client";
 
 import {
@@ -44,6 +45,7 @@ export const ChapterQuizForm = ({
   onQuizCreated,
   onQuizSelected,
 }: QuizzesFormProps) => {
+  const t = useTranslations("teacher.course_forms");
   const [isCreating, setIsCreating] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const router = useRouter();
@@ -73,7 +75,7 @@ export const ChapterQuizForm = ({
       );
 
       const newQuiz = response.data;
-      toast.success("Quiz created. Now add questions.");
+      toast.success(t("save"));
       toggleCreating();
 
       // Notify parent (if provided) about the newly created quiz
@@ -88,7 +90,7 @@ export const ChapterQuizForm = ({
       );
     } catch (error) {
       console.error("Quiz creation error:", error);
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     }
   };
 
@@ -101,11 +103,11 @@ export const ChapterQuizForm = ({
           list: updateData,
         }
       );
-      toast.success("Quizzes reordered");
+      toast.success(t("save"));
       router.refresh();
     } catch (error) {
       console.error("Quiz reorder error:", error);
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     } finally {
       setIsUpdating(false);
     }
@@ -131,7 +133,7 @@ export const ChapterQuizForm = ({
         Chapter quizzes
         <Button onClick={toggleCreating} variant="ghost">
           {isCreating ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />

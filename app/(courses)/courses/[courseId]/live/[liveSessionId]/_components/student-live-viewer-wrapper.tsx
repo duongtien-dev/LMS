@@ -5,6 +5,11 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+const StreamLoading = () => {
+  const t = useTranslations("course.live");
+  return <p className="text-white text-lg">{t("loading_stream")}</p>;
+};
+
 // Dynamically import to avoid SSR issues with Agora SDK
 const StudentLiveViewer = dynamic(
   () => import("@/components/live/student-live-viewer"),
@@ -14,7 +19,7 @@ const StudentLiveViewer = dynamic(
       <div className="fixed inset-0 bg-black flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-12 h-12 text-blue-500 animate-spin mx-auto mb-4" />
-          <LiveLoadingText />
+          <StreamLoading />
         </div>
       </div>
     ),

@@ -6,6 +6,7 @@ import { Video, VideoOff } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -33,6 +34,7 @@ export const LiveSessionForm = ({
   courseId,
   activeLiveSession
 }: LiveSessionFormProps) => {
+  const t = useTranslations("teacher.course_forms");
   const [isLoading, setIsLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
@@ -46,7 +48,7 @@ export const LiveSessionForm = ({
       setIsLoading(true);
       
       if (!title.trim()) {
-        toast.error("Please enter a title for the live session");
+        toast.error(t("something_went_wrong"));
         return;
       }
 
@@ -67,7 +69,7 @@ export const LiveSessionForm = ({
       setIsStreaming(true);
       router.refresh();
     } catch (error) {
-      toast.error("Failed to start live session");
+      toast.error(t("something_went_wrong"));
     } finally {
       setIsLoading(false);
     }

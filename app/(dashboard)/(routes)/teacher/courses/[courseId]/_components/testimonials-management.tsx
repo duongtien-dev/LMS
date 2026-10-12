@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { Plus, Trash2, Star } from "lucide-react";
@@ -30,6 +31,7 @@ export const TestimonialsManagement = ({
   courseId,
   testimonials: initialTestimonials,
 }: TestimonialsManagementProps) => {
+  const t = useTranslations("teacher.course_forms");
   const [testimonials, setTestimonials] = useState<Testimonial[]>(initialTestimonials);
   const [isAdding, setIsAdding] = useState(false);
   const [newTestimonial, setNewTestimonial] = useState({
@@ -80,7 +82,7 @@ export const TestimonialsManagement = ({
 
     try {
       await axios.delete(`/api/courses/${courseId}/testimonials/${testimonialId}`);
-      toast.success("Testimonial deleted");
+      toast.success(t("save"));
       router.refresh();
     } catch (error) {
       toast.error("Failed to delete testimonial");

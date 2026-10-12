@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 interface PollOption {
   id: string;
@@ -43,6 +44,7 @@ interface TeacherPollsProps {
 }
 
 export const TeacherPolls = ({ courseId, liveSessionId, isVisible, onClose }: TeacherPollsProps) => {
+  const t = useTranslations("course.live_polls");
   const [polls, setPolls] = useState<Poll[]>([]);
   const [isCreating, setIsCreating] = useState(false);
   const [newPoll, setNewPoll] = useState({
@@ -77,7 +79,7 @@ export const TeacherPolls = ({ courseId, liveSessionId, isVisible, onClose }: Te
 
   const createPoll = async () => {
     if (!newPoll.question.trim() || newPoll.options.some(opt => !opt.trim())) {
-      toast.error("Please fill in all fields");
+      toast.error(t("fill_all"));
       return;
     }
 
@@ -103,10 +105,10 @@ export const TeacherPolls = ({ courseId, liveSessionId, isVisible, onClose }: Te
       setPolls(prev => [createdPoll, ...prev]);
       setNewPoll({ question: "", options: ["", ""] });
       setIsCreating(false);
-      toast.success("Poll created successfully!");
+      toast.success(t("created"));
     } catch (error) {
       console.error("Error creating poll:", error);
-      toast.error("Failed to create poll");
+      toast.error(t("create_failed"));
     }
   };
 
@@ -117,10 +119,10 @@ export const TeacherPolls = ({ courseId, liveSessionId, isVisible, onClose }: Te
       setPolls(prev => prev.map(poll => 
         poll.id === pollId ? { ...poll, isActive: false } : poll
       ));
-      toast.success("Poll ended");
+      toast.success(t("ended"));
     } catch (error) {
       console.error("Error ending poll:", error);
-      toast.error("Failed to end poll");
+      toast.error(t("end_failed"));
     }
   };
 
@@ -129,10 +131,10 @@ export const TeacherPolls = ({ courseId, liveSessionId, isVisible, onClose }: Te
       await axios.delete(`/api/courses/${courseId}/live/${liveSessionId}/polls/${pollId}`);
       
       setPolls(prev => prev.filter(poll => poll.id !== pollId));
-      toast.success("Poll deleted");
+      toast.success(t("deleted"));
     } catch (error) {
       console.error("Error deleting poll:", error);
-      toast.error("Failed to delete poll");
+      toast.error(t("delete_failed"));
     }
   };
 

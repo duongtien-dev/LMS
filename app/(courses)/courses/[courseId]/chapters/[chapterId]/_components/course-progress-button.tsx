@@ -47,7 +47,7 @@ export const CourseProgressButton = ({
         router.push(`/courses/${courseId}/chapters/${nextChapterId}`);
       }
 
-      toast.success("Progress updated");
+      toast.success(t("progress_updated"));
       router.refresh();
     } catch (error: any) {
       if (axios.isAxiosError(error)) {
@@ -58,7 +58,7 @@ export const CourseProgressButton = ({
             : data?.message || "Something went wrong";
         toast.error(message);
       } else {
-        toast.error("Something went wrong");
+        toast.error(t("something_went_wrong"));
       }
     } finally {
       setIsLoading(false);

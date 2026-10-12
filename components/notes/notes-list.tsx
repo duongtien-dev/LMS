@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Download, FileText, Trash } from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 interface Note {
   id: string;
@@ -42,6 +43,7 @@ export const NotesList = ({
   isTeacher = false,
   onDelete,
 }: NotesListProps) => {
+  const t = useTranslations("course.notes");
   const [notes, setNotes] = useState<Note[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -54,7 +56,7 @@ export const NotesList = ({
       const response = await axios.get(`/api/notes?${params.toString()}`);
       setNotes(response.data);
     } catch (error) {
-      toast.error("Failed to load notes");
+      toast.error(t("load_failed"));
     } finally {
       setIsLoading(false);
     }
@@ -81,23 +83,23 @@ export const NotesList = ({
       link.click();
       document.body.removeChild(link);
 
-      toast.success("Download started");
+      toast.success(t("download_started"));
       fetchNotes(); // Refresh to update download count
     } catch (error) {
-      toast.error("Failed to download");
+      toast.error(t("download_failed"));
     }
   };
 
   const handleDelete = async (noteId: string) => {
-    if (!confirm("Are you sure you want to delete this note?")) return;
+    if (!confirm(t("confirm_delete"))) return;
 
     try {
       await axios.delete(`/api/notes/${noteId}`);
-      toast.success("Note deleted");
+      toast.success(t("deleted"));
       fetchNotes();
       onDelete?.();
     } catch (error) {
-      toast.error("Failed to delete note");
+      toast.error(t("delete_failed"));
     }
   };
 
@@ -105,7 +107,7 @@ export const NotesList = ({
     return (
       <Card>
         <CardContent className="pt-6">
-          <div className="text-center text-gray-500">Loading notes...</div>
+          <div className="text-center text-gray-500">{t("loading")}</div>
         </CardContent>
       </Card>
     );
@@ -116,7 +118,7 @@ export const NotesList = ({
       <Card>
         <CardContent className="pt-6">
           <div className="text-center text-gray-500">
-            {isTeacher ? "No notes uploaded yet" : "No notes available"}
+            {isTeacher ? t("no_teacher") : t("no_student")}
           </div>
         </CardContent>
       </Card>
@@ -140,8 +142,8 @@ export const NotesList = ({
                   </CardDescription>
                 )}
                 <div className="flex items-center gap-4 mt-3 text-sm text-gray-500">
-                  <span>By {note.teacher.name}</span>
-                  <Badge variant="secondary">{note.downloads} downloads</Badge>
+                  <span>{t("by")} {note.teacher.name}</span>
+                  <Badge variant="secondary">{note.downloads} {t("downloads")}</Badge>
                   <span>{new Date(note.createdAt).toLocaleDateString()}</span>
                 </div>
               </div>
@@ -153,9 +155,7 @@ export const NotesList = ({
                   size="sm"
                   variant="outline"
                 >
-                  <Download className="h-4 w-4 mr-2" />
-                  Download
-                </Button>
+                  <Download className="h-4 w-4 mr-2" />{t("download")}</Button>
                 {isTeacher && (
                   <Button
                     onClick={() => handleDelete(note.id)}

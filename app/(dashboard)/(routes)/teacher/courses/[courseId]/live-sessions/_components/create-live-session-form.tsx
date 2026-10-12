@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { CalendarIcon, Video, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import axios from "axios";
 import toast from "react-hot-toast";
 
@@ -19,6 +20,7 @@ interface CreateLiveSessionFormProps {
 }
 
 export const CreateLiveSessionForm = ({ courseId }: CreateLiveSessionFormProps) => {
+  const t = useTranslations("teacher.live_forms");
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -31,7 +33,7 @@ export const CreateLiveSessionForm = ({ courseId }: CreateLiveSessionFormProps) 
     e.preventDefault();
     
     if (!formData.title.trim()) {
-      toast.error("Please enter a session title");
+      toast.error(t("title_required"));
       return;
     }
 
@@ -44,7 +46,7 @@ export const CreateLiveSessionForm = ({ courseId }: CreateLiveSessionFormProps) 
         scheduledFor: formData.scheduledFor,
       });
 
-      toast.success("Live session created successfully!");
+      toast.success(t("created"));
       
       // Reset form
       setFormData({
@@ -58,7 +60,7 @@ export const CreateLiveSessionForm = ({ courseId }: CreateLiveSessionFormProps) 
       
     } catch (error) {
       console.error("Error creating live session:", error);
-      toast.error("Failed to create live session");
+      toast.error(t("create_failed"));
     } finally {
       setIsLoading(false);
     }

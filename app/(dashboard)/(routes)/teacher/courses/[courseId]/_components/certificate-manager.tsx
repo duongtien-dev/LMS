@@ -17,6 +17,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import axios from "axios";
 import {
   Dialog,
@@ -102,6 +103,7 @@ export const CertificateManager = ({
   courseId,
   certificateTemplate,
 }: CertificateManagerProps) => {
+  const t = useTranslations("teacher.certificate_manager");
   const [isLoading, setIsLoading] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -240,11 +242,11 @@ export const CertificateManager = ({
         signatureName: fields.signatureName,
         signatureTitle: fields.signatureTitle,
       });
-      toast.success("Certificate template saved successfully!");
+      toast.success(t("saved"));
       setIsDialogOpen(false);
       window.location.reload();
     } catch (error) {
-      toast.error("Failed to save certificate template");
+      toast.error(t("save_failed"));
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -265,10 +267,10 @@ export const CertificateManager = ({
         },
       );
 
-      toast.success("Certificate template uploaded successfully!");
+      toast.success(t("uploaded"));
       window.location.reload();
     } catch (error) {
-      toast.error("Failed to upload template");
+      toast.error(t("upload_failed"));
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -299,7 +301,7 @@ export const CertificateManager = ({
       setIsPreviewOpen(true);
     } catch (error) {
       console.error(error);
-      toast.error("Failed to load preview");
+      toast.error(t("preview_failed"));
     } finally {
       setIsLoading(false);
     }
@@ -331,10 +333,10 @@ export const CertificateManager = ({
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      toast.success("Sample certificate downloaded");
+      toast.success(t("sample_downloaded"));
     } catch (err) {
       console.error(err);
-      toast.error("Failed to download sample certificate");
+      toast.error(t("sample_failed"));
     } finally {
       setIsLoading(false);
     }

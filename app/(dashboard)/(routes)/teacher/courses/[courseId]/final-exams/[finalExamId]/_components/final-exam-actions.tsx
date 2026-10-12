@@ -5,6 +5,7 @@ import { Trash } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { ConfirmModal } from "@/components/modals/confirm-modal";
@@ -22,6 +23,7 @@ export const FinalExamActions = ({
   finalExamId,
   isPublished,
 }: FinalExamActionsProps) => {
+  const t = useTranslations("teacher.final_exam_forms");
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -31,15 +33,15 @@ export const FinalExamActions = ({
 
       if (isPublished) {
         await axios.patch(`/api/courses/${courseId}/final-exams/${finalExamId}/unpublish`);
-        toast.success("Final exam unpublished");
+        toast.success(t("unpublished"));
       } else {
         await axios.patch(`/api/courses/${courseId}/final-exams/${finalExamId}/publish`);
-        toast.success("Final exam published");
+        toast.success(t("published"));
       }
 
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }
@@ -51,11 +53,11 @@ export const FinalExamActions = ({
 
       await axios.delete(`/api/courses/${courseId}/final-exams/${finalExamId}`);
 
-      toast.success("Final exam deleted");
+      toast.success(t("deleted"));
       router.push(`/teacher/courses/${courseId}/final-exams`);
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }
@@ -64,7 +66,7 @@ export const FinalExamActions = ({
   return (
     <div className="flex items-center gap-x-2">
       <Button onClick={onClick} disabled={disabled || isLoading} variant="outline" size="sm">
-        {isPublished ? "Unpublish" : "Publish"}
+        {isPublished ? t("unpublish") : t("publish")}
       </Button>
       <ConfirmModal onConfirm={onDelete}>
         <Button size="sm" disabled={isLoading}>

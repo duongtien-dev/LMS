@@ -1,6 +1,7 @@
 "use client";
 
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 import { UploadDropzone } from "@/lib/uploadthing";
 import { ourFileRouter } from "@/app/api/uploadthing/core";
 
@@ -17,6 +18,7 @@ export const FileUpload = ({
   maxSizeMB = 50, // default 50MB max
   allowedTypes = ["image", "video", "audio", "text", "pdf", "word", "zip"],
 }: FileUploadProps) => {
+  const t = useTranslations("course.upload");
   const validateFile = (file: File): boolean => {
     const fileExtension = file.name.split(".").pop()?.toLowerCase() || "";
     const mimeType = file.type.toLowerCase();
@@ -80,7 +82,7 @@ export const FileUpload = ({
         if (res && res.length > 0) {
           const file = res[0] as any;
           onChange(file.ufsUrl || file.url);
-          toast.success("Upload complete!");
+          toast.success(t("complete"));
         }
       }}
       onUploadError={(error: Error) => {
@@ -94,13 +96,13 @@ export const FileUpload = ({
         const msg = error?.message || "Unknown upload error";
         
         if (msg.includes("FileSizeMismatch") || msg.includes("size")) {
-          toast.error(`File too large. Maximum size: ${maxSizeMB}MB`);
+          toast.error(t("too_large", { size: maxSizeMB }));
         } else if (msg.includes("InvalidFileType") || msg.includes("type")) {
-          toast.error(`Unsupported file type. Allowed: ${allowedTypes.join(", ")}`);
+          toast.error(t("bad_type", { types: allowedTypes.join(", ") }));
         } else if (msg.includes("Unauthorized") || msg.includes("auth")) {
-          toast.error("Authentication failed. Please refresh and try again.");
+          toast.error(t("auth_failed"));
         } else if (msg.includes("Network") || msg.includes("fetch")) {
-          toast.error("Network error. Check your internet connection.");
+          toast.error(t("network"));
         } else {
           toast.error(`Upload failed: ${msg.length > 100 ? msg.substring(0, 100) + "..." : msg}`);
         }

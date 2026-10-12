@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -102,6 +104,7 @@ export const UniversalNotes = ({
   liveSessionId,
   className = "",
 }: UniversalNotesProps) => {
+  const t = useTranslations("course.notes");
   const [notes, setNotes] = useState<StudentNote[]>([]);
   const [isCreating, setIsCreating] = useState(false);
   const [editingNote, setEditingNote] = useState<string | null>(null);
@@ -162,7 +165,7 @@ export const UniversalNotes = ({
       }
     } catch (error) {
       console.error("Failed to load notes:", error);
-      toast.error("Failed to load notes");
+      toast.error(t("load_failed"));
     } finally {
       setLoading(false);
     }
@@ -312,11 +315,11 @@ export const UniversalNotes = ({
         setNotes((prev) => prev.filter((note) => note.id !== noteId));
         toast.success("Note deleted successfully!");
       } else {
-        toast.error("Failed to delete note");
+        toast.error(t("delete_failed"));
       }
     } catch (error) {
       console.error("Failed to delete note:", error);
-      toast.error("Failed to delete note");
+      toast.error(t("delete_failed"));
     }
   };
 

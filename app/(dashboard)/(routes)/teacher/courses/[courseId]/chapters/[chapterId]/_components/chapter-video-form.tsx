@@ -7,6 +7,7 @@ import { Pencil, PlusCircle, Video, Link as LinkIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Chapter } from "@prisma/client";
 import Image from "next/image";
 
@@ -35,6 +36,7 @@ export const ChapterVideoForm = ({
   courseId,
   chapterId,
 }: ChapterVideoFormProps) => {
+  const t = useTranslations("teacher.course_forms");
 
   
   const [hasWindow, setHasWindow] = useState(false);
@@ -54,29 +56,29 @@ export const ChapterVideoForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}`, values);
-      toast.success("Chapter updated");
+      toast.success(t("save"));
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     }
   }
 
   const onUrlSubmit = async () => {
     if (!videoUrl.trim()) {
-      toast.error("Please enter a video URL");
+      toast.error(t("something_went_wrong"));
       return;
     }
 
     try {
       setIsSubmitting(true);
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}`, { videoUrl });
-      toast.success("Video URL added");
+      toast.success(t("save"));
       setVideoUrl("");
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     } finally {
       setIsSubmitting(false);
     }
@@ -88,7 +90,7 @@ export const ChapterVideoForm = ({
         Chapter video
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing && (
-            <>Cancel</>
+            <>{t("cancel")}</>
           )}
           {!isEditing && !initialData.videoUrl && (
             <>

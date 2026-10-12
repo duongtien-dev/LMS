@@ -9,6 +9,7 @@ import { useForm, useFieldArray } from "react-hook-form";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import {
     Form,
@@ -63,6 +64,7 @@ export const QuizQuestionsForm = ({
     chapterId,
     quizId,
 }: QuizQuestionsFormProps) => {
+  const t = useTranslations("teacher.course_forms");
     const router = useRouter();
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -89,11 +91,11 @@ export const QuizQuestionsForm = ({
                 `/api/courses/${courseId}/chapters/${chapterId}/quizzes/${quizId}/questions`,
                 values
             );
-            toast.success("Quiz questions updated");
+            toast.success(t("save"));
             toggleEditing();
             router.refresh();
         } catch {
-            toast.error("Something went wrong");
+            toast.error(t("something_went_wrong"));
         }
     };
 
@@ -110,7 +112,7 @@ export const QuizQuestionsForm = ({
                 {!isEditing ? (
                     <Button variant="ghost" onClick={toggleEditing}>
                         <Pencil className="h-4 w-4 mr-2" />
-                        Edit questions
+                        {t("edit")}
                     </Button>
                 ) : (
                     <Button variant="ghost" onClick={onCancel}>
@@ -131,7 +133,7 @@ export const QuizQuestionsForm = ({
                                             <FormControl>
                                                 <Input
                                                     disabled={isSubmitting}
-                                                    placeholder="Question"
+                                                    placeholder={t("chapters_placeholder")}
                                                     {...field}
                                                 />
                                             </FormControl>
@@ -155,7 +157,7 @@ export const QuizQuestionsForm = ({
                                                     }
                                                 >
                                                     <SelectTrigger className="w-[180px]">
-                                                        <SelectValue placeholder="Select question type" />
+                                                        <SelectValue placeholder={t("chapters_placeholder")} />
                                                     </SelectTrigger>
                                                     <SelectContent>
                                                         <SelectGroup>
@@ -280,9 +282,7 @@ export const QuizQuestionsForm = ({
                             </div>
                         ))}
                         <div className="flex items-center gap-x-2">
-                            <Button disabled={!isValid || isSubmitting} type="submit">
-                                Save
-                            </Button>
+                            <Button disabled={!isValid || isSubmitting} type="submit">{t("save")}</Button>
                             <Button variant="ghost" onClick={() => append({ text: "", type: QuestionType.NORMAL, option1: "", option2: "", option3: "", option4: "", answer: "" })}>
                                 Add a question
                             </Button>

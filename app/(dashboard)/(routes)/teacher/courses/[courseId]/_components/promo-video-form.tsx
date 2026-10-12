@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -40,6 +41,7 @@ export const PromoVideoForm = ({
   initialData,
   courseId,
 }: PromoVideoFormProps) => {
+  const t = useTranslations("teacher.course_forms");
   const [isEditing, setIsEditing] = useState(false);
 
   const toggleEdit = () => setIsEditing((current) => !current);
@@ -66,11 +68,11 @@ export const PromoVideoForm = ({
         promoVideoUrl: values.promoVideoUrl || null,
         promoVideoType: values.promoVideoType || uploadType,
       });
-      toast.success("Promo video updated");
+      toast.success(t("save"));
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     }
   };
 
@@ -80,7 +82,7 @@ export const PromoVideoForm = ({
         Course Promo Video
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
