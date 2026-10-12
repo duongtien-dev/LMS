@@ -103,14 +103,14 @@ export const HighlightsForm = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Course Highlights
+        {t("highlights_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
             <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit highlights
+              {t("highlights_edit")}
             </>
           )}
         </Button>
@@ -120,7 +120,7 @@ export const HighlightsForm = ({
           "text-sm mt-2",
           !initialData.highlights.length && "text-slate-500 italic"
         )}>
-          {!initialData.highlights.length && "No highlights"}
+          {!initialData.highlights.length && t("highlights_empty")}
           {initialData.highlights.length > 0 && (
             <ul className="list-disc list-inside space-y-1">
               {initialData.highlights.map((highlight, index) => (
@@ -147,7 +147,7 @@ export const HighlightsForm = ({
                         <div key={index} className="flex gap-2">
                           <Input
                             disabled={isSubmitting}
-                            placeholder={`Highlight ${index + 1}`}
+                            placeholder={t("highlights_placeholder", { number: index + 1 })}
                             value={highlight}
                             onChange={(e) => updateHighlight(index, e.target.value)}
                           />
@@ -177,13 +177,13 @@ export const HighlightsForm = ({
                 size="sm"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Add highlight
+                {t("highlights_add")}
               </Button>
               <Button
                 disabled={isSubmitting}
                 type="submit"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </form>

@@ -33,8 +33,8 @@ export const ChapterPreviewToggle = ({
 
       toast.success(
         !isPreview 
-          ? "Chapter marked as preview - students can watch for free!" 
-          : "Chapter marked as locked - only enrolled students can access"
+          ? t("preview_enabled_toast") 
+          : t("preview_disabled_toast")
       );
       
       router.refresh();
@@ -57,12 +57,12 @@ export const ChapterPreviewToggle = ({
       {isPreview ? (
         <>
           <Eye className="h-4 w-4 mr-2" />
-          Preview Enabled
+          {t("preview_enabled")}
         </>
       ) : (
         <>
           <EyeOff className="h-4 w-4 mr-2" />
-          Enable Preview
+          {t("preview_enable")}
         </>
       )}
     </Button>

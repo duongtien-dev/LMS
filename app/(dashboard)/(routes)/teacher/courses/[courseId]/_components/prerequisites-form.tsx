@@ -103,14 +103,14 @@ export const PrerequisitesForm = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Course Prerequisites
+        {t("prerequisites_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
             <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit prerequisites
+              {t("prerequisites_edit")}
             </>
           )}
         </Button>
@@ -120,7 +120,7 @@ export const PrerequisitesForm = ({
           "text-sm mt-2",
           !initialData.prerequisites.length && "text-slate-500 italic"
         )}>
-          {!initialData.prerequisites.length && "No prerequisites"}
+          {!initialData.prerequisites.length && t("prerequisites_empty")}
           {initialData.prerequisites.length > 0 && (
             <ul className="list-disc list-inside space-y-1">
               {initialData.prerequisites.map((prerequisite, index) => (
@@ -147,7 +147,7 @@ export const PrerequisitesForm = ({
                         <div key={index} className="flex gap-2">
                           <Input
                             disabled={isSubmitting}
-                            placeholder={`Prerequisite ${index + 1}`}
+                            placeholder={t("prerequisites_placeholder", { number: index + 1 })}
                             value={prerequisite}
                             onChange={(e) => updatePrerequisite(index, e.target.value)}
                           />
@@ -177,13 +177,13 @@ export const PrerequisitesForm = ({
                 size="sm"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Add prerequisite
+                {t("prerequisites_add")}
               </Button>
               <Button
                 disabled={isSubmitting}
                 type="submit"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </form>

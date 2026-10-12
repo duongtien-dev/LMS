@@ -83,14 +83,14 @@ export const LearningOutcomesForm = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        What you&apos;ll learn
+        {t("outcomes_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
             <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit outcomes
+              {t("outcomes_edit")}
             </>
           )}
         </Button>
@@ -100,7 +100,7 @@ export const LearningOutcomesForm = ({
         <>
           {outcomes.length === 0 ? (
             <p className="text-sm text-slate-500 italic mt-2">
-              No learning outcomes added yet
+              {t("outcomes_empty")}
             </p>
           ) : (
             <ul className="mt-2 space-y-2">
@@ -126,7 +126,7 @@ export const LearningOutcomesForm = ({
                 <Input
                   value={newOutcome}
                   onChange={(e) => setNewOutcome(e.target.value)}
-                  placeholder="e.g., Master the fundamentals of React"
+                  placeholder={t("outcomes_placeholder")}
                   onKeyPress={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
@@ -178,7 +178,7 @@ export const LearningOutcomesForm = ({
                 disabled={outcomes.length === 0 || isSubmitting}
                 type="submit"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </form>

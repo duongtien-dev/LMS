@@ -200,11 +200,11 @@ export const CertificateManager = ({
       }));
     } catch (error) {
       console.error("Failed to fetch certificate fields:", error);
-      setAutoFetchError("Failed to load course data");
+      setAutoFetchError(t("load_course_data_failed"));
     } finally {
       setIsAutoFetching(false);
     }
-  }, [courseId]);
+  }, [courseId, t]);
 
   useEffect(() => {
     fetchAutoFields();
@@ -352,14 +352,14 @@ export const CertificateManager = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Award className="w-5 h-5" />
-            <CardTitle>Certificate Template</CardTitle>
+            <CardTitle>{t("card_title")}</CardTitle>
           </div>
           <div className="flex items-center gap-2">
             {isAutoFetching && (
               <Loader2 className="w-4 h-4 animate-spin text-blue-500" />
             )}
             <Badge variant={certificateTemplate ? "default" : "secondary"}>
-              {certificateTemplate ? "Active" : "Not Set"}
+              {certificateTemplate ? t("badge_active") : t("badge_not_set")}
             </Badge>
           </div>
         </div>
@@ -371,7 +371,7 @@ export const CertificateManager = ({
           <div className="flex items-center justify-between mb-3">
             <h4 className="font-semibold text-blue-800 flex items-center gap-2">
               <Check className="w-4 h-4" />
-              Auto-Fetched Course Data
+              {t("auto_section_title")}
             </h4>
             <Button
               variant="ghost"
@@ -392,32 +392,32 @@ export const CertificateManager = ({
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div className="bg-white/50 p-2 rounded">
                   <span className="text-blue-600 font-medium block">
-                    Course Titledd
+                    {t("auto_course_title")}
                   </span>
                   <span className="text-blue-900">{autoData.courseTitle}</span>
                 </div>
                 <div className="bg-white/50 p-2 rounded">
                   <span className="text-blue-600 font-medium block">
-                    Instructor
+                    {t("auto_instructor")}
                   </span>
                   <span className="text-blue-900">{autoData.teacherName}</span>
                 </div>
                 <div className="bg-white/50 p-2 rounded">
                   <span className="text-blue-600 font-medium block">
-                    Chapters
+                    {t("auto_chapters")}
                   </span>
                   <span className="text-blue-900">{autoData.chapterCount}</span>
                 </div>
                 <div className="bg-white/50 p-2 rounded">
                   <span className="text-blue-600 font-medium block">
-                    Quizzes
+                    {t("auto_quizzes")}
                   </span>
                   <span className="text-blue-900">{autoData.quizCount}</span>
                 </div>
               </div>
               <div className="bg-white/50 p-2 rounded text-sm">
                 <span className="text-blue-600 font-medium block">
-                  Requirements
+                  {t("auto_requirements")}
                 </span>
                 <span className="text-blue-900">
                   {autoData.requirementsText}
@@ -425,7 +425,9 @@ export const CertificateManager = ({
               </div>
             </div>
           ) : (
-            <p className="text-sm text-blue-600">Loading course data...</p>
+            <p className="text-sm text-blue-600">
+              {t("loading_course_data")}
+            </p>
           )}
         </div>
 
@@ -433,48 +435,52 @@ export const CertificateManager = ({
         <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
           <h4 className="font-semibold text-green-800 flex items-center gap-2 mb-3">
             <Edit3 className="w-4 h-4" />
-            Certificate Text (Editable)
+            {t("editable_text_section")}
           </h4>
 
           <div className="space-y-3">
             <div>
-              <Label className="text-green-700">Certificate Title</Label>
+              <Label className="text-green-700">
+                {t("certificate_title")}
+              </Label>
               <Input
                 value={fields.certificateTitle}
                 onChange={(e) =>
                   updateField("certificateTitle", e.target.value)
                 }
-                placeholder="Certificate of Completion"
+                placeholder={t("certificate_title_placeholder")}
                 className="mt-1"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-green-700">Course Title</Label>
+                <Label className="text-green-700">{t("course_title")}</Label>
                 <Input
                   value={fields.courseTitle}
                   onChange={(e) => updateField("courseTitle", e.target.value)}
-                  placeholder={autoData?.courseTitle || "Course Title"}
+                  placeholder={autoData?.courseTitle || t("course_title")}
                   className="mt-1"
                 />
                 {autoData?.courseTitle && !fields.courseTitle && (
                   <p className="text-xs text-green-600 mt-1">
-                    Auto: {autoData.courseTitle}
+                    {t("auto_prefix")}: {autoData.courseTitle}
                   </p>
                 )}
               </div>
               <div>
-                <Label className="text-green-700">Instructor Name</Label>
+                <Label className="text-green-700">
+                  {t("instructor_name")}
+                </Label>
                 <Input
                   value={fields.teacherName}
                   onChange={(e) => updateField("teacherName", e.target.value)}
-                  placeholder={autoData?.teacherName || "Instructor Name"}
+                  placeholder={autoData?.teacherName || t("instructor_name")}
                   className="mt-1"
                 />
                 {autoData?.teacherName && !fields.teacherName && (
                   <p className="text-xs text-green-600 mt-1">
-                    Auto: {autoData.teacherName}
+                    {t("auto_prefix")}: {autoData.teacherName}
                   </p>
                 )}
               </div>
@@ -482,16 +488,20 @@ export const CertificateManager = ({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-green-700">Signature Name</Label>
+                <Label className="text-green-700">
+                  {t("signature_name")}
+                </Label>
                 <Input
                   value={fields.signatureName}
                   onChange={(e) => updateField("signatureName", e.target.value)}
-                  placeholder={autoData?.teacherName || "Signature Name"}
+                  placeholder={autoData?.teacherName || t("signature_name")}
                   className="mt-1"
                 />
               </div>
               <div>
-                <Label className="text-green-700">Signature Title</Label>
+                <Label className="text-green-700">
+                  {t("signature_title")}
+                </Label>
                 <Select
                   value={fields.signatureTitle}
                   onValueChange={(v) => updateField("signatureTitle", v)}
@@ -524,14 +534,14 @@ export const CertificateManager = ({
 
             <div>
               <Label className="text-green-700">
-                Organization Name (Optional)
+                {t("organization_name_optional")}
               </Label>
               <Input
                 value={fields.organizationName}
                 onChange={(e) =>
                   updateField("organizationName", e.target.value)
                 }
-                placeholder="Your Organization or Academy"
+                placeholder={t("organization_placeholder")}
                 className="mt-1"
               />
             </div>
@@ -542,16 +552,20 @@ export const CertificateManager = ({
         {certificateTemplate && (
           <div className="p-4 bg-green-50 rounded-lg border border-green-200">
             <div className="flex items-center justify-between mb-2">
-              <h4 className="font-semibold text-green-800">Template Active</h4>
+              <h4 className="font-semibold text-green-800">
+                {t("template_active")}
+              </h4>
               <Badge variant="outline">
                 {certificateTemplate.templateType}
               </Badge>
             </div>
             <div className="text-sm text-green-700 space-y-1">
-              <p>Minimum score: {certificateTemplate.minPercentage}%</p>
+              <p>{t("min_score", { value: certificateTemplate.minPercentage })}</p>
               <p>
-                Font: {certificateTemplate.fontFamily} (
-                {certificateTemplate.fontSize}px)
+                {t("font_info", {
+                  family: certificateTemplate.fontFamily ?? "Arial",
+                  size: certificateTemplate.fontSize ?? 24,
+                })}
               </p>
             </div>
           </div>
@@ -565,11 +579,11 @@ export const CertificateManager = ({
             disabled={isLoading}
           >
             <Eye className="w-4 h-4 mr-2" />
-            Preview
+            {t("preview")}
           </Button>
           <Button variant="outline" onClick={() => setIsDialogOpen(true)}>
             <Settings className="w-4 h-4 mr-2" />
-            Advanced Settings
+            {t("advanced_settings")}
           </Button>
         </div>
 
@@ -584,7 +598,7 @@ export const CertificateManager = ({
             ) : (
               <Check className="w-4 h-4 mr-2" />
             )}
-            {certificateTemplate ? "Update Certificate" : "Create Certificate"}
+            {certificateTemplate ? t("update_certificate") : t("create_certificate")}
           </Button>
 
           <div className="grid grid-cols-2 gap-2">
@@ -607,7 +621,7 @@ export const CertificateManager = ({
                 disabled={isLoading}
               >
                 <Upload className="w-4 h-4 mr-2" />
-                Upload Template
+                {t("upload_template")}
               </Button>
             </div>
             <Button
@@ -616,7 +630,7 @@ export const CertificateManager = ({
               disabled={isLoading}
             >
               <Download className="w-4 h-4 mr-2" />
-              Download Sample
+              {t("download_sample")}
             </Button>
           </div>
         </div>
@@ -625,22 +639,26 @@ export const CertificateManager = ({
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Advanced Certificate Settings</DialogTitle>
+              <DialogTitle>{t("advanced_title")}</DialogTitle>
               <DialogDescription>
-                Configure all certificate template options
+                {t("advanced_description")}
               </DialogDescription>
             </DialogHeader>
 
             <Tabs defaultValue="styling" className="mt-4">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="styling">Styling</TabsTrigger>
-                <TabsTrigger value="requirements">Requirements</TabsTrigger>
-                <TabsTrigger value="position">Position</TabsTrigger>
+                <TabsTrigger value="styling">{t("tab_styling")}</TabsTrigger>
+                <TabsTrigger value="requirements">
+                  {t("tab_requirements")}
+                </TabsTrigger>
+                <TabsTrigger value="position">
+                  {t("tab_position")}
+                </TabsTrigger>
               </TabsList>
 
               <TabsContent value="styling" className="space-y-4 mt-4">
                 <div>
-                  <Label>Template Type</Label>
+                  <Label>{t("template_type")}</Label>
                   <Select
                     value={fields.templateType}
                     onValueChange={(v) => updateField("templateType", v)}
@@ -649,15 +667,17 @@ export const CertificateManager = ({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="image">Image (PNG/JPG)</SelectItem>
-                      <SelectItem value="pdf">PDF Template</SelectItem>
+                      <SelectItem value="image">
+                        {t("tpl_image")}
+                      </SelectItem>
+                      <SelectItem value="pdf">{t("tpl_pdf")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Font Size</Label>
+                    <Label>{t("styling_font_size")}</Label>
                     <Input
                       type="number"
                       value={fields.fontSize}
@@ -668,7 +688,7 @@ export const CertificateManager = ({
                     />
                   </div>
                   <div>
-                    <Label>Font Color</Label>
+                    <Label>{t("styling_font_color")}</Label>
                     <div className="flex gap-2 mt-1">
                       <Input
                         type="color"
@@ -690,7 +710,7 @@ export const CertificateManager = ({
                 </div>
 
                 <div>
-                  <Label>Font Family</Label>
+                  <Label>{t("styling_font_family")}</Label>
                   <Select
                     value={fields.fontFamily}
                     onValueChange={(v) => updateField("fontFamily", v)}
@@ -713,7 +733,7 @@ export const CertificateManager = ({
 
               <TabsContent value="requirements" className="space-y-4 mt-4">
                 <div>
-                  <Label>Minimum Percentage Required</Label>
+                  <Label>{t("advanced_min_percentage")}</Label>
                   <Input
                     type="number"
                     value={fields.minPercentage}
@@ -731,9 +751,9 @@ export const CertificateManager = ({
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <Label>Require All Chapters</Label>
+                      <Label>{t("advanced_require_all_chapters")}</Label>
                       <p className="text-xs text-muted-foreground">
-                        Student must complete all chapters
+                        {t("advanced_require_all_chapters_desc")}
                       </p>
                     </div>
                     <Switch
@@ -746,9 +766,9 @@ export const CertificateManager = ({
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <Label>Require All Quizzes</Label>
+                      <Label>{t("advanced_require_all_quizzes")}</Label>
                       <p className="text-xs text-muted-foreground">
-                        Student must pass all quizzes
+                        {t("advanced_require_all_quizzes_desc")}
                       </p>
                     </div>
                     <Switch
@@ -761,9 +781,9 @@ export const CertificateManager = ({
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <Label>Require All Assignments</Label>
+                      <Label>{t("advanced_require_all_assignments")}</Label>
                       <p className="text-xs text-muted-foreground">
-                        Student must submit all assignments
+                        {t("advanced_require_all_assignments_desc")}
                       </p>
                     </div>
                     <Switch
@@ -778,12 +798,12 @@ export const CertificateManager = ({
 
               <TabsContent value="position" className="space-y-4 mt-4">
                 <p className="text-sm text-muted-foreground">
-                  Set coordinates for text placement on image-based templates.
+                  {t("position_description")}
                 </p>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Name Position X</Label>
+                    <Label>{t("position_name_x")}</Label>
                     <Input
                       type="number"
                       value={fields.namePositionX}
@@ -794,7 +814,7 @@ export const CertificateManager = ({
                     />
                   </div>
                   <div>
-                    <Label>Name Position Y</Label>
+                    <Label>{t("position_name_y")}</Label>
                     <Input
                       type="number"
                       value={fields.namePositionY}
@@ -808,7 +828,7 @@ export const CertificateManager = ({
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Date Position X</Label>
+                    <Label>{t("position_date_x")}</Label>
                     <Input
                       type="number"
                       value={fields.datePositionX}
@@ -819,7 +839,7 @@ export const CertificateManager = ({
                     />
                   </div>
                   <div>
-                    <Label>Date Position Y</Label>
+                    <Label>{t("position_date_y")}</Label>
                     <Input
                       type="number"
                       value={fields.datePositionY}
@@ -833,7 +853,7 @@ export const CertificateManager = ({
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Course Position X</Label>
+                    <Label>{t("position_course_x")}</Label>
                     <Input
                       type="number"
                       value={fields.coursePositionX}
@@ -844,7 +864,7 @@ export const CertificateManager = ({
                     />
                   </div>
                   <div>
-                    <Label>Course Position Y</Label>
+                    <Label>{t("position_course_y")}</Label>
                     <Input
                       type="number"
                       value={fields.coursePositionY}
@@ -860,13 +880,13 @@ export const CertificateManager = ({
 
             <DialogFooter className="mt-4">
               <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
-                Cancel
+                {t("cancel")}
               </Button>
               <Button onClick={handleSaveTemplate} disabled={isLoading}>
                 {isLoading ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                 ) : null}
-                Save Settings
+                {t("save_settings")}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -885,16 +905,16 @@ export const CertificateManager = ({
         >
           <DialogContent className="max-w-4xl max-h-[90vh]">
             <DialogHeader>
-              <DialogTitle>Certificate Preview</DialogTitle>
+              <DialogTitle>{t("preview_dialog_title")}</DialogTitle>
               <DialogDescription>
-                Preview with your current settings
+                {t("preview_dialog_description")}
               </DialogDescription>
             </DialogHeader>
             <div className="w-full h-[70vh]">
               {previewUrl ? (
                 <iframe
                   src={previewUrl}
-                  title="Certificate Preview"
+                  title={t("preview_dialog_title")}
                   className="w-full h-full border-0"
                 />
               ) : (

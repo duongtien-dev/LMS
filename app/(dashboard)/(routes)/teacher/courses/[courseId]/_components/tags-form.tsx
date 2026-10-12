@@ -100,14 +100,14 @@ export const TagsForm = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Course Tags
+        {t("tags_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
             <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit tags
+              {t("tags_edit")}
             </>
           )}
         </Button>
@@ -116,7 +116,7 @@ export const TagsForm = ({
         <div className="mt-2">
           {initialData.tags.length === 0 ? (
             <p className="text-sm text-slate-500 italic">
-              No tags added yet. Tags help students find your course.
+              {t("tags_empty")}
             </p>
           ) : (
             <div className="flex flex-wrap gap-2">
@@ -147,7 +147,7 @@ export const TagsForm = ({
                           value={tagInput}
                           onChange={(e) => setTagInput(e.target.value)}
                           onKeyPress={handleKeyPress}
-                          placeholder="Enter a tag (e.g., JavaScript, Web Development)"
+                          placeholder={t("tags_placeholder")}
                           disabled={isSubmitting}
                         />
                         <Button
@@ -156,7 +156,7 @@ export const TagsForm = ({
                           disabled={!tagInput.trim() || isSubmitting}
                           variant="outline"
                         >
-                          Add
+                          {t("tags_add")}
                         </Button>
                       </div>
                       {form.getValues("tags").length > 0 && (
@@ -187,7 +187,7 @@ export const TagsForm = ({
                 disabled={isSubmitting}
                 type="submit"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </form>

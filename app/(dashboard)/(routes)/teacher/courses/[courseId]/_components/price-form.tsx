@@ -28,19 +28,20 @@ interface PriceFormProps {
   courseId: string;
 }
 
-const formSchema = z.object({
-  price: z.coerce.number().min(0, {
-    message: "Price must be a positive number",
-  }).optional().nullable(),
-  isFree: z.boolean().default(false),
-});
-
 export const PriceForm = ({
   initialData,
   courseId
 }: PriceFormProps) => {
   const t = useTranslations("teacher.course_forms");
   const tSetup = useTranslations("teacher.course_setup");
+
+  const formSchema = z.object({
+    price: z.coerce.number().min(0, {
+      message: t("price_invalid"),
+    }).optional().nullable(),
+    isFree: z.boolean().default(false),
+  });
+
   const [isEditing, setIsEditing] = useState(false);
   const toggleEdit = () => setIsEditing((current) => !current);
   const router = useRouter();

@@ -134,14 +134,14 @@ export const FAQForm = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Frequently Asked Questions
+        {t("faq_heading")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
             <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit FAQs
+              {t("faq_edit")}
             </>
           )}
         </Button>
@@ -151,7 +151,7 @@ export const FAQForm = ({
           "text-sm mt-2",
           !initialData.faqs.length && "text-slate-500 italic"
         )}>
-          {!initialData.faqs.length && "No FAQs added"}
+          {!initialData.faqs.length && t("faq_empty")}
           {initialData.faqs.length > 0 && (
             <div className="space-y-4">
               {parseFAQs(initialData.faqs).map((faq, index) => (
@@ -175,7 +175,7 @@ export const FAQForm = ({
                 <div key={index} className="border rounded-md p-4 bg-white space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-semibold text-slate-600">
-                      FAQ {index + 1}
+                      {t("faq_number", { number: index + 1 })}
                     </span>
                     {faqs.length > 1 && (
                       <Button
@@ -190,13 +190,13 @@ export const FAQForm = ({
                   </div>
                   <Input
                     disabled={isSubmitting}
-                    placeholder="Question"
+                    placeholder={t("faq_question_placeholder")}
                     value={faq.question}
                     onChange={(e) => updateFAQ(index, "question", e.target.value)}
                   />
                   <Textarea
                     disabled={isSubmitting}
-                    placeholder="Answer"
+                    placeholder={t("faq_answer_placeholder")}
                     value={faq.answer}
                     onChange={(e) => updateFAQ(index, "answer", e.target.value)}
                     rows={3}
@@ -212,13 +212,13 @@ export const FAQForm = ({
                 size="sm"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Add FAQ
+                {t("faq_add")}
               </Button>
               <Button
                 disabled={isSubmitting}
                 type="submit"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </form>

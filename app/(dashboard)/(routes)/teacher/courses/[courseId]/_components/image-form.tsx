@@ -77,7 +77,7 @@ export const ImageForm = ({
         ) : (
           <div className="relative aspect-video mt-2">
             <Image
-              alt="Upload"
+              alt={t("image_label")}
               fill
               className="object-cover rounded-md"
               src={initialData.imageUrl}
@@ -96,7 +96,7 @@ export const ImageForm = ({
             }}
           />
           <div className="text-xs text-muted-foreground mt-4">
-            16:9 aspect ratio recommended
+            {t("image_ratio_hint")}
           </div>
         </div>
       )}

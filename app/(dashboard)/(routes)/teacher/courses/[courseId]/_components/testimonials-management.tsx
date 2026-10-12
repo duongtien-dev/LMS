@@ -48,7 +48,7 @@ export const TestimonialsManagement = ({
 
   const handleAdd = async () => {
     if (!newTestimonial.studentName || !newTestimonial.content) {
-      toast.error("Please fill in student name and testimonial content");
+      toast.error(t("testimonial_fill_required"));
       return;
     }
 
@@ -56,7 +56,7 @@ export const TestimonialsManagement = ({
       setIsSubmitting(true);
       await axios.post(`/api/courses/${courseId}/testimonials`, newTestimonial);
       
-      toast.success("Testimonial added successfully");
+      toast.success(t("testimonial_added"));
       setIsAdding(false);
       setNewTestimonial({
         studentName: "",
@@ -68,7 +68,7 @@ export const TestimonialsManagement = ({
       });
       router.refresh();
     } catch (error) {
-      toast.error("Failed to add testimonial");
+      toast.error(t("testimonial_add_failed"));
       console.error(error);
     } finally {
       setIsSubmitting(false);
@@ -76,7 +76,7 @@ export const TestimonialsManagement = ({
   };
 
   const handleDelete = async (testimonialId: string) => {
-    if (!confirm("Are you sure you want to delete this testimonial?")) {
+    if (!confirm(t("testimonial_delete_confirm"))) {
       return;
     }
 
@@ -85,7 +85,7 @@ export const TestimonialsManagement = ({
       toast.success(t("save"));
       router.refresh();
     } catch (error) {
-      toast.error("Failed to delete testimonial");
+      toast.error(t("testimonial_delete_failed"));
       console.error(error);
     }
   };
@@ -95,10 +95,10 @@ export const TestimonialsManagement = ({
       await axios.patch(`/api/courses/${courseId}/testimonials/${testimonialId}`, {
         isFeatured: !isFeatured,
       });
-      toast.success(isFeatured ? "Removed from featured" : "Added to featured");
+      toast.success(isFeatured ? t("testimonial_removed_featured") : t("testimonial_added_featured"));
       router.refresh();
     } catch (error) {
-      toast.error("Failed to update testimonial");
+      toast.error(t("testimonial_update_failed"));
       console.error(error);
     }
   };
@@ -106,43 +106,43 @@ export const TestimonialsManagement = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between mb-4">
-        Student Testimonials
+        {t("testimonial_heading")}
         <Button onClick={() => setIsAdding(!isAdding)} variant="outline" size="sm">
-          {isAdding ? "Cancel" : <><Plus className="h-4 w-4 mr-2" /> Add Testimonial</>}
+          {isAdding ? t("cancel") : <><Plus className="h-4 w-4 mr-2" /> {t("testimonial_add")}</>}
         </Button>
       </div>
 
       {isAdding && (
         <Card className="p-4 mb-4 bg-white">
-          <h4 className="font-semibold mb-3">Add New Testimonial</h4>
+          <h4 className="font-semibold mb-3">{t("testimonial_add_new")}</h4>
           <div className="space-y-3">
             <Input
-              placeholder="Student Name *"
+              placeholder={t("testimonial_name_placeholder")}
               value={newTestimonial.studentName}
               onChange={(e) => setNewTestimonial({ ...newTestimonial, studentName: e.target.value })}
               disabled={isSubmitting}
             />
             <Input
-              placeholder="Student Role (e.g., Software Engineer)"
+              placeholder={t("testimonial_role_placeholder")}
               value={newTestimonial.studentRole}
               onChange={(e) => setNewTestimonial({ ...newTestimonial, studentRole: e.target.value })}
               disabled={isSubmitting}
             />
             <Textarea
-              placeholder="Testimonial Content *"
+              placeholder={t("testimonial_content_placeholder")}
               value={newTestimonial.content}
               onChange={(e) => setNewTestimonial({ ...newTestimonial, content: e.target.value })}
               rows={4}
               disabled={isSubmitting}
             />
             <Input
-              placeholder="Student Image URL (optional)"
+              placeholder={t("testimonial_image_placeholder")}
               value={newTestimonial.imageUrl}
               onChange={(e) => setNewTestimonial({ ...newTestimonial, imageUrl: e.target.value })}
               disabled={isSubmitting}
             />
             <div className="flex items-center gap-2">
-              <span className="text-sm">Rating:</span>
+              <span className="text-sm">{t("testimonial_rating")}</span>
               <div className="flex gap-1">
                 {[1, 2, 3, 4, 5].map((num) => (
                   <Star
@@ -165,10 +165,10 @@ export const TestimonialsManagement = ({
                 }
                 disabled={isSubmitting}
               />
-              <label className="text-sm">Featured (show on course landing page)</label>
+              <label className="text-sm">{t("testimonial_featured_label")}</label>
             </div>
             <Button onClick={handleAdd} disabled={isSubmitting} className="w-full">
-              {isSubmitting ? "Adding..." : "Add Testimonial"}
+              {isSubmitting ? t("testimonial_adding") : t("testimonial_add")}
             </Button>
           </div>
         </Card>
@@ -176,7 +176,7 @@ export const TestimonialsManagement = ({
 
       <div className="space-y-3">
         {testimonials.length === 0 && (
-          <p className="text-sm text-slate-500 italic">No testimonials yet</p>
+          <p className="text-sm text-slate-500 italic">{t("testimonial_empty")}</p>
         )}
         {testimonials.map((testimonial) => (
           <Card key={testimonial.id} className="p-4 bg-white">
@@ -186,7 +186,7 @@ export const TestimonialsManagement = ({
                   <h4 className="font-semibold">{testimonial.studentName}</h4>
                   {testimonial.isFeatured && (
                     <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">
-                      Featured
+                      {t("testimonial_featured")}
                     </span>
                   )}
                 </div>
@@ -213,7 +213,7 @@ export const TestimonialsManagement = ({
                   variant="outline"
                   size="sm"
                 >
-                  {testimonial.isFeatured ? "Unfeature" : "Feature"}
+                  {testimonial.isFeatured ? t("testimonial_unfeature") : t("testimonial_feature")}
                 </Button>
                 <Button
                   onClick={() => handleDelete(testimonial.id)}

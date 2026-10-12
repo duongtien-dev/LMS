@@ -84,10 +84,10 @@ export const LiveSessionForm = ({
       });
 
       setIsStreaming(false);
-      toast.success("Live session ended");
+      toast.success(t("live_ended"));
       router.refresh();
     } catch (error) {
-      toast.error("Failed to end live session");
+      toast.error(t("live_end_failed"));
     }
   };
 
@@ -99,10 +99,10 @@ export const LiveSessionForm = ({
         isLive: false,
       });
 
-      toast.success("Live session ended");
+      toast.success(t("live_ended"));
       router.refresh();
     } catch (error) {
-      toast.error("Failed to end live session");
+      toast.error(t("live_end_failed"));
     } finally {
       setIsLoading(false);
     }
@@ -126,7 +126,7 @@ export const LiveSessionForm = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
-            <span className="font-semibold text-red-700">Live Session Active</span>
+            <span className="font-semibold text-red-700">{t("live_active")}</span>
           </div>
           <div className="flex gap-2">
             <Button
@@ -135,7 +135,7 @@ export const LiveSessionForm = ({
               size="sm"
             >
               <Video className="h-4 w-4 mr-2" />
-              Join Stream
+              {t("join_stream")}
             </Button>
             <Button
               onClick={handleEndStream}
@@ -144,7 +144,7 @@ export const LiveSessionForm = ({
               size="sm"
             >
               <VideoOff className="h-4 w-4 mr-2" />
-              End Live
+              {t("end_live")}
             </Button>
           </div>
         </div>
@@ -158,42 +158,42 @@ export const LiveSessionForm = ({
         <DialogTrigger asChild>
           <Button variant="outline" className="w-full">
             <Video className="h-4 w-4 mr-2" />
-            Start Live Class
+            {t("start_live_class")}
           </Button>
         </DialogTrigger>
       <DialogContent className="sm:max-w-[525px]">
         <DialogHeader>
-          <DialogTitle>Start Live Class</DialogTitle>
+          <DialogTitle>{t("start_live_class")}</DialogTitle>
           <DialogDescription>
-            Configure your live streaming session for this course.
+            {t("start_live_desc")}
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid gap-2">
             <Label htmlFor="title">
-              Session Title <span className="text-red-500">*</span>
+              {t("live_title_label")} <span className="text-red-500">*</span>
             </Label>
             <Input
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g., Chapter 3: Advanced Concepts"
+              placeholder={t("live_title_placeholder")}
               disabled={isLoading}
             />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="description">Description (Optional)</Label>
+            <Label htmlFor="description">{t("live_desc_label")}</Label>
             <Textarea
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="What will you cover in this session?"
+              placeholder={t("live_desc_placeholder")}
               disabled={isLoading}
             />
           </div>
           <div className="p-4 bg-blue-50 border border-blue-200 rounded-md">
             <p className="text-sm text-blue-700">
-              <strong>Note:</strong> This will use our built-in live streaming system. Students will be able to watch directly in the app.
+              <strong>{t("live_note_label")}</strong> {t("live_note")}
             </p>
           </div>
         </div>
@@ -204,10 +204,10 @@ export const LiveSessionForm = ({
             onClick={() => setOpen(false)}
             disabled={isLoading}
           >
-            Cancel
+            {t("cancel")}
           </Button>
           <Button onClick={handleStartLive} disabled={isLoading}>
-            {isLoading ? "Starting..." : "Start Live"}
+            {isLoading ? t("live_starting") : t("live_start")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -219,7 +219,7 @@ export const LiveSessionForm = ({
       className="w-full text-muted-foreground"
       onClick={() => router.push(`/teacher/courses/${courseId}/live-sessions`)}
     >
-      Manage all live sessions →
+      {t("manage_live_sessions")}
     </Button>
   </div>
   );

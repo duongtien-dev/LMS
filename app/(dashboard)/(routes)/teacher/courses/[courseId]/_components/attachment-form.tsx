@@ -169,11 +169,11 @@ export const AttachmentForm = ({
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="file" className="flex items-center gap-2">
                 <Upload className="h-4 w-4" />
-                Upload Files
+                {t("att_tab_upload")}
               </TabsTrigger>
               <TabsTrigger value="link" className="flex items-center gap-2">
                 <LinkIcon className="h-4 w-4" />
-                Add Link
+                {t("att_add_link")}
               </TabsTrigger>
             </TabsList>
             
@@ -196,7 +196,7 @@ export const AttachmentForm = ({
                 }}
               />
               <div className="text-xs text-muted-foreground">
-                Upload PDFs, Excel files, or ZIP archives (up to 500MB each). You can upload multiple files.
+                {t("att_upload_hint")}
               </div>
               <div className="flex items-start gap-2 p-3 bg-blue-50 border border-blue-200 rounded-md">
                 <div className="flex gap-4 text-xs text-blue-700">
@@ -219,18 +219,18 @@ export const AttachmentForm = ({
             <TabsContent value="link" className="space-y-4">
               <div className="space-y-3">
                 <div>
-                  <label className="text-sm font-medium">Link Name (Optional)</label>
+                  <label className="text-sm font-medium">{t("att_link_name_label")}</label>
                   <Input
-                    placeholder="e.g., Course Resources"
+                    placeholder={t("att_link_name_placeholder")}
                     value={linkName}
                     onChange={(e) => setLinkName(e.target.value)}
                     className="mt-1"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">URL *</label>
+                  <label className="text-sm font-medium">{t("att_url_label")}</label>
                   <Input
-                    placeholder="https://example.com/resource"
+                    placeholder={t("att_url_placeholder")}
                     value={linkUrl}
                     onChange={(e) => setLinkUrl(e.target.value)}
                     className="mt-1"
@@ -241,11 +241,11 @@ export const AttachmentForm = ({
                   disabled={!linkUrl}
                   className="w-full"
                 >
-                  Add Link
+                  {t("att_add_link")}
                 </Button>
               </div>
               <div className="text-xs text-muted-foreground">
-                Add external links to Google Drive, Dropbox, GitHub repos, or any other resource.
+                {t("att_link_hint")}
               </div>
             </TabsContent>
           </Tabs>

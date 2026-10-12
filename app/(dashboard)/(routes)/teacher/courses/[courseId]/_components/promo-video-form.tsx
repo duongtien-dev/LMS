@@ -79,14 +79,14 @@ export const PromoVideoForm = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Course Promo Video
+        {t("promo_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
             <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit video URL
+              {t("promo_edit")}
             </>
           )}
         </Button>
@@ -96,12 +96,12 @@ export const PromoVideoForm = ({
           "text-sm mt-2",
           !initialData.promoVideoUrl && "text-slate-500 italic"
         )}>
-          {!initialData.promoVideoUrl && "No promo video"}
+          {!initialData.promoVideoUrl && t("promo_empty")}
           {initialData.promoVideoUrl && (
             <div className="space-y-2">
               <p className="text-slate-700 break-all">{initialData.promoVideoUrl}</p>
               <p className="text-xs text-slate-500">
-                This video will appear as a preview on the course overview page
+                {t("promo_preview_hint")}
               </p>
             </div>
           )}
@@ -117,11 +117,11 @@ export const PromoVideoForm = ({
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="upload" className="flex items-center gap-2">
                   <Video className="h-4 w-4" />
-                  Upload Video
+                  {t("promo_tab_upload")}
                 </TabsTrigger>
                 <TabsTrigger value="link" className="flex items-center gap-2">
                   <LinkIcon className="h-4 w-4" />
-                  Video URL
+                  {t("promo_tab_url")}
                 </TabsTrigger>
               </TabsList>
               
@@ -143,7 +143,7 @@ export const PromoVideoForm = ({
                         />
                       </FormControl>
                       <p className="text-xs text-slate-500 mt-2">
-                        Upload a video file (up to 256MB). This will be stored in our database.
+                        {t("promo_upload_hint")}
                       </p>
                       <FormMessage />
                     </FormItem>
@@ -160,7 +160,7 @@ export const PromoVideoForm = ({
                       <FormControl>
                         <Input
                           disabled={isSubmitting}
-                          placeholder="e.g., https://www.youtube.com/watch?v=..."
+                          placeholder={t("promo_url_placeholder")}
                           {...field}
                           onChange={(e) => {
                             field.onChange(e);
@@ -169,8 +169,7 @@ export const PromoVideoForm = ({
                         />
                       </FormControl>
                       <p className="text-xs text-slate-500 mt-2">
-                        Enter a YouTube, Vimeo, or direct video URL. This will be displayed as a preview 
-                        on the course landing page for students to watch before enrolling.
+                        {t("promo_url_hint")}
                       </p>
                       <FormMessage />
                     </FormItem>
@@ -184,7 +183,7 @@ export const PromoVideoForm = ({
                 disabled={!isValid || isSubmitting}
                 type="submit"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </form>

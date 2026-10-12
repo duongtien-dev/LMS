@@ -103,14 +103,14 @@ export const ProjectsForm = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Projects Included
+        {t("projects_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
             <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit projects
+              {t("projects_edit")}
             </>
           )}
         </Button>
@@ -120,7 +120,7 @@ export const ProjectsForm = ({
           "text-sm mt-2",
           !initialData.projectsIncluded.length && "text-slate-500 italic"
         )}>
-          {!initialData.projectsIncluded.length && "No projects"}
+          {!initialData.projectsIncluded.length && t("projects_empty")}
           {initialData.projectsIncluded.length > 0 && (
             <ol className="list-decimal list-inside space-y-1">
               {initialData.projectsIncluded.map((project, index) => (
@@ -147,7 +147,7 @@ export const ProjectsForm = ({
                         <div key={index} className="flex gap-2">
                           <Input
                             disabled={isSubmitting}
-                            placeholder={`Project ${index + 1}`}
+                            placeholder={t("projects_placeholder", { number: index + 1 })}
                             value={project}
                             onChange={(e) => updateProject(index, e.target.value)}
                           />
@@ -177,13 +177,13 @@ export const ProjectsForm = ({
                 size="sm"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Add project
+                {t("projects_add")}
               </Button>
               <Button
                 disabled={isSubmitting}
                 type="submit"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </form>

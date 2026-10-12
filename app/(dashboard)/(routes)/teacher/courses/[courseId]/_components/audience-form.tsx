@@ -103,14 +103,14 @@ export const AudienceForm = ({
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Who Is This Course For?
+        {t("audience_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
             <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit audience
+              {t("audience_edit")}
             </>
           )}
         </Button>
@@ -120,7 +120,7 @@ export const AudienceForm = ({
           "text-sm mt-2",
           !initialData.whoIsThisFor.length && "text-slate-500 italic"
         )}>
-          {!initialData.whoIsThisFor.length && "No target audience specified"}
+          {!initialData.whoIsThisFor.length && t("audience_empty")}
           {initialData.whoIsThisFor.length > 0 && (
             <ul className="list-disc list-inside space-y-1">
               {initialData.whoIsThisFor.map((item, index) => (
@@ -147,7 +147,7 @@ export const AudienceForm = ({
                         <div key={index} className="flex gap-2">
                           <Input
                             disabled={isSubmitting}
-                            placeholder={`Target audience ${index + 1}`}
+                            placeholder={t("audience_placeholder", { number: index + 1 })}
                             value={item}
                             onChange={(e) => updateAudience(index, e.target.value)}
                           />
@@ -177,13 +177,13 @@ export const AudienceForm = ({
                 size="sm"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Add audience
+                {t("audience_add")}
               </Button>
               <Button
                 disabled={isSubmitting}
                 type="submit"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </form>

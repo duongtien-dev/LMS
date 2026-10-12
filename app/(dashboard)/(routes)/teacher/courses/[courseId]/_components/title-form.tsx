@@ -27,18 +27,19 @@ interface TitleFormProps {
   courseId: string;
 };
 
-const formSchema = z.object({
-  title: z.string().min(1, {
-    message: "Title is required",
-  }),
-});
-
 export const TitleForm = ({
   initialData,
   courseId
 }: TitleFormProps) => {
   const t = useTranslations("teacher.course_forms");
   const tSetup = useTranslations("teacher.course_setup");
+
+  const formSchema = z.object({
+    title: z.string().min(1, {
+      message: t("title_required"),
+    }),
+  });
+
   const [isEditing, setIsEditing] = useState(false);
 
   const toggleEdit = () => setIsEditing((current) => !current);

@@ -86,10 +86,10 @@ export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManag
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <GraduationCap className="w-5 h-5" />
-            <CardTitle>Final Exam</CardTitle>
+            <CardTitle>{t("title")}</CardTitle>
           </div>
           <Badge variant="outline">
-            {finalExamAttempts.length} Attempts
+            {t("attempts", { count: finalExamAttempts.length })}
           </Badge>
         </div>
       </CardHeader>
@@ -97,11 +97,11 @@ export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManag
         <div className="grid grid-cols-2 gap-4">
           <div className="text-center p-4 bg-green-50 rounded-lg">
             <div className="text-2xl font-bold text-green-600">{passedAttempts.length}</div>
-            <div className="text-sm text-gray-600">Passed</div>
+            <div className="text-sm text-gray-600">{t("passed")}</div>
           </div>
           <div className="text-center p-4 bg-red-50 rounded-lg">
             <div className="text-2xl font-bold text-red-600">{failedAttempts.length}</div>
-            <div className="text-sm text-gray-600">Failed</div>
+            <div className="text-sm text-gray-600">{t("failed")}</div>
           </div>
         </div>
 
@@ -110,38 +110,38 @@ export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManag
             <DialogTrigger asChild>
               <Button variant="outline" className="w-full">
                 <Plus className="w-4 h-4 mr-2" />
-                Create/Update Final Exam
+                {t("create_update")}
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-md">
               <DialogHeader>
-                <DialogTitle>Final Exam Configuration</DialogTitle>
+                <DialogTitle>{t("config_title")}</DialogTitle>
                 <DialogDescription>
-                  Set up your course final exam parameters
+                  {t("config_description")}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="title">Exam Title</Label>
+                  <Label htmlFor="title">{t("title_label")}</Label>
                   <Input
                     id="title"
                     value={examConfig.title}
                     onChange={(e) => setExamConfig(prev => ({ ...prev, title: e.target.value }))}
-                    placeholder="Final Exam"
+                    placeholder={t("title_placeholder")}
                   />
                 </div>
                 <div>
-                  <Label htmlFor="description">Description</Label>
+                  <Label htmlFor="description">{t("desc_label")}</Label>
                   <Textarea
                     id="description"
                     value={examConfig.description}
                     onChange={(e) => setExamConfig(prev => ({ ...prev, description: e.target.value }))}
-                    placeholder="Course final exam description"
+                    placeholder={t("desc_placeholder")}
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <Label htmlFor="timeLimit">Time Limit (minutes)</Label>
+                    <Label htmlFor="timeLimit">{t("time_limit_label")}</Label>
                     <Input
                       id="timeLimit"
                       type="number"
@@ -150,7 +150,7 @@ export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManag
                     />
                   </div>
                   <div>
-                    <Label htmlFor="passingScore">Passing Score (%)</Label>
+                    <Label htmlFor="passingScore">{t("passing_score_label")}</Label>
                     <Input
                       id="passingScore"
                       type="number"
@@ -160,7 +160,7 @@ export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManag
                   </div>
                 </div>
                 <div>
-                  <Label htmlFor="questionsCount">Number of Questions</Label>
+                  <Label htmlFor="questionsCount">{t("questions_count_label")}</Label>
                   <Input
                     id="questionsCount"
                     type="number"
@@ -173,7 +173,7 @@ export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManag
                   disabled={isLoading}
                   className="w-full"
                 >
-                  {isLoading ? "Creating..." : "Create Exam"}
+                  {isLoading ? t("creating") : t("create_exam")}
                 </Button>
               </div>
             </DialogContent>
@@ -186,23 +186,23 @@ export const FinalExamManager = ({ courseId, finalExamAttempts }: FinalExamManag
             className="w-full"
           >
             <Settings className="w-4 h-4 mr-2" />
-            Auto-Generate Questions
+            {t("auto_generate")}
           </Button>
 
           <Button variant="outline" className="w-full">
             <Eye className="w-4 h-4 mr-2" />
-            Preview Exam
+            {t("preview_exam")}
           </Button>
 
           <Button variant="outline" className="w-full">
             <Users className="w-4 h-4 mr-2" />
-            View Results
+            {t("view_results")}
           </Button>
         </div>
 
         {finalExamAttempts.length > 0 && (
           <div className="mt-4">
-            <h4 className="font-semibold mb-2">Recent Attempts</h4>
+            <h4 className="font-semibold mb-2">{t("recent_attempts")}</h4>
             <div className="space-y-2 max-h-32 overflow-y-auto">
               {finalExamAttempts.slice(0, 5).map((attempt) => (
                 <div key={attempt.id} className="flex items-center justify-between p-2 bg-gray-50 rounded">
