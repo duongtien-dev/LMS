@@ -44,6 +44,7 @@ import {
   Shield,
   User,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface Submission {
   id: string;
@@ -90,6 +91,7 @@ export function GradingInterface({
   assignment,
   submissions,
 }: GradingInterfaceProps) {
+  const t = useTranslations("course.assignments");
   const router = useRouter();
   const [selectedSubmission, setSelectedSubmission] = useState<Submission | null>(null);
   const [isGrading, setIsGrading] = useState(false);
@@ -109,7 +111,7 @@ export function GradingInterface({
 
     const scoreNum = parseInt(score);
     if (isNaN(scoreNum) || scoreNum < 0 || scoreNum > assignment.maxScore) {
-      toast.error(`Score must be between 0 and ${assignment.maxScore}`);
+      toast.error(t("score_range_toast", { max: assignment.maxScore }));
       return;
     }
 
@@ -122,12 +124,12 @@ export function GradingInterface({
         }
       );
 
-      toast.success("Submission graded successfully!");
+      toast.success(t("grade_success_toast"));
       setIsGrading(false);
       setSelectedSubmission(null);
       router.refresh();
     } catch (error) {
-      toast.error("Failed to grade submission");
+      toast.error(t("grade_failed_toast"));
       console.error(error);
     }
   };
@@ -156,7 +158,7 @@ export function GradingInterface({
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Submissions</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("total_submissions")}</CardTitle>
             <FileText className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -166,20 +168,20 @@ export function GradingInterface({
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Graded</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("graded")}</CardTitle>
             <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{gradedCount}</div>
             <p className="text-xs text-muted-foreground">
-              {Math.round((gradedCount / Math.max(submissions.length, 1)) * 100)}% complete
+              {t("percent_complete", { percent: Math.round((gradedCount / Math.max(submissions.length, 1)) * 100) })}
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Average Score</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("average_score_stat")}</CardTitle>
             <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -194,13 +196,13 @@ export function GradingInterface({
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Late Submissions</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("late_submissions")}</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{lateSubmissions}</div>
             <p className="text-xs text-muted-foreground">
-              {Math.round((lateSubmissions / Math.max(submissions.length, 1)) * 100)}% of total
+              {t("percent_of_total", { percent: Math.round((lateSubmissions / Math.max(submissions.length, 1)) * 100) })}
             </p>
           </CardContent>
         </Card>
@@ -209,30 +211,30 @@ export function GradingInterface({
       {/* Submissions Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Student Submissions</CardTitle>
+          <CardTitle>{t("student_submissions")}</CardTitle>
           <CardDescription>
-            Review and grade student submissions
+            {t("review_grade_desc")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {submissions.length === 0 ? (
             <div className="text-center py-10">
               <FileText className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <p className="text-lg font-medium">No submissions yet</p>
+              <p className="text-lg font-medium">{t("no_submissions")}</p>
               <p className="text-sm text-muted-foreground">
-                Students haven&apos;t submitted their work yet
+                {t("no_submissions_desc")}
               </p>
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Student</TableHead>
-                  <TableHead>Submitted</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Score</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+                  <TableHead>{t("col_student")}</TableHead>
+                  <TableHead>{t("col_submitted")}</TableHead>
+                  <TableHead>{t("col_type")}</TableHead>
+                  <TableHead>{t("col_status")}</TableHead>
+                  <TableHead>{t("col_score")}</TableHead>
+                  <TableHead className="text-right">{t("col_actions")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -259,7 +261,7 @@ export function GradingInterface({
                         </p>
                         {submission.isLate && (
                           <Badge variant="destructive" className="mt-1">
-                            Late ({submission.daysLate}d)
+                            {t("late_days_badge", { days: submission.daysLate })}
                           </Badge>
                         )}
                       </div>
@@ -269,9 +271,9 @@ export function GradingInterface({
                     </TableCell>
                     <TableCell>
                       {submission.status === "graded" ? (
-                        <Badge>Graded</Badge>
+                        <Badge>{t("graded")}</Badge>
                       ) : (
-                        <Badge variant="secondary">Pending</Badge>
+                        <Badge variant="secondary">{t("pending")}</Badge>
                       )}
                       {assignment.enablePlagiarismCheck &&
                         submission.plagiarismScore !== null &&
@@ -280,7 +282,7 @@ export function GradingInterface({
                           <div className="flex items-center gap-1 mt-1">
                             <Shield className="h-3 w-3 text-red-500" />
                             <span className="text-xs text-red-500">
-                              {submission.plagiarismScore}% similar
+                              {t("similarity", { score: submission.plagiarismScore })}
                             </span>
                           </div>
                         )}
@@ -305,7 +307,7 @@ export function GradingInterface({
                         size="sm"
                         onClick={() => handleOpenGrading(submission)}
                       >
-                        {submission.status === "graded" ? "Review" : "Grade"}
+                        {submission.status === "graded" ? t("review") : t("grade")}
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -320,9 +322,9 @@ export function GradingInterface({
       <Dialog open={isGrading} onOpenChange={setIsGrading}>
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Grade Submission</DialogTitle>
+            <DialogTitle>{t("grade_submission")}</DialogTitle>
             <DialogDescription>
-              Review student&apos;s work and provide a grade and feedback
+              {t("grade_review_desc")}
             </DialogDescription>
           </DialogHeader>
 
@@ -337,14 +339,14 @@ export function GradingInterface({
                     {selectedSubmission.student.email}
                   </p>
                   <p className="text-xs">
-                    Submitted: {format(new Date(selectedSubmission.submittedAt), "PPpp")}
+                    {t("submitted_at", { date: format(new Date(selectedSubmission.submittedAt), "PPpp") })}
                   </p>
                 </div>
               </div>
 
               {/* Submission Content */}
               <div className="space-y-2">
-                <Label>Submission</Label>
+                <Label>{t("submission_label")}</Label>
                 {selectedSubmission.submissionType === "file" && (
                   <div className="flex items-center gap-2 p-4 border rounded-lg">
                     <FileText className="h-5 w-5" />
@@ -358,7 +360,7 @@ export function GradingInterface({
                     >
                       <Button variant="outline" size="sm">
                         <Download className="h-4 w-4 mr-2" />
-                        Download
+                        {t("download")}
                       </Button>
                     </a>
                   </div>
@@ -391,37 +393,37 @@ export function GradingInterface({
                   <div className="flex items-center justify-between">
                     <Label className="flex items-center gap-2">
                       <Shield className="h-4 w-4" />
-                      Plagiarism Check
+                      {t("plagiarism_check")}
                     </Label>
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => setShowPlagiarismReport(!showPlagiarismReport)}
                     >
-                      {showPlagiarismReport ? "Hide" : "Show"} Details
+                      {showPlagiarismReport ? t("hide_details") : t("show_details")}
                     </Button>
                   </div>
                   <div className="p-4 border rounded-lg">
                     <div className="flex items-center gap-2">
                       <p className="font-semibold">
-                        Similarity Score: {plagiarismReport.similarityScore}%
+                        {t("similarity_score", { score: plagiarismReport.similarityScore })}
                       </p>
                       {plagiarismReport.similarityScore > 50 && (
-                        <Badge variant="destructive">High</Badge>
+                        <Badge variant="destructive">{t("level_high")}</Badge>
                       )}
                       {plagiarismReport.similarityScore > 20 &&
                         plagiarismReport.similarityScore <= 50 && (
-                          <Badge variant="default">Moderate</Badge>
+                          <Badge variant="default">{t("level_moderate")}</Badge>
                         )}
                     </div>
 
                     {showPlagiarismReport && plagiarismReport.matches && plagiarismReport.matches.length > 0 && (
                       <div className="mt-4 space-y-2">
-                        <p className="text-sm font-medium">Matches Found:</p>
+                        <p className="text-sm font-medium">{t("matches_found")}</p>
                         {plagiarismReport.matches.map((match: any, idx: number) => (
                           <div key={idx} className="p-2 bg-red-50 rounded text-sm">
                             <p className="font-medium">
-                              {match.studentName} - {match.similarity}% similar
+                              {t("similar_to", { name: match.studentName, percent: match.similarity })}
                             </p>
                             {match.matchedContent && (
                               <p className="text-xs text-muted-foreground mt-1">
@@ -439,7 +441,7 @@ export function GradingInterface({
               {/* Grading Form */}
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="score">Score (out of {assignment.maxScore})</Label>
+                  <Label htmlFor="score">{t("score_out_of", { max: assignment.maxScore })}</Label>
                   <Input
                     id="score"
                     type="number"
@@ -450,16 +452,16 @@ export function GradingInterface({
                   />
                   {selectedSubmission.isLate && assignment.allowLateSubmission && (
                     <p className="text-sm text-yellow-600">
-                      Late penalty ({assignment.latePenalty}% per day × {selectedSubmission.daysLate} days) will be applied automatically
+                      {t("late_penalty_auto", { penalty: assignment.latePenalty, days: selectedSubmission.daysLate })}
                     </p>
                   )}
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="feedback">Feedback</Label>
+                  <Label htmlFor="feedback">{t("feedback")}</Label>
                   <Textarea
                     id="feedback"
-                    placeholder="Provide feedback to the student..."
+                    placeholder={t("feedback_placeholder")}
                     value={feedback}
                     onChange={(e) => setFeedback(e.target.value)}
                     rows={5}
@@ -471,9 +473,9 @@ export function GradingInterface({
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsGrading(false)}>
-              Cancel
+              {t("cancel")}
             </Button>
-            <Button onClick={handleGradeSubmission}>Save Grade</Button>
+            <Button onClick={handleGradeSubmission}>{t("save_grade")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

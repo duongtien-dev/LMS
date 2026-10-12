@@ -20,6 +20,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useTranslations } from "next-intl";
 
 interface Assignment {
   id: string;
@@ -47,6 +48,7 @@ export function AssignmentList({
   assignments,
   onDelete,
 }: AssignmentListProps) {
+  const t = useTranslations("teacher.assignments_list");
   const now = new Date();
 
   if (assignments.length === 0) {
@@ -54,12 +56,12 @@ export function AssignmentList({
       <Card>
         <CardContent className="flex flex-col items-center justify-center py-10">
           <FileText className="h-12 w-12 text-muted-foreground mb-4" />
-          <p className="text-lg font-medium mb-2">No assignments yet</p>
+          <p className="text-lg font-medium mb-2">{t("no_assignments")}</p>
           <p className="text-sm text-muted-foreground mb-4">
-            Create your first assignment to get started
+            {t("create_first_desc")}
           </p>
           <Link href={`/teacher/courses/${courseId}/assignments/new`}>
-            <Button>Create Assignment</Button>
+            <Button>{t("create_assignment")}</Button>
           </Link>
         </CardContent>
       </Card>
@@ -70,15 +72,15 @@ export function AssignmentList({
     <div className="space-y-4">
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-bold">Assignments</h2>
+          <h2 className="text-2xl font-bold">{t("title")}</h2>
           <p className="text-muted-foreground">
-            Manage course assignments and track submissions
+            {t("subtitle")}
           </p>
         </div>
         <Link href={`/teacher/courses/${courseId}/assignments/new`}>
           <Button>
             <FileText className="h-4 w-4 mr-2" />
-            New Assignment
+            {t("new_assignment")}
           </Button>
         </Link>
       </div>
@@ -87,12 +89,12 @@ export function AssignmentList({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Assignment</TableHead>
-              <TableHead>Due Date</TableHead>
-              <TableHead>Max Score</TableHead>
-              <TableHead>Submissions</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>{t("col_assignment")}</TableHead>
+              <TableHead>{t("col_due_date")}</TableHead>
+              <TableHead>{t("col_max_score")}</TableHead>
+              <TableHead>{t("col_submissions")}</TableHead>
+              <TableHead>{t("col_status")}</TableHead>
+              <TableHead className="text-right">{t("col_actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -139,9 +141,9 @@ export function AssignmentList({
                   </TableCell>
                   <TableCell>
                     {assignment.isPublished ? (
-                      <Badge>Published</Badge>
+                      <Badge>{t("published")}</Badge>
                     ) : (
-                      <Badge variant="secondary">Draft</Badge>
+                      <Badge variant="secondary">{t("draft")}</Badge>
                     )}
                   </TableCell>
                   <TableCell className="text-right">
@@ -183,14 +185,14 @@ export function AssignmentList({
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Assignments
+              {t("total_assignments")}
             </CardTitle>
             <FileText className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{assignments.length}</div>
             <p className="text-xs text-muted-foreground">
-              {assignments.filter((a) => a.isPublished).length} published
+              {t("published_count", { count: assignments.filter((a) => a.isPublished).length })}
             </p>
           </CardContent>
         </Card>
@@ -198,7 +200,7 @@ export function AssignmentList({
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Submissions
+              {t("total_submissions")}
             </CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
@@ -206,13 +208,13 @@ export function AssignmentList({
             <div className="text-2xl font-bold">
               {assignments.reduce((sum, a) => sum + a._count.submissions, 0)}
             </div>
-            <p className="text-xs text-muted-foreground">Across all assignments</p>
+            <p className="text-xs text-muted-foreground">{t("across_all")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Upcoming Due</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("upcoming_due")}</CardTitle>
             <AlertCircle className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -223,7 +225,7 @@ export function AssignmentList({
                 ).length
               }
             </div>
-            <p className="text-xs text-muted-foreground">Active assignments</p>
+            <p className="text-xs text-muted-foreground">{t("active_assignments")}</p>
           </CardContent>
         </Card>
       </div>

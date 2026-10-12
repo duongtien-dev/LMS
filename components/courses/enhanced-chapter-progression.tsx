@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 interface Quiz {
   id: string;
@@ -55,6 +56,7 @@ export const EnhancedChapterProgression = ({
   courseId,
   showContent = true,
 }: EnhancedChapterProgressionProps) => {
+  const t = useTranslations("course.progression");
   const pathname = usePathname();
 
   const getTotalItems = () => {
@@ -80,19 +82,19 @@ export const EnhancedChapterProgression = ({
     const diffTime = due.getTime() - now.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-    if (diffDays < 0) return `${Math.abs(diffDays)} days overdue`;
-    if (diffDays === 0) return "Due today";
-    if (diffDays === 1) return "Due tomorrow";
-    return `Due in ${diffDays} days`;
+    if (diffDays < 0) return t("days_overdue", { days: Math.abs(diffDays) });
+    if (diffDays === 0) return t("due_today");
+    if (diffDays === 1) return t("due_tomorrow");
+    return t("due_in_days", { days: diffDays });
   };
 
   return (
     <div className="bg-white rounded-lg border p-6">
       <div className="flex items-center gap-2 mb-4">
         <BookOpen className="h-5 w-5 text-blue-600" />
-        <h3 className="text-lg font-semibold">Sequential Learning Path</h3>
+        <h3 className="text-lg font-semibold">{t("title")}</h3>
         <span className="text-sm text-gray-500 ml-2">
-          (Complete items in order to unlock next chapter)
+          {t("hint")}
         </span>
       </div>
 
@@ -176,17 +178,17 @@ export const EnhancedChapterProgression = ({
                   <div className="flex items-center gap-2 mt-1">
                     {chapter.isCompleted && (
                       <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
-                        Completed
+                        {t("completed")}
                       </span>
                     )}
                     {chapter.isActive && !chapter.isCompleted && (
                       <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
-                        Current
+                        {t("current")}
                       </span>
                     )}
                     {!chapter.isAccessible && (
                       <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
-                        Locked
+                        {t("locked")}
                       </span>
                     )}
 
@@ -195,16 +197,18 @@ export const EnhancedChapterProgression = ({
                       (chapter.quizzes.length > 0 ||
                         chapter.assignments.length > 0) && (
                         <span className="text-xs text-gray-500">
-                          •{" "}
-                          {chapter.quizzes.filter((q) => q.isCompleted).length +
-                            chapter.assignments.filter((a) => a.isCompleted)
-                              .length +
-                            (chapter.videoCompleted ? 1 : 0)}{" "}
-                          of{" "}
-                          {1 +
-                            chapter.quizzes.length +
-                            chapter.assignments.length}{" "}
-                          items
+                          {t("items_of", {
+                            completed:
+                              chapter.quizzes.filter((q) => q.isCompleted)
+                                .length +
+                              chapter.assignments.filter((a) => a.isCompleted)
+                                .length +
+                              (chapter.videoCompleted ? 1 : 0),
+                            total:
+                              1 +
+                              chapter.quizzes.length +
+                              chapter.assignments.length,
+                          })}
                         </span>
                       )}
                   </div>
@@ -234,7 +238,7 @@ export const EnhancedChapterProgression = ({
                         )}
                       </div>
                       <span className="text-xs">📹</span>
-                      <span>Video Lecture</span>
+                      <span>{t("video_lecture")}</span>
                     </div>
 
                     {/* Quizzes */}
@@ -354,7 +358,7 @@ export const EnhancedChapterProgression = ({
         <div className="grid grid-cols-2 gap-4 mb-3">
           <div className="text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600">Chapters:</span>
+              <span className="text-gray-600">{t("chapters")}</span>
               <span className="font-medium">
                 {chapters.filter((ch) => ch.isCompleted).length}/
                 {chapters.length}
@@ -363,7 +367,7 @@ export const EnhancedChapterProgression = ({
             {showContent && (
               <>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Quizzes:</span>
+                  <span className="text-gray-600">{t("quizzes")}</span>
                   <span className="font-medium">
                     {chapters.reduce(
                       (acc, ch) =>
@@ -374,7 +378,7 @@ export const EnhancedChapterProgression = ({
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Assignments:</span>
+                  <span className="text-gray-600">{t("assignments")}</span>
                   <span className="font-medium">
                     {chapters.reduce(
                       (acc, ch) =>
@@ -394,13 +398,13 @@ export const EnhancedChapterProgression = ({
           </div>
           <div className="text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600">Overall Progress:</span>
+              <span className="text-gray-600">{t("overall_progress")}</span>
               <span className="font-medium">
                 {Math.round((getCompletedItems() / getTotalItems()) * 100)}%
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Total Items:</span>
+              <span className="text-gray-600">{t("total_items")}</span>
               <span className="font-medium">
                 {getCompletedItems()}/{getTotalItems()}
               </span>

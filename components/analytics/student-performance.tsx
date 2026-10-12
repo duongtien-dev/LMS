@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import { BookOpen, CheckCircle2, Trophy, TrendingUp } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 interface CourseProgress {
   courseId: string;
@@ -38,6 +39,7 @@ interface PerformanceData {
 }
 
 export const StudentPerformance = () => {
+  const t = useTranslations("dashboard.student_performance");
   const [data, setData] = useState<PerformanceData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -57,11 +59,11 @@ export const StudentPerformance = () => {
   };
 
   if (isLoading) {
-    return <div className="p-6">Loading your performance...</div>;
+    return <div className="p-6">{t("loading")}</div>;
   }
 
   if (!data) {
-    return <div className="p-6">No data available</div>;
+    return <div className="p-6">{t("no_data")}</div>;
   }
 
   const stats = data.statistics;
@@ -69,28 +71,28 @@ export const StudentPerformance = () => {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h2 className="text-3xl font-bold">My Performance</h2>
-        <p className="text-gray-600">Track your learning progress and achievements</p>
+        <h2 className="text-3xl font-bold">{t("title")}</h2>
+        <p className="text-gray-600">{t("subtitle")}</p>
       </div>
 
       {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Enrolled Courses</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("enrolled_courses")}</CardTitle>
             <BookOpen className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.totalCourses}</div>
             <p className="text-xs text-muted-foreground">
-              {stats.completedCourses} completed
+              {t("completed_count", { count: stats.completedCourses })}
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Chapters Progress</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("chapters_progress")}</CardTitle>
             <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -101,14 +103,14 @@ export const StudentPerformance = () => {
               {stats.totalChapters > 0
                 ? Math.round((stats.completedChapters / stats.totalChapters) * 100)
                 : 0}
-              % completed
+              {t("percent_completed")}
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Quizzes Taken</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("quizzes_taken")}</CardTitle>
             <Trophy className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -116,20 +118,20 @@ export const StudentPerformance = () => {
               {stats.completedQuizzes}/{stats.totalQuizzes}
             </div>
             <p className="text-xs text-muted-foreground">
-              Total attempts
+              {t("total_attempts")}
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Average Score</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("average_score")}</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.averageQuizScore}%</div>
             <p className="text-xs text-muted-foreground">
-              Quiz performance
+              {t("quiz_performance")}
             </p>
           </CardContent>
         </Card>
@@ -138,15 +140,15 @@ export const StudentPerformance = () => {
       {/* Course Progress */}
       <Card>
         <CardHeader>
-          <CardTitle>Course Progress</CardTitle>
+          <CardTitle>{t("course_progress")}</CardTitle>
           <CardDescription>
-            Your progress in each enrolled course
+            {t("course_progress_desc")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           {data.courseProgress.length === 0 ? (
             <p className="text-gray-500 text-center py-8">
-              No courses enrolled yet. Start learning today!
+              {t("no_courses")}
             </p>
           ) : (
             data.courseProgress.map((course) => (
@@ -165,7 +167,7 @@ export const StudentPerformance = () => {
                   <div className="flex-1">
                     <h4 className="font-semibold">{course.title}</h4>
                     <p className="text-sm text-gray-600">
-                      {course.completedChapters} of {course.totalChapters} chapters completed
+                      {t("chapters_completed", { completed: course.completedChapters, total: course.totalChapters })}
                     </p>
                   </div>
                   <div className="text-right">
@@ -182,15 +184,15 @@ export const StudentPerformance = () => {
       {/* Recent Activity */}
       <Card>
         <CardHeader>
-          <CardTitle>Recent Quiz Results</CardTitle>
+          <CardTitle>{t("recent_quiz_results")}</CardTitle>
           <CardDescription>
-            Your latest quiz attempts and scores
+            {t("recent_quiz_desc")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {data.recentActivity.length === 0 ? (
             <p className="text-gray-500 text-center py-8">
-              No quiz attempts yet
+              {t("no_quiz_attempts")}
             </p>
           ) : (
             <div className="space-y-4">
@@ -218,7 +220,7 @@ export const StudentPerformance = () => {
                     >
                       {activity.score}%
                     </div>
-                    <p className="text-xs text-gray-500">Score</p>
+                    <p className="text-xs text-gray-500">{t("score_label")}</p>
                   </div>
                 </div>
               ))}

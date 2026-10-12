@@ -16,6 +16,7 @@ import {
 import axios from "axios";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 interface CourseRatingProps {
   courseId: string;
@@ -23,6 +24,7 @@ interface CourseRatingProps {
 }
 
 export const CourseRating = ({ courseId, hasPurchased }: CourseRatingProps) => {
+  const t = useTranslations("course.rating");
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
@@ -55,7 +57,7 @@ export const CourseRating = ({ courseId, hasPurchased }: CourseRatingProps) => {
 
   const handleSubmit = async () => {
     if (rating === 0) {
-      toast.error("Please select a rating");
+      toast.error(t("select_rating_error"));
       return;
     }
 
@@ -66,12 +68,12 @@ export const CourseRating = ({ courseId, hasPurchased }: CourseRatingProps) => {
         review: review.trim() || null,
       });
 
-      toast.success(userRating ? "Rating updated!" : "Thank you for your rating!");
+      toast.success(userRating ? t("rating_updated") : t("rating_submitted"));
       setOpen(false);
       fetchRatings();
       router.refresh();
     } catch (error) {
-      toast.error("Failed to submit rating");
+      toast.error(t("rating_failed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -112,7 +114,7 @@ export const CourseRating = ({ courseId, hasPurchased }: CourseRatingProps) => {
           <span className="text-2xl font-bold">{averageRating.toFixed(1)}</span>
         </div>
         <span className="text-sm text-muted-foreground">
-          ({totalRatings} {totalRatings === 1 ? "rating" : "ratings"})
+          {t("ratings_count", { count: totalRatings })}
         </span>
       </div>
 
@@ -122,38 +124,38 @@ export const CourseRating = ({ courseId, hasPurchased }: CourseRatingProps) => {
           <DialogTrigger asChild>
             <Button variant="outline" size="sm">
               <Star className="w-4 h-4 mr-2" />
-              {userRating ? "Update Your Rating" : "Rate This Course"}
+              {userRating ? t("update_rating") : t("rate_this_course")}
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[525px]">
             <DialogHeader>
               <DialogTitle>
-                {userRating ? "Update Your Rating" : "Rate This Course"}
+                {userRating ? t("update_rating") : t("rate_this_course")}
               </DialogTitle>
               <DialogDescription>
-                Share your experience with this course to help other students.
+                {t("share_help")}
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-6 py-4">
               <div className="grid gap-2">
-                <label className="text-sm font-medium">Your Rating</label>
+                <label className="text-sm font-medium">{t("your_rating")}</label>
                 <div className="flex items-center gap-2">
                   {renderStars(true)}
                   {rating > 0 && (
                     <span className="text-sm text-muted-foreground ml-2">
-                      {rating} {rating === 1 ? "star" : "stars"}
+                      {t("star_count", { count: rating })}
                     </span>
                   )}
                 </div>
               </div>
               <div className="grid gap-2">
                 <label className="text-sm font-medium">
-                  Review (Optional)
+                  {t("review_label")}
                 </label>
                 <Textarea
                   value={review}
                   onChange={(e) => setReview(e.target.value)}
-                  placeholder="Share your thoughts about this course..."
+                  placeholder={t("review_placeholder")}
                   rows={4}
                   disabled={isSubmitting}
                 />
@@ -166,10 +168,10 @@ export const CourseRating = ({ courseId, hasPurchased }: CourseRatingProps) => {
                 onClick={() => setOpen(false)}
                 disabled={isSubmitting}
               >
-                Cancel
+                {t("cancel")}
               </Button>
               <Button onClick={handleSubmit} disabled={isSubmitting || rating === 0}>
-                {isSubmitting ? "Submitting..." : "Submit Rating"}
+                {isSubmitting ? t("submitting") : t("submit_rating")}
               </Button>
             </DialogFooter>
           </DialogContent>

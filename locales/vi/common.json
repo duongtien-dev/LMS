@@ -18,5 +18,11 @@
   "english": "English",
   "profile": "Hồ sơ",
   "settings": "Cài đặt",
-  "dismiss_announcement": "Đóng thông báo"
+  "dismiss_announcement": "Đóng thông báo",
+  "confirm_modal": {
+    "title": "Bạn có chắc chắn không?",
+    "description": "Hành động này không thể hoàn tác.",
+    "cancel": "Hủy",
+    "continue": "Tiếp tục"
+  }
 }

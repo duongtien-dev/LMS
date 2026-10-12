@@ -30,6 +30,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useTranslations } from "next-intl";
 
 interface AssignmentSubmission {
   id: string;
@@ -68,6 +69,7 @@ export const AssignmentSubmissionViewer = ({
   assignmentTitle, 
   submissions 
 }: AssignmentSubmissionViewerProps) => {
+  const t = useTranslations("course.assignments");
   const [selectedSubmission, setSelectedSubmission] = useState<AssignmentSubmission | null>(null);
   const [isGrading, setIsGrading] = useState(false);
   const [score, setScore] = useState<number>(0);
@@ -85,11 +87,11 @@ export const AssignmentSubmissionViewer = ({
         feedback,
       });
 
-      toast.success("Submission graded successfully");
+      toast.success(t("submission_graded_success"));
       router.refresh();
       setSelectedSubmission(null);
     } catch (error) {
-      toast.error("Failed to grade submission");
+      toast.error(t("submission_graded_failed"));
     } finally {
       setIsGrading(false);
     }
@@ -101,20 +103,20 @@ export const AssignmentSubmissionViewer = ({
         return (
           <Badge variant="default" className="bg-green-100 text-green-800">
             <CheckCircle className="w-3 h-3 mr-1" />
-            Graded
+            {t("status_graded")}
           </Badge>
         );
       case "submitted":
         return (
           <Badge variant="secondary" className="bg-blue-100 text-blue-800">
             <Clock className="w-3 h-3 mr-1" />
-            Pending Review
+            {t("status_pending_review")}
           </Badge>
         );
       default:
         return (
           <Badge variant="outline">
-            Unknown
+            {t("status_unknown")}
           </Badge>
         );
     }
@@ -130,7 +132,7 @@ export const AssignmentSubmissionViewer = ({
               <div className="flex-1">
                 <p className="font-medium">{submission.fileName}</p>
                 <p className="text-sm text-gray-500">
-                  {submission.fileSize ? `${(submission.fileSize / 1024 / 1024).toFixed(2)} MB` : 'File'}
+                  {submission.fileSize ? `${(submission.fileSize / 1024 / 1024).toFixed(2)} MB` : t("file_label")}
                 </p>
               </div>
               <Button
@@ -139,7 +141,7 @@ export const AssignmentSubmissionViewer = ({
                 onClick={() => window.open(submission.fileUrl, '_blank')}
               >
                 <Download className="h-4 w-4 mr-2" />
-                View/Download
+                {t("view_download")}
               </Button>
             </div>
           </div>
@@ -148,7 +150,7 @@ export const AssignmentSubmissionViewer = ({
         return (
           <div className="space-y-3">
             <div className="p-3 bg-gray-50 rounded-lg">
-              <Label className="text-sm font-medium">Submitted Link:</Label>
+              <Label className="text-sm font-medium">{t("submitted_link_label")}</Label>
               <div className="mt-2 flex items-center gap-2">
                 <Input 
                   value={submission.linkUrl || ""} 
@@ -170,7 +172,7 @@ export const AssignmentSubmissionViewer = ({
         return (
           <div className="space-y-3">
             <div className="p-3 bg-gray-50 rounded-lg">
-              <Label className="text-sm font-medium">Text Submission:</Label>
+              <Label className="text-sm font-medium">{t("text_submission_label")}</Label>
               <div className="mt-2">
                 <Textarea 
                   value={submission.textContent || ""} 
@@ -184,7 +186,7 @@ export const AssignmentSubmissionViewer = ({
       default:
         return (
           <div className="text-center text-gray-500 py-4">
-            No content available
+            {t("no_content")}
           </div>
         );
     }
@@ -193,16 +195,16 @@ export const AssignmentSubmissionViewer = ({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold">Student Submissions</h3>
+        <h3 className="text-lg font-semibold">{t("student_submissions")}</h3>
         <Badge variant="outline">
-          {submissions.length} Submission{submissions.length !== 1 ? 's' : ''}
+          {t("submission_count", { count: submissions.length })}
         </Badge>
       </div>
 
       {submissions.length === 0 ? (
         <Card>
           <CardContent className="text-center py-8">
-            <p className="text-gray-500">No submissions yet</p>
+            <p className="text-gray-500">{t("no_submissions")}</p>
           </CardContent>
         </Card>
       ) : (
@@ -225,11 +227,11 @@ export const AssignmentSubmissionViewer = ({
                 <div className="flex items-center gap-4 text-sm text-gray-600">
                   <div className="flex items-center gap-1">
                     <Calendar className="h-4 w-4" />
-                    Submitted: {format(new Date(submission.submittedAt), 'PPp')}
+                    {t("submitted_at", { date: format(new Date(submission.submittedAt), 'PPp') })}
                   </div>
                   {submission.isLate && (
                     <Badge variant="destructive" className="text-xs">
-                      Late by {submission.daysLate} day{submission.daysLate > 1 ? 's' : ''}
+                      {t("late_by_days", { days: submission.daysLate })}
                     </Badge>
                   )}
                 </div>
@@ -237,15 +239,17 @@ export const AssignmentSubmissionViewer = ({
                 {submission.status === "graded" && (
                   <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-medium text-green-800">Grade: {submission.score}%</span>
+                      <span className="font-medium text-green-800">{t("grade_value", { score: submission.score ?? 0 })}</span>
                       <span className="text-sm text-green-600">
-                        Graded by {submission.grader?.name} on {' '}
-                        {submission.gradedAt && format(new Date(submission.gradedAt), 'PPp')}
+                        {t("graded_by_on", {
+                          name: submission.grader?.name ?? "",
+                          date: submission.gradedAt ? format(new Date(submission.gradedAt), 'PPp') : ""
+                        })}
                       </span>
                     </div>
                     {submission.feedback && (
                       <div>
-                        <p className="text-sm font-medium text-green-800">Feedback:</p>
+                        <p className="text-sm font-medium text-green-800">{t("feedback_label")}</p>
                         <p className="text-sm text-green-700">{submission.feedback}</p>
                       </div>
                     )}
@@ -261,14 +265,17 @@ export const AssignmentSubmissionViewer = ({
                         onClick={() => setSelectedSubmission(submission)}
                       >
                         <Eye className="h-4 w-4 mr-2" />
-                        View Submission
+                        {t("view_submission_btn")}
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
                       <DialogHeader>
-                        <DialogTitle>{assignmentTitle} - Submission Details</DialogTitle>
+                        <DialogTitle>{t("submission_details_title", { title: assignmentTitle })}</DialogTitle>
                         <DialogDescription>
-                          Submitted by {submission.student.name} on {format(new Date(submission.submittedAt), 'PPp')}
+                          {t("submitted_by_on", {
+                            name: submission.student.name,
+                            date: format(new Date(submission.submittedAt), 'PPp')
+                          })}
                         </DialogDescription>
                       </DialogHeader>
                       <div className="space-y-4">
@@ -276,10 +283,10 @@ export const AssignmentSubmissionViewer = ({
 
                         {submission.status !== "graded" && (
                           <div className="border-t pt-4 space-y-4">
-                            <h4 className="font-medium">Grade Submission</h4>
+                            <h4 className="font-medium">{t("grade_submission")}</h4>
                             <div className="grid grid-cols-2 gap-4">
                               <div>
-                                <Label htmlFor="score">Score (0-100)</Label>
+                                <Label htmlFor="score">{t("score_0_100")}</Label>
                                 <Input
                                   id="score"
                                   type="number"
@@ -291,12 +298,12 @@ export const AssignmentSubmissionViewer = ({
                               </div>
                             </div>
                             <div>
-                              <Label htmlFor="feedback">Feedback (Optional)</Label>
+                              <Label htmlFor="feedback">{t("feedback_optional_label")}</Label>
                               <Textarea
                                 id="feedback"
                                 value={feedback}
                                 onChange={(e) => setFeedback(e.target.value)}
-                                placeholder="Provide feedback to the student..."
+                                placeholder={t("feedback_placeholder")}
                                 className="min-h-[80px]"
                               />
                             </div>
@@ -306,7 +313,7 @@ export const AssignmentSubmissionViewer = ({
                               className="w-full"
                             >
                               <CheckCircle className="h-4 w-4 mr-2" />
-                              {isGrading ? "Grading..." : "Grade Submission"}
+                              {isGrading ? t("grading") : t("grade_submission")}
                             </Button>
                           </div>
                         )}
@@ -324,7 +331,7 @@ export const AssignmentSubmissionViewer = ({
                         setFeedback(submission.feedback || "");
                       }}
                     >
-                      Grade
+                      {t("grade")}
                     </Button>
                   )}
                 </div>

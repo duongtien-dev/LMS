@@ -14,6 +14,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { useTranslations } from "next-intl";
 
 interface Certificate {
   id: string;
@@ -42,33 +43,34 @@ export const EnhancedDashboardStats = ({
   totalHoursLearned,
   currentStreak,
 }: EnhancedDashboardStatsProps) => {
+  const t = useTranslations("dashboard.enhanced_stats");
   const completionRate = totalCourses > 0 ? (completedCourses / totalCourses) * 100 : 0;
 
   const statCards = [
     {
-      title: "Total Courses",
+      title: t("total_courses"),
       value: totalCourses,
       icon: BookOpen,
       color: "text-blue-600 dark:text-blue-400",
       bgColor: "bg-blue-100 dark:bg-blue-900/20",
     },
     {
-      title: "Completed",
+      title: t("completed"),
       value: completedCourses,
       icon: CheckCircle2,
       color: "text-green-600 dark:text-green-400",
       bgColor: "bg-green-100 dark:bg-green-900/20",
     },
     {
-      title: "Learning Hours",
+      title: t("learning_hours"),
       value: `${totalHoursLearned}h`,
       icon: Clock,
       color: "text-purple-600 dark:text-purple-400",
       bgColor: "bg-purple-100 dark:bg-purple-900/20",
     },
     {
-      title: "Current Streak",
-      value: `${currentStreak} days`,
+      title: t("current_streak"),
+      value: t("streak_days", { count: currentStreak }),
       icon: TrendingUp,
       color: "text-orange-600 dark:text-orange-400",
       bgColor: "bg-orange-100 dark:bg-orange-900/20",
@@ -79,8 +81,8 @@ export const EnhancedDashboardStats = ({
     <div className="space-y-6">
       {/* Welcome Header */}
       <div className="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-700 dark:to-purple-700 rounded-lg p-6 text-white shadow-xl">
-        <h1 className="text-3xl font-bold mb-2">Welcome back, {userName}! 👋</h1>
-        <p className="text-blue-100">Continue your learning journey today</p>
+        <h1 className="text-3xl font-bold mb-2">{t("welcome", { name: userName })}</h1>
+        <p className="text-blue-100">{t("continue_journey")}</p>
       </div>
 
       {/* Stats Grid */}
@@ -110,24 +112,24 @@ export const EnhancedDashboardStats = ({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="h-5 w-5 text-blue-600" />
-            Learning Progress
+            {t("learning_progress")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
             <div className="flex justify-between mb-2">
-              <span className="text-sm font-medium">Overall Completion</span>
+              <span className="text-sm font-medium">{t("overall_completion")}</span>
               <span className="text-sm text-muted-foreground">{completionRate.toFixed(1)}%</span>
             </div>
             <Progress value={completionRate} className="h-3" />
           </div>
           <div className="grid grid-cols-2 gap-4 pt-2">
             <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
-              <p className="text-sm text-muted-foreground">In Progress</p>
+              <p className="text-sm text-muted-foreground">{t("in_progress")}</p>
               <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{inProgressCourses}</p>
             </div>
             <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
-              <p className="text-sm text-muted-foreground">Certificates</p>
+              <p className="text-sm text-muted-foreground">{t("certificates")}</p>
               <p className="text-2xl font-bold text-green-600 dark:text-green-400">{certificates.length}</p>
             </div>
           </div>
@@ -140,7 +142,7 @@ export const EnhancedDashboardStats = ({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Award className="h-5 w-5 text-yellow-600" />
-              My Certificates
+              {t("my_certificates")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -162,11 +164,11 @@ export const EnhancedDashboardStats = ({
                           {new Date(cert.completedDate).toLocaleDateString()}
                         </span>
                         <Badge variant="secondary" className="text-xs">
-                          Completed
+                          {t("completed")}
                         </Badge>
                       </div>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Instructor: {cert.instructor}
+                        {t("instructor", { name: cert.instructor })}
                       </p>
                     </div>
                   </div>
@@ -181,7 +183,7 @@ export const EnhancedDashboardStats = ({
                     }}
                   >
                     <Download className="h-4 w-4" />
-                    Download
+                    {t("download")}
                   </Button>
                 </div>
               ))}
@@ -197,9 +199,9 @@ export const EnhancedDashboardStats = ({
             <div className="bg-gray-100 dark:bg-gray-700 p-6 rounded-full mb-4">
               <Award className="h-12 w-12 text-gray-400" />
             </div>
-            <h3 className="text-lg font-semibold mb-2">No Certificates Yet</h3>
+            <h3 className="text-lg font-semibold mb-2">{t("no_certificates_title")}</h3>
             <p className="text-muted-foreground text-center max-w-sm">
-              Complete your courses to earn certificates and showcase your achievements!
+              {t("no_certificates_desc")}
             </p>
           </CardContent>
         </Card>

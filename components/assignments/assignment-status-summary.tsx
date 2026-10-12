@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Progress } from "@/components/ui/progress";
 import { CheckCircle, Clock, XCircle, AlertTriangle } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface AssignmentStatusSummaryProps {
   assignments: {
@@ -18,6 +19,7 @@ interface AssignmentStatusSummaryProps {
 }
 
 export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummaryProps) => {
+  const t = useTranslations("course.assignments_status");
   const totalAssignments = assignments.length;
   const pendingCount = assignments.filter(a => a.verificationStatus === "PENDING").length;
   const verifiedCount = assignments.filter(a => a.verificationStatus === "VERIFIED").length;
@@ -41,13 +43,13 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "VERIFIED":
-        return <Badge variant="default" className="bg-green-100 text-green-800">Verified</Badge>;
+        return <Badge variant="default" className="bg-green-100 text-green-800">{t("verified")}</Badge>;
       case "PENDING":
-        return <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">Pending</Badge>;
+        return <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">{t("pending")}</Badge>;
       case "REJECTED":
-        return <Badge variant="destructive" className="bg-red-100 text-red-800">Rejected</Badge>;
+        return <Badge variant="destructive" className="bg-red-100 text-red-800">{t("rejected")}</Badge>;
       default:
-        return <Badge variant="outline">Unknown</Badge>;
+        return <Badge variant="outline">{t("unknown")}</Badge>;
     }
   };
 
@@ -60,7 +62,7 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
             <CheckCircle className="h-8 w-8 text-green-500 mr-3" />
             <div>
               <p className="text-2xl font-bold">{verifiedCount}</p>
-              <p className="text-sm text-muted-foreground">Verified</p>
+              <p className="text-sm text-muted-foreground">{t("verified")}</p>
             </div>
           </CardContent>
         </Card>
@@ -70,7 +72,7 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
             <Clock className="h-8 w-8 text-yellow-500 mr-3" />
             <div>
               <p className="text-2xl font-bold">{pendingCount}</p>
-              <p className="text-sm text-muted-foreground">Pending</p>
+              <p className="text-sm text-muted-foreground">{t("pending")}</p>
             </div>
           </CardContent>
         </Card>
@@ -80,7 +82,7 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
             <XCircle className="h-8 w-8 text-red-500 mr-3" />
             <div>
               <p className="text-2xl font-bold">{rejectedCount}</p>
-              <p className="text-sm text-muted-foreground">Rejected</p>
+              <p className="text-sm text-muted-foreground">{t("rejected")}</p>
             </div>
           </CardContent>
         </Card>
@@ -90,7 +92,7 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
             <AlertTriangle className="h-8 w-8 text-blue-500 mr-3" />
             <div>
               <p className="text-2xl font-bold">{totalAssignments}</p>
-              <p className="text-sm text-muted-foreground">Total</p>
+              <p className="text-sm text-muted-foreground">{t("total")}</p>
             </div>
           </CardContent>
         </Card>
@@ -99,17 +101,17 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
       {/* Progress Bar */}
       <Card>
         <CardHeader>
-          <CardTitle>Verification Progress</CardTitle>
+          <CardTitle>{t("verification_progress")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
-              <span>Assignments Verified</span>
+              <span>{t("assignments_verified")}</span>
               <span>{Math.round(verificationProgress)}%</span>
             </div>
             <Progress value={verificationProgress} className="w-full" />
             <p className="text-xs text-muted-foreground">
-              {verifiedCount} of {totalAssignments} assignments have been verified
+              {t("verified_of_total", { verified: verifiedCount, total: totalAssignments })}
             </p>
           </div>
         </CardContent>
@@ -120,8 +122,7 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
         <Alert>
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
-            You have {pendingCount} assignment{pendingCount > 1 ? 's' : ''} pending verification. 
-            Students cannot see unverified assignments.
+            {t("pending_alert", { count: pendingCount })}
           </AlertDescription>
         </Alert>
       )}
@@ -130,8 +131,7 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
         <Alert variant="destructive">
           <XCircle className="h-4 w-4" />
           <AlertDescription>
-            {rejectedCount} assignment{rejectedCount > 1 ? 's have' : ' has'} been rejected. 
-            Please review and resubmit for verification.
+            {t("rejected_alert", { count: rejectedCount })}
           </AlertDescription>
         </Alert>
       )}
@@ -139,12 +139,12 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
       {/* Assignment List */}
       <Card>
         <CardHeader>
-          <CardTitle>Assignment Status Details</CardTitle>
+          <CardTitle>{t("status_details")}</CardTitle>
         </CardHeader>
         <CardContent>
           {assignments.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              No assignments found for this course.
+              {t("no_assignments")}
             </p>
           ) : (
             <div className="space-y-3">
@@ -158,18 +158,18 @@ export const AssignmentStatusSummary = ({ assignments }: AssignmentStatusSummary
                     <div>
                       <p className="font-medium">{assignment.title}</p>
                       <p className="text-sm text-muted-foreground">
-                        Chapter: {assignment.chapterTitle}
+                        {t("chapter", { title: assignment.chapterTitle })}
                       </p>
                       {assignment.dueDate && (
                         <p className="text-xs text-muted-foreground">
-                          Due: {assignment.dueDate.toLocaleDateString()}
+                          {t("due", { date: assignment.dueDate.toLocaleDateString() })}
                         </p>
                       )}
                     </div>
                   </div>
                   <div className="flex items-center space-x-3">
                     <span className="text-sm text-muted-foreground">
-                      {assignment.submissions} submissions
+                      {t("submissions_count", { count: assignment.submissions })}
                     </span>
                     {getStatusBadge(assignment.verificationStatus)}
                   </div>

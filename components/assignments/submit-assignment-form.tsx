@@ -15,6 +15,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { FileUp, Link as LinkIcon, Type, AlertCircle, Clock, CheckCircle2, Download, FileText } from "lucide-react";
 import { UploadDropzone } from "@/lib/uploadthing";
 import { Badge } from "@/components/ui/badge";
+import { useTranslations } from "next-intl";
 
 interface Assignment {
   id: string;
@@ -67,6 +68,7 @@ export function SubmitAssignmentForm({
   existingSubmission,
   canSubmit: canSubmitProp,
 }: SubmitAssignmentFormProps) {
+  const t = useTranslations("course.submit_assignment");
   const router = useRouter();
   const [submissionType, setSubmissionType] = useState<"file" | "link" | "text">(
     existingSubmission?.submissionType as "file" | "link" | "text" || "file"
@@ -87,21 +89,21 @@ export function SubmitAssignmentForm({
     e.preventDefault();
 
     if (!canSubmit) {
-      toast.error("This assignment no longer accepts submissions");
+      toast.error(t("no_longer_accepts"));
       return;
     }
 
     // Validate submission content
     if (submissionType === "file" && !fileUrl) {
-      toast.error("Please upload a file");
+      toast.error(t("no_submissions_please"));
       return;
     }
     if (submissionType === "link" && !linkUrl) {
-      toast.error("Please enter a URL");
+      toast.error(t("enter_url_please"));
       return;
     }
     if (submissionType === "text" && !textContent.trim()) {
-      toast.error("Please enter your answer");
+      toast.error(t("enter_answer_please"));
       return;
     }
 
@@ -122,12 +124,12 @@ export function SubmitAssignmentForm({
 
       toast.success(
         existingSubmission
-          ? "Submission updated successfully!"
-          : "Assignment submitted successfully!"
+          ? t("submission_updated")
+          : t("submitted_success")
       );
       router.refresh();
     } catch (error) {
-      toast.error("Failed to submit assignment");
+      toast.error(t("submit_failed"));
       console.error(error);
     } finally {
       setIsSubmitting(false);
@@ -140,12 +142,12 @@ export function SubmitAssignmentForm({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CheckCircle2 className="h-5 w-5 text-green-500" />
-            Graded
+            {t("graded")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <Label>Score</Label>
+            <Label>{t("score")}</Label>
             <div className="text-3xl font-bold">
               {existingSubmission.score} / {assignment.maxScore}
             </div>
@@ -156,7 +158,7 @@ export function SubmitAssignmentForm({
 
           {existingSubmission.feedback && (
             <div>
-              <Label>Feedback</Label>
+              <Label>{t("feedback")}</Label>
               <div className="p-4 bg-muted rounded-lg mt-2">
                 {existingSubmission.feedback}
               </div>
@@ -164,20 +166,20 @@ export function SubmitAssignmentForm({
           )}
 
           <div>
-            <Label>Submitted At</Label>
+            <Label>{t("submitted_at")}</Label>
             <p className="text-sm">
               {format(new Date(existingSubmission.submittedAt), "PPpp")}
             </p>
             {existingSubmission.isLate && (
               <Badge variant="destructive" className="mt-2">
-                Late by {existingSubmission.daysLate} day(s)
+                {t("late_by_days", { days: existingSubmission.daysLate })}
               </Badge>
             )}
           </div>
 
           {existingSubmission.submissionType === "file" && existingSubmission.fileUrl && (
             <div>
-              <Label>Submitted File</Label>
+              <Label>{t("submitted_file")}</Label>
               <div className="flex items-center gap-2 mt-2 p-3 bg-muted rounded-lg">
                 <FileText className="h-5 w-5 text-primary" />
                 <a
@@ -196,7 +198,7 @@ export function SubmitAssignmentForm({
 
           {existingSubmission.submissionType === "link" && existingSubmission.linkUrl && (
             <div>
-              <Label>Submitted Link</Label>
+              <Label>{t("submitted_link")}</Label>
               <a
                 href={existingSubmission.linkUrl}
                 target="_blank"
@@ -210,7 +212,7 @@ export function SubmitAssignmentForm({
 
           {existingSubmission.submissionType === "text" && existingSubmission.textContent && (
             <div>
-              <Label>Your Answer</Label>
+              <Label>{t("your_answer")}</Label>
               <div className="p-4 bg-muted rounded-lg mt-2 whitespace-pre-wrap">
                 {existingSubmission.textContent}
               </div>
@@ -224,19 +226,19 @@ export function SubmitAssignmentForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Submit Assignment</CardTitle>
+        <CardTitle>{t("submit_assignment")}</CardTitle>
         {isOverdue && assignment.allowLateSubmission && (
           <div className="flex items-center gap-2 text-yellow-600">
             <AlertCircle className="h-4 w-4" />
             <p className="text-sm">
-              This assignment is overdue. Late penalty: {assignment.latePenalty}% per day
+              {t("overdue_penalty", { penalty: assignment.latePenalty })}
             </p>
           </div>
         )}
         {!canSubmit && (
           <div className="flex items-center gap-2 text-destructive">
             <AlertCircle className="h-4 w-4" />
-            <p className="text-sm">Submissions are no longer accepted</p>
+            <p className="text-sm">{t("no_longer_accepted")}</p>
           </div>
         )}
       </CardHeader>
@@ -249,10 +251,10 @@ export function SubmitAssignmentForm({
                 <FileText className="h-8 w-8 text-blue-600" />
                 <div>
                   <p className="font-medium text-blue-900 dark:text-blue-100">
-                    Assignment Questions
+                    {t("assignment_questions")}
                   </p>
                   <p className="text-sm text-blue-700 dark:text-blue-300">
-                    {assignment.questionPdfName || 'Download PDF'}
+                    {assignment.questionPdfName || t("download_pdf")}
                   </p>
                 </div>
               </div>
@@ -264,7 +266,7 @@ export function SubmitAssignmentForm({
               >
                 <Button variant="outline" size="sm" className="gap-2">
                   <Download className="h-4 w-4" />
-                  Download PDF
+                  {t("download_pdf")}
                 </Button>
               </a>
             </div>
@@ -274,7 +276,7 @@ export function SubmitAssignmentForm({
         <form onSubmit={onSubmit} className="space-y-6">
           {/* Submission Type Selection */}
           <div className="space-y-2">
-            <Label>Submission Type</Label>
+            <Label>{t("submission_type")}</Label>
             <RadioGroup
               value={submissionType}
               onValueChange={(value) => setSubmissionType(value as "file" | "link" | "text")}
@@ -285,7 +287,7 @@ export function SubmitAssignmentForm({
                   <RadioGroupItem value="file" id="file" />
                   <Label htmlFor="file" className="flex items-center gap-2 cursor-pointer">
                     <FileUp className="h-4 w-4" />
-                    Upload File
+                    {t("upload_file")}
                   </Label>
                 </div>
               )}
@@ -294,7 +296,7 @@ export function SubmitAssignmentForm({
                   <RadioGroupItem value="link" id="link" />
                   <Label htmlFor="link" className="flex items-center gap-2 cursor-pointer">
                     <LinkIcon className="h-4 w-4" />
-                    Submit Link
+                    {t("submit_link")}
                   </Label>
                 </div>
               )}
@@ -303,7 +305,7 @@ export function SubmitAssignmentForm({
                   <RadioGroupItem value="text" id="text" />
                   <Label htmlFor="text" className="flex items-center gap-2 cursor-pointer">
                     <Type className="h-4 w-4" />
-                    Type Answer
+                    {t("type_answer")}
                   </Label>
                 </div>
               )}
@@ -313,7 +315,7 @@ export function SubmitAssignmentForm({
           {/* File Upload */}
           {submissionType === "file" && (
             <div className="space-y-2">
-              <Label>Upload File (PDF or ZIP)</Label>
+              <Label>{t("upload_file_hint")}</Label>
               {fileUrl ? (
                 <div className="space-y-2">
                   <div className="p-4 border rounded-lg bg-muted flex items-center justify-between">
@@ -336,7 +338,7 @@ export function SubmitAssignmentForm({
                         setFileSize(0);
                       }}
                     >
-                      Change File
+                      {t("change_file")}
                     </Button>
                   </div>
                 </div>
@@ -349,18 +351,21 @@ export function SubmitAssignmentForm({
                       setFileUrl(file.ufsUrl || file.url);
                       setFileName(file.name);
                       setFileSize(file.size);
-                      toast.success("File uploaded!");
+                      toast.success(t("file_uploaded"));
                     }
                   }}
                   onUploadError={(error: Error) => {
-                    toast.error(`Upload failed: ${error.message}`);
+                    toast.error(t("upload_failed", { message: error.message }));
                   }}
                   onBeforeUploadBegin={(files) => {
                     // Validate file size and type before upload
                     const validFiles = files.filter(file => {
                       // Check file size
                       if (file.size > assignment.maxFileSize * 1024 * 1024) {
-                        toast.error(`File size exceeds ${assignment.maxFileSize}MB limit. Your file is ${(file.size / 1024 / 1024).toFixed(1)}MB`);
+                        toast.error(t("file_size_exceeds", {
+                          size: assignment.maxFileSize,
+                          actual: (file.size / 1024 / 1024).toFixed(1)
+                        }));
                         return false;
                       }
 
@@ -374,7 +379,7 @@ export function SubmitAssignmentForm({
                       );
                       
                       if (!isAllowed) {
-                        toast.error(`File type not allowed. Allowed types: ${assignment.allowedFileTypes.join(', ')}`);
+                        toast.error(t("file_type_not_allowed", { types: assignment.allowedFileTypes.join(', ') }));
                         return false;
                       }
 
@@ -386,7 +391,7 @@ export function SubmitAssignmentForm({
                 />
               )}
               <p className="text-xs text-muted-foreground">
-                📄 Upload your assignment as PDF or ZIP file (Max: {assignment.maxFileSize}MB)
+                {t("upload_hint", { size: assignment.maxFileSize })}
               </p>
             </div>
           )}
@@ -394,17 +399,17 @@ export function SubmitAssignmentForm({
           {/* Link Submission */}
           {submissionType === "link" && (
             <div className="space-y-2">
-              <Label htmlFor="linkUrl">Link URL</Label>
+              <Label htmlFor="linkUrl">{t("link_url")}</Label>
               <Input
                 id="linkUrl"
                 type="url"
-                placeholder="https://github.com/yourusername/project"
+                placeholder={t("link_url_placeholder")}
                 value={linkUrl}
                 onChange={(e) => setLinkUrl(e.target.value)}
                 disabled={!canSubmit || isSubmitting}
               />
               <p className="text-xs text-muted-foreground">
-                Enter the URL to your work (GitHub, Google Drive, etc.)
+                {t("link_hint")}
               </p>
             </div>
           )}
@@ -412,10 +417,10 @@ export function SubmitAssignmentForm({
           {/* Text Submission */}
           {submissionType === "text" && (
             <div className="space-y-2">
-              <Label htmlFor="textContent">Your Answer</Label>
+              <Label htmlFor="textContent">{t("your_answer")}</Label>
               <Textarea
                 id="textContent"
-                placeholder="Type your answer here..."
+                placeholder={t("answer_placeholder")}
                 value={textContent}
                 onChange={(e) => setTextContent(e.target.value)}
                 disabled={!canSubmit || isSubmitting}
@@ -427,10 +432,10 @@ export function SubmitAssignmentForm({
           <div className="flex gap-4">
             <Button type="submit" disabled={!canSubmit || isSubmitting}>
               {isSubmitting
-                ? "Submitting..."
+                ? t("submitting")
                 : existingSubmission
-                ? "Update Submission"
-                : "Submit Assignment"}
+                ? t("update_submission")
+                : t("submit_assignment")}
             </Button>
             {existingSubmission && (
               <Button
@@ -438,7 +443,7 @@ export function SubmitAssignmentForm({
                 variant="outline"
                 onClick={() => router.back()}
               >
-                Cancel
+                {t("cancel")}
               </Button>
             )}
           </div>

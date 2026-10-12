@@ -18,5 +18,11 @@
   "english": "English",
   "profile": "Profile",
   "settings": "Settings",
-  "dismiss_announcement": "Dismiss announcement"
+  "dismiss_announcement": "Dismiss announcement",
+  "confirm_modal": {
+    "title": "Are you sure?",
+    "description": "This action cannot be undone.",
+    "cancel": "Cancel",
+    "continue": "Continue"
+  }
 }

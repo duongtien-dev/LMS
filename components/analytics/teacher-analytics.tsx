@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useTranslations } from "next-intl";
 
 interface CourseBreakdown {
   courseId: string;
@@ -40,6 +41,7 @@ interface AnalyticsData {
 }
 
 export const TeacherAnalytics = () => {
+  const t = useTranslations("teacher.analytics");
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -59,25 +61,25 @@ export const TeacherAnalytics = () => {
   };
 
   if (isLoading) {
-    return <div className="p-6">Loading analytics...</div>;
+    return <div className="p-6">{t("loading")}</div>;
   }
 
   if (!data) {
-    return <div className="p-6">No data available</div>;
+    return <div className="p-6">{t("no_data")}</div>;
   }
 
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h2 className="text-3xl font-bold">Analytics & Earnings</h2>
-        <p className="text-gray-600">Track your course performance and revenue</p>
+        <h2 className="text-3xl font-bold">{t("title")}</h2>
+        <p className="text-gray-600">{t("subtitle")}</p>
       </div>
 
       {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Earnings</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("total_earnings")}</CardTitle>
             <IndianRupee className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -85,27 +87,27 @@ export const TeacherAnalytics = () => {
               {formatPrice(data.totalEarnings)}
             </div>
             <p className="text-xs text-muted-foreground">
-              From all courses
+              {t("from_all_courses")}
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Sales</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("total_sales")}</CardTitle>
             <ShoppingCart className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{data.totalSales}</div>
             <p className="text-xs text-muted-foreground">
-              Course enrollments
+              {t("course_enrollments")}
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Courses</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("active_courses")}</CardTitle>
             <BookOpen className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -113,14 +115,14 @@ export const TeacherAnalytics = () => {
               {data.courseBreakdown.length}
             </div>
             <p className="text-xs text-muted-foreground">
-              Published courses
+              {t("published_courses")}
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Average Price</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("average_price")}</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -130,7 +132,7 @@ export const TeacherAnalytics = () => {
               )}
             </div>
             <p className="text-xs text-muted-foreground">
-              Per enrollment
+              {t("per_enrollment")}
             </p>
           </CardContent>
         </Card>
@@ -139,19 +141,19 @@ export const TeacherAnalytics = () => {
       {/* Course Breakdown */}
       <Card>
         <CardHeader>
-          <CardTitle>Course Performance</CardTitle>
+          <CardTitle>{t("course_performance")}</CardTitle>
           <CardDescription>
-            Earnings and sales breakdown by course
+            {t("breakdown_desc")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Course Title</TableHead>
-                <TableHead>Price</TableHead>
-                <TableHead>Sales</TableHead>
-                <TableHead>Earnings</TableHead>
+                <TableHead>{t("col_course_title")}</TableHead>
+                <TableHead>{t("col_price")}</TableHead>
+                <TableHead>{t("col_sales")}</TableHead>
+                <TableHead>{t("col_earnings")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -162,7 +164,7 @@ export const TeacherAnalytics = () => {
                   </TableCell>
                   <TableCell>
                     {course.isFree ? (
-                      <span className="text-green-600 font-semibold">Free</span>
+                      <span className="text-green-600 font-semibold">{t("free")}</span>
                     ) : (
                       formatPrice(course.price)
                     )}
@@ -181,18 +183,18 @@ export const TeacherAnalytics = () => {
       {/* Recent Purchases */}
       <Card>
         <CardHeader>
-          <CardTitle>Recent Sales</CardTitle>
+          <CardTitle>{t("recent_sales")}</CardTitle>
           <CardDescription>
-            Latest course enrollments
+            {t("recent_sales_desc")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Course</TableHead>
-                <TableHead>Amount</TableHead>
-                <TableHead>Date</TableHead>
+                <TableHead>{t("col_course")}</TableHead>
+                <TableHead>{t("col_amount")}</TableHead>
+                <TableHead>{t("col_date")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
