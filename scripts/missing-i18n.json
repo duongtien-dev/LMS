@@ -4,48 +4,16 @@
     "sample": ">\r         <"
   },
   {
-    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-playlist.tsx",
-    "sample": ">\r       <"
-  },
-  {
-    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-video-player.tsx",
-    "sample": "toast.success(\"Progress updated\""
-  },
-  {
-    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\course-enroll-button.tsx",
-    "sample": "toast.success(\"Successfully enrolled in the course!\""
-  },
-  {
-    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\interactive-video-wrapper.tsx",
-    "sample": "toast.success(\"Congratulations! You'"
-  },
-  {
     "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\skeleton-loader-attachments.tsx",
     "sample": ">\r         <"
-  },
-  {
-    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\video-player.tsx",
-    "sample": ">(streamUrl);\r   const router = useRouter();\r   const confetti = useConfettiStore();\r   const playerRef = useRef<"
   },
   {
     "file": "app\\(courses)\\courses\\[courseId]\\layout.tsx",
     "sample": ">\r       <"
   },
   {
-    "file": "app\\(courses)\\courses\\[courseId]\\live\\[liveSessionId]\\_components\\student-live-viewer-wrapper.tsx",
-    "sample": "> (\r       <"
-  },
-  {
     "file": "app\\(courses)\\courses\\[courseId]\\overview\\loading.tsx",
     "sample": ">\r         <"
-  },
-  {
-    "file": "app\\(courses)\\courses\\[courseId]\\_components\\collapsible-chapter-item.tsx",
-    "sample": "> 0 ? Math.round((completedItems / totalItems) * 100) : 0;\r \r   return (\r     <"
-  },
-  {
-    "file": "app\\(courses)\\courses\\[courseId]\\_components\\course-hierarchy.tsx",
-    "sample": ">;\r     quizzes: Array<"
   },
   {
     "file": "app\\(courses)\\courses\\[courseId]\\_components\\course-mobile-sidebar.tsx",
@@ -54,14 +22,6 @@
   {
     "file": "app\\(courses)\\courses\\[courseId]\\_components\\course-navbar.tsx",
     "sample": ">\r       <"
-  },
-  {
-    "file": "app\\(courses)\\courses\\[courseId]\\_components\\enhanced-course-sidebar.tsx",
-    "sample": "> 0 ? (completedItems / totalItems) * 100 : 0;\r \r   return (\r     <"
-  },
-  {
-    "file": "app\\(courses)\\courses\\[courseId]\\_components\\enhanced-sidebar-item.tsx",
-    "sample": ">;\r   assignments: Array<"
   },
   {
     "file": "app\\(dashboard)\\(routes)\\(root)\\browse\\page.tsx",
@@ -112,15 +72,7 @@
     "sample": ">\r             <"
   },
   {
-    "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\_components\\overview-chart.tsx",
-    "sample": "\"Enrollments\""
-  },
-  {
     "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\_components\\skeleton-loader.tsx",
-    "sample": ">\r       <"
-  },
-  {
-    "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\_components\\topbar.tsx",
     "sample": ">\r       <"
   },
   {
@@ -133,18 +85,6 @@
   },
   {
     "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\page.tsx",
-    "sample": ">\r       <"
-  },
-  {
-    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\_components\\analytics-charts.tsx",
-    "sample": ">\r       <"
-  },
-  {
-    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\_components\\device-stats.tsx",
-    "sample": "\"Desktop\""
-  },
-  {
-    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\_components\\engagement-metrics.tsx",
     "sample": ">\r       <"
   },
   {
@@ -420,14 +360,6 @@
     "sample": ">(\"30d\");\r   const [activeMetric, setActiveMetric] = useState<"
   },
   {
-    "file": "app\\admin\\courses\\page.tsx",
-    "sample": ">\r       <"
-  },
-  {
-    "file": "app\\admin\\courses\\_components\\admin-course-actions.tsx",
-    "sample": "toast.success(\"Course unpublished and teacher notified\""
-  },
-  {
     "file": "app\\admin\\layout.tsx",
     "sample": ">\r       <"
   },
@@ -436,44 +368,8 @@
     "sample": "\"Unknown\""
   },
   {
-    "file": "app\\admin\\settings\\page.tsx",
-    "sample": ">();\r   const [success, setSuccess] = useState<"
-  },
-  {
-    "file": "app\\admin\\users\\page.tsx",
-    "sample": ">\r       <"
-  },
-  {
-    "file": "app\\admin\\users\\_components\\admin-user-actions.tsx",
-    "sample": "toast.success(\"Message sent\""
-  },
-  {
-    "file": "app\\admin\\_components\\admin-dashboard-charts.tsx",
-    "sample": ">(\"all\");\r   const [studentsFilter, setStudentsFilter] = useState<"
-  },
-  {
-    "file": "app\\admin\\_components\\admin-global-announcement-form.tsx",
-    "sample": "\"Failed to load latest global announcement\""
-  },
-  {
-    "file": "app\\admin\\_components\\admin-sidebar.tsx",
-    "sample": "\"Overview\""
-  },
-  {
     "file": "app\\api\\uploadthing\\core.ts",
     "sample": "\"Unauthorized - Please log in\""
-  },
-  {
-    "file": "app\\error.tsx",
-    "sample": ">\r       <"
-  },
-  {
-    "file": "app\\not-found.tsx",
-    "sample": ">\r       <"
-  },
-  {
-    "file": "app\\page.tsx",
-    "sample": ">\r         <"
   },
   {
     "file": "app\\runtime-config.ts",
@@ -568,10 +464,6 @@
     "sample": "> \r         <"
   },
   {
-    "file": "components\\Navbar.tsx",
-    "sample": ">\r         <"
-  },
-  {
     "file": "components\\notes\\note-editor.tsx",
     "sample": "> Promise<"
   },
@@ -602,10 +494,6 @@
   {
     "file": "components\\skeleton-loader.tsx",
     "sample": ">\r         <"
-  },
-  {
-    "file": "components\\theme-toggle.tsx",
-    "sample": ">\r       <"
   },
   {
     "file": "components\\ui\\alert-dialog.tsx",

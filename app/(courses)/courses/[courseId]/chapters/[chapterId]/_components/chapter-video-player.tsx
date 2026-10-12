@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { useCallback, useEffect, useRef } from "react";
 import { VideoPlayerWithNotes } from "@/components/video/video-player-with-notes";
 import { useParams, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 interface ChapterVideoPlayerProps {
   url: string;
@@ -19,6 +20,7 @@ export const ChapterVideoPlayer = ({
   completeOnEnd,
   onChapterComplete,
 }: ChapterVideoPlayerProps) => {
+  const t = useTranslations("course.video_player");
   const params = useParams() as { courseId: string; chapterId: string };
   const router = useRouter();
   const hasAutoCompletedRef = useRef(false);
@@ -40,7 +42,7 @@ export const ChapterVideoPlayer = ({
         onChapterComplete();
       }
 
-      toast.success("Progress updated");
+      toast.success(t("progress_updated"));
       router.refresh();
     } catch (error: any) {
       if (axios.isAxiosError(error)) {
@@ -48,10 +50,10 @@ export const ChapterVideoPlayer = ({
         const message =
           typeof data === "string"
             ? data
-            : data?.message || "Something went wrong";
+            : data?.message || t("something_went_wrong");
         toast.error(message);
       } else {
-        toast.error("Something went wrong");
+        toast.error(t("something_went_wrong"));
       }
     }
   }, [

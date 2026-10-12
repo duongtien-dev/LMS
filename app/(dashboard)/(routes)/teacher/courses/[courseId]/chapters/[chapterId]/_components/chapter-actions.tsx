@@ -5,6 +5,7 @@ import { Trash } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { ConfirmModal } from "@/components/modals/confirm-modal";
@@ -22,6 +23,7 @@ export const ChapterActions = ({
   chapterId,
   isPublished
 }: ChapterActionsProps) => {
+  const t = useTranslations("teacher.chapter_forms");
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -31,15 +33,15 @@ export const ChapterActions = ({
 
       if (isPublished) {
         await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/unpublish`);
-        toast.success("Chapter unpublished");
+        toast.success(t("unpublished"));
       } else {
         await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/publish`);
-        toast.success("Chapter published");
+        toast.success(t("published"));
       }
 
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }
@@ -51,12 +53,12 @@ export const ChapterActions = ({
 
       await axios.delete(`/api/courses/${courseId}/chapters/${chapterId}`);
 
-      toast.success("Chapter deleted");
+      toast.success(t("deleted"));
       router.refresh();
       router.push(`/teacher/courses/${courseId}`);
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }
@@ -70,7 +72,7 @@ export const ChapterActions = ({
         variant="outline"
         size="sm"
       >
-        {isPublished ? "Unpublish" : "Publish"}
+        {isPublished ? t("unpublish") : t("publish")}
       </Button>
       <ConfirmModal onConfirm={onDelete}>
         <Button size="sm" disabled={isLoading}>

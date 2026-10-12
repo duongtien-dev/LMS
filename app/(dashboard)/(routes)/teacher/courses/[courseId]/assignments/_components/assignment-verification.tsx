@@ -17,6 +17,7 @@ import {
 import { toast } from "react-hot-toast";
 import axios from "axios";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { AssignmentSubmissionViewer } from "@/components/assignments/assignment-submission-viewer";
 
 interface Assignment {
@@ -64,6 +65,8 @@ interface AssignmentVerificationProps {
 }
 
 export const AssignmentVerification = ({ assignment }: AssignmentVerificationProps) => {
+  const t = useTranslations("teacher.assignment_verify");
+  const tStatus = useTranslations("teacher.assignment_status");
   const [isLoading, setIsLoading] = useState(false);
   const [notes, setNotes] = useState(assignment.verificationNotes || "");
   const [submissions, setSubmissions] = useState<AssignmentSubmission[]>([]);
@@ -98,13 +101,13 @@ export const AssignmentVerification = ({ assignment }: AssignmentVerificationPro
 
       toast.success(
         status === "verified" 
-          ? "Assignment verified and visible to students" 
-          : "Assignment rejected and hidden from students"
+          ? t("verified_toast") 
+          : t("rejected_toast")
       );
       
       router.refresh();
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }
@@ -115,23 +118,17 @@ export const AssignmentVerification = ({ assignment }: AssignmentVerificationPro
       case "verified":
         return (
           <Badge className="bg-green-100 text-green-800 border-green-200">
-            <CheckCircle className="w-3 h-3 mr-1" />
-            Verified
-          </Badge>
+            <CheckCircle className="w-3 h-3 mr-1" />{tStatus("verified")}</Badge>
         );
       case "rejected":
         return (
           <Badge className="bg-red-100 text-red-800 border-red-200">
-            <XCircle className="w-3 h-3 mr-1" />
-            Rejected
-          </Badge>
+            <XCircle className="w-3 h-3 mr-1" />{tStatus("rejected")}</Badge>
         );
       default:
         return (
           <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200">
-            <Clock className="w-3 h-3 mr-1" />
-            Pending Review
-          </Badge>
+            <Clock className="w-3 h-3 mr-1" />{tStatus("pending_review")}</Badge>
         );
     }
   };
@@ -146,11 +143,11 @@ export const AssignmentVerification = ({ assignment }: AssignmentVerificationPro
         <div className="flex items-center gap-4 text-sm text-muted-foreground">
           <div className="flex items-center gap-1">
             <CalendarDays className="w-4 h-4" />
-            Due: {new Date(assignment.dueDate).toLocaleDateString()}
+            {tStatus("due")}: {new Date(assignment.dueDate).toLocaleDateString()}
           </div>
           <div className="flex items-center gap-1">
             <Eye className="w-4 h-4" />
-            {assignment._count.submissions} submissions
+            {assignment._count.submissions} {tStatus("submissions")}
           </div>
         </div>
       </CardHeader>
@@ -164,20 +161,20 @@ export const AssignmentVerification = ({ assignment }: AssignmentVerificationPro
           <div className="space-y-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
             <div className="flex items-center gap-2">
               <Clock className="w-5 h-5 text-yellow-600" />
-              <h4 className="font-medium text-yellow-800">Assignment Verification Required</h4>
+              <h4 className="font-medium text-yellow-800">{t("required_title")}</h4>
             </div>
             <p className="text-sm text-yellow-700">
-              This assignment is pending your review. Students cannot see it until you verify it.
+              {t("required_desc")}
             </p>
             
             <div className="space-y-2">
               <label className="block text-sm font-medium text-gray-700">
-                Verification Notes (Optional)
+                {t("notes_label")}
               </label>
               <Textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Add any notes about this assignment verification..."
+                placeholder={t("notes_placeholder")}
                 className="min-h-[80px]"
               />
             </div>
@@ -188,17 +185,13 @@ export const AssignmentVerification = ({ assignment }: AssignmentVerificationPro
                 disabled={isLoading}
                 className="bg-green-600 hover:bg-green-700"
               >
-                <CheckCircle className="w-4 h-4 mr-2" />
-                Verify & Publish
-              </Button>
+                <CheckCircle className="w-4 h-4 mr-2" />{t("verify_publish")}</Button>
               <Button
                 onClick={() => handleVerification("rejected")}
                 disabled={isLoading}
                 variant="destructive"
               >
-                <XCircle className="w-4 h-4 mr-2" />
-                Reject
-              </Button>
+                <XCircle className="w-4 h-4 mr-2" />{t("reject")}</Button>
             </div>
           </div>
         )}
@@ -207,14 +200,14 @@ export const AssignmentVerification = ({ assignment }: AssignmentVerificationPro
           <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
             <div className="flex items-center gap-2 mb-2">
               <CheckCircle className="w-5 h-5 text-green-600" />
-              <h4 className="font-medium text-green-800">Assignment Verified</h4>
+              <h4 className="font-medium text-green-800">{t("verified_title")}</h4>
             </div>
             <p className="text-sm text-green-700">
-              Verified on {new Date(assignment.verifiedAt).toLocaleDateString()} - Visible to students
+              {t("verified_desc", { date: new Date(assignment.verifiedAt).toLocaleDateString() })}
             </p>
             {assignment.verificationNotes && (
               <div className="mt-2">
-                <p className="text-xs text-green-600 font-medium">Notes:</p>
+                <p className="text-xs text-green-600 font-medium">{t("notes")}:</p>
                 <p className="text-sm text-green-700">{assignment.verificationNotes}</p>
               </div>
             )}
@@ -225,14 +218,14 @@ export const AssignmentVerification = ({ assignment }: AssignmentVerificationPro
           <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
             <div className="flex items-center gap-2 mb-2">
               <XCircle className="w-5 h-5 text-red-600" />
-              <h4 className="font-medium text-red-800">Assignment Rejected</h4>
+              <h4 className="font-medium text-red-800">{t("rejected_title")}</h4>
             </div>
             <p className="text-sm text-red-700">
-              This assignment has been rejected and is not visible to students.
+              {t("rejected_desc")}
             </p>
             {assignment.verificationNotes && (
               <div className="mt-2">
-                <p className="text-xs text-red-600 font-medium">Rejection Notes:</p>
+                <p className="text-xs text-red-600 font-medium">{t("rejection_notes")}:</p>
                 <p className="text-sm text-red-700">{assignment.verificationNotes}</p>
               </div>
             )}
@@ -243,9 +236,7 @@ export const AssignmentVerification = ({ assignment }: AssignmentVerificationPro
               className="mt-3 bg-green-600 hover:bg-green-700"
               size="sm"
             >
-              <CheckCircle className="w-4 h-4 mr-2" />
-              Re-verify Assignment
-            </Button>
+              <CheckCircle className="w-4 h-4 mr-2" />{t("reverify")}</Button>
           </div>
         )}
 
@@ -254,11 +245,11 @@ export const AssignmentVerification = ({ assignment }: AssignmentVerificationPro
           <div className="mt-6 pt-6 border-t">
             <div className="flex items-center gap-2 mb-4">
               <Users className="w-5 h-5" />
-              <h4 className="font-medium">Student Submissions</h4>
+              <h4 className="font-medium">{t("submissions_title")}</h4>
             </div>
             {loadingSubmissions ? (
               <div className="text-center py-4">
-                <p className="text-gray-500">Loading submissions...</p>
+                <p className="text-gray-500">{t("loading_submissions")}</p>
               </div>
             ) : (
               <AssignmentSubmissionViewer

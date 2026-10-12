@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { TrendingDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface DropOffPoint {
   minute: number;
@@ -14,6 +15,7 @@ interface AnalyticsChartsProps {
 }
 
 export const AnalyticsCharts = ({ dropOffPoints }: AnalyticsChartsProps) => {
+  const t = useTranslations("teacher.analytics_charts");
   // Sort and format drop-off data
   const formattedData = dropOffPoints
     .sort((a, b) => a.minute - b.minute)
@@ -27,10 +29,10 @@ export const AnalyticsCharts = ({ dropOffPoints }: AnalyticsChartsProps) => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <TrendingDown className="h-5 w-5" />
-          Video Drop-off Points
+          {t("dropoff_title")}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Where students stop watching videos
+          {t("dropoff_desc")}
         </p>
       </CardHeader>
       <CardContent>
@@ -42,12 +44,12 @@ export const AnalyticsCharts = ({ dropOffPoints }: AnalyticsChartsProps) => {
               <YAxis />
               <Tooltip />
               <Legend />
-              <Bar dataKey="dropOffs" fill="#ef4444" name="Drop-offs" />
+              <Bar dataKey="dropOffs" fill="#ef4444" name={t("dropoffs")} />
             </BarChart>
           </ResponsiveContainer>
         ) : (
           <div className="flex items-center justify-center h-[300px] text-slate-500">
-            <p>No drop-off data available yet</p>
+            <p>{t("no_dropoff")}</p>
           </div>
         )}
       </CardContent>

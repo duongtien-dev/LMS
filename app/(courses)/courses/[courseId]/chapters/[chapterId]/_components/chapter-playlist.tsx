@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useRouter, usePathname } from "next/navigation";
 import { VideoPlaylist } from "@/components/video/video-playlist";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,6 +28,7 @@ export const ChapterPlaylist = ({
   currentChapterId,
   courseProgress,
 }: ChapterPlaylistProps) => {
+  const t = useTranslations("course.sidebar");
   const router = useRouter();
   const pathname = usePathname();
 
@@ -45,7 +48,7 @@ export const ChapterPlaylist = ({
   return (
     <Card className="shadow-lg">
       <CardHeader className="pb-3">
-        <CardTitle className="text-lg">Course Content</CardTitle>
+        <CardTitle className="text-lg">{t("course_content")}</CardTitle>
       </CardHeader>
       <CardContent>
         <VideoPlaylist

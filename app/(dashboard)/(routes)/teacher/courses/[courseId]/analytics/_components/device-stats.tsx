@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 import { Monitor } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface DeviceStatsProps {
   deviceStats: {
@@ -19,10 +20,11 @@ const COLORS = {
 };
 
 export const DeviceStats = ({ deviceStats }: DeviceStatsProps) => {
+  const t = useTranslations("teacher.analytics_charts");
   const data = [
-    { name: "Desktop", value: deviceStats.desktop },
-    { name: "Mobile", value: deviceStats.mobile },
-    { name: "Tablet", value: deviceStats.tablet },
+    { name: t("desktop"), value: deviceStats.desktop },
+    { name: t("mobile"), value: deviceStats.mobile },
+    { name: t("tablet"), value: deviceStats.tablet },
   ].filter(item => item.value > 0); // Only show devices with usage
 
   const total = data.reduce((sum, item) => sum + item.value, 0);
@@ -32,10 +34,10 @@ export const DeviceStats = ({ deviceStats }: DeviceStatsProps) => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Monitor className="h-5 w-5" />
-          Device Statistics
+          {t("device_title")}
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          How students access your course
+          {t("device_desc")}
         </p>
       </CardHeader>
       <CardContent>
@@ -66,22 +68,22 @@ export const DeviceStats = ({ deviceStats }: DeviceStatsProps) => {
             </ResponsiveContainer>
             <div className="mt-4 grid grid-cols-3 gap-4">
               <div className="text-center">
-                <p className="text-sm text-muted-foreground">Desktop</p>
+                <p className="text-sm text-muted-foreground">{t("desktop")}</p>
                 <p className="text-2xl font-bold">{deviceStats.desktop}</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-muted-foreground">Mobile</p>
+                <p className="text-sm text-muted-foreground">{t("mobile")}</p>
                 <p className="text-2xl font-bold">{deviceStats.mobile}</p>
               </div>
               <div className="text-center">
-                <p className="text-sm text-muted-foreground">Tablet</p>
+                <p className="text-sm text-muted-foreground">{t("tablet")}</p>
                 <p className="text-2xl font-bold">{deviceStats.tablet}</p>
               </div>
             </div>
           </>
         ) : (
           <div className="flex items-center justify-center h-[300px] text-slate-500">
-            <p>No device data available yet</p>
+            <p>{t("no_device")}</p>
           </div>
         )}
       </CardContent>

@@ -2,6 +2,7 @@
 import axios from "axios";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Loader2, Lock } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -48,6 +49,7 @@ export const VideoPlayer = ({
   quizTimelineSeconds,
   quizzes,
 }: VideoPlayerProps) => {
+  const t = useTranslations("course.video_player");
   const [isReady, setIsReady] = useState(false);
   const [showQuizBlocker, setShowQuizBlocker] = useState(false);
   const [showQuizCard, setShowQuizCard] = useState(false);
@@ -102,7 +104,7 @@ export const VideoPlayer = ({
           confetti.onOpen();
         }
 
-        toast.success("Progress updated");
+        toast.success(t("progress_updated"));
         router.refresh();
 
         if (nextChapterId) {
@@ -111,7 +113,7 @@ export const VideoPlayer = ({
       }
     } catch (error) {
       console.error("Failed to update progress:", error);
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     }
   };
 
@@ -199,17 +201,15 @@ export const VideoPlayer = ({
               gap: "1rem",
             }}
           >
-            <p className="text-lg font-semibold">Quiz Available!</p>
+            <p className="text-lg font-semibold">{t("quiz_available")}</p>
             <p className="text-sm text-gray-300">
-              Test your knowledge on this topic
+              {t("quiz_hint")}
             </p>
             <div className="flex gap-3">
               <button
                 onClick={startQuiz}
                 className="px-6 py-2 bg-custom-primary text-white rounded-md hover:bg-custom-primary/90 transition-colors"
-              >
-                Take Quiz
-              </button>
+              >{t("take_quiz")}</button>
               <button
                 onClick={() => {
                   setShowQuizBlocker(false);
@@ -220,12 +220,10 @@ export const VideoPlayer = ({
                   }
                 }}
                 className="px-6 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors"
-              >
-                Skip Quiz
-              </button>
+              >{t("skip_quiz")}</button>
             </div>
             <p className="text-xs text-gray-400 mt-2">
-              You can take the quiz later from the Quizzes tab
+              {t("skip_hint")}
             </p>
           </div>
         </div>
@@ -233,7 +231,7 @@ export const VideoPlayer = ({
       {isLocked && (
         <div className="absolute inset-0 flex items-center justify-center bg-slate-800 flex-col gap-y-2 text-secondary">
           <Lock className="h-8 w-8" />
-          <p className="text-sm">This chapter is locked</p>
+          <p className="text-sm">{t("chapter_locked")}</p>
         </div>
       )}
       {!isLocked && !showQuizBlocker && !showQuizCard && (

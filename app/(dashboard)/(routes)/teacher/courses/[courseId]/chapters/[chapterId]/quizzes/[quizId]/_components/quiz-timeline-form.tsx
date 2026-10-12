@@ -8,6 +8,7 @@ import { Pencil } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { Form, FormField, FormControl, FormItem, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -46,6 +47,7 @@ export const QuizTimelineForm = ({
   chapterId,
   quizId,
 }: QuizTimelineFormProps) => {
+  const t = useTranslations("teacher.quiz_forms");
   const [isEditing, setIsEditing] = useState(false);
   const router = useRouter();
 
@@ -65,22 +67,22 @@ export const QuizTimelineForm = ({
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/quizzes/${quizId}`, {
         timeline: convertHHMMSSToSeconds(values.timeline),
       });
-      toast.success("Quiz timeline updated");
+      toast.success(t("title_updated"));
       toggleEdit();
       router.refresh();
     } catch (error) {
       console.error("[QUIZ_TIMELINE_UPDATE]", error);
-      toast.error("Failed to update quiz timeline");
+      toast.error(t("title_failed"));
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Quiz timeline
+        {t("title_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
@@ -108,9 +110,7 @@ export const QuizTimelineForm = ({
               )}
             />
             <div className="flex items-center gap-x-2">
-              <Button disabled={!isValid || isSubmitting} type="submit">
-                Save
-              </Button>
+              <Button disabled={!isValid || isSubmitting} type="submit">{t("save")}</Button>
             </div>
           </form>
         </Form>

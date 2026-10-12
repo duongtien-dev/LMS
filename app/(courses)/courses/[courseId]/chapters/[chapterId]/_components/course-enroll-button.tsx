@@ -5,6 +5,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 interface CourseEnrollButtonProps {
   courseId: string;
@@ -13,6 +14,7 @@ interface CourseEnrollButtonProps {
 export const CourseEnrollButton = ({
   courseId,
 }: CourseEnrollButtonProps) => {
+  const t = useTranslations("course.video_player");
   const [isLoading, setIsLoading] = useState(false);
 
   const onClick = async () => {
@@ -22,13 +24,13 @@ export const CourseEnrollButton = ({
       const response = await axios.post(`/api/courses/${courseId}/enroll`);
 
       if (response.status === 200) {
-        toast.success("Successfully enrolled in the course!");
+        toast.success(t("enroll_success"));
         window.location.reload();
       } else {
-        toast.error("Something went wrong");
+        toast.error(t("something_went_wrong"));
       }
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error(t("something_went_wrong"));
     } finally {
       setIsLoading(false);
     }
@@ -41,7 +43,7 @@ export const CourseEnrollButton = ({
       size="sm"
       className="w-full md:w-auto"
     >
-      Enroll in the course
+      {t("enroll_button")}
     </Button>
   );
 };

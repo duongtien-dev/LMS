@@ -13,6 +13,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { IndianRupee, TrendingUp } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface RevenueChartProps {
   dailyRevenue: {
@@ -29,6 +30,7 @@ export const RevenueChart = ({
   dailyRevenue,
   dailyEnrollments,
 }: RevenueChartProps) => {
+  const t = useTranslations("teacher.analytics_charts");
   // Merge revenue and enrollment data by date
   const mergedData = dailyRevenue.map((rev) => {
     const enrollment = dailyEnrollments.find((enr) => enr.date === rev.date);
@@ -57,16 +59,16 @@ export const RevenueChart = ({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <IndianRupee className="h-5 w-5" />
-          Revenue & Enrollments
+          {t("revenue_title")}
         </CardTitle>
         <div className="flex items-center gap-6 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-emerald-500 rounded" />
-            <span>Total Revenue: ₹{totalRevenue.toFixed(2)}</span>
+            <span>{t("total_revenue")}: ₹{totalRevenue.toFixed(2)}</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-blue-500 rounded" />
-            <span>Total Enrollments: {totalEnrollments}</span>
+            <span>{t("total_enrollments")}: {totalEnrollments}</span>
           </div>
         </div>
       </CardHeader>
@@ -90,7 +92,7 @@ export const RevenueChart = ({
                 yAxisId="right"
                 dataKey="enrollments"
                 fill="#3b82f6"
-                name="Enrollments"
+                name={t("enrollments")}
               />
               <Line
                 yAxisId="left"
@@ -98,13 +100,13 @@ export const RevenueChart = ({
                 dataKey="revenue"
                 stroke="#10b981"
                 strokeWidth={2}
-                name="Revenue (₹)"
+                name={t("revenue") + " (₹)"}
               />
             </ComposedChart>
           </ResponsiveContainer>
         ) : (
           <div className="flex items-center justify-center h-[300px] text-slate-500">
-            <p>No revenue data available yet</p>
+            <p>{t("no_revenue")}</p>
           </div>
         )}
       </CardContent>

@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 interface CourseContent {
   chapters: Array<{
@@ -59,6 +60,7 @@ export const CourseHierarchy = ({
   isPurchased,
   isInstructor
 }: CourseHierarchyProps) => {
+  const t = useTranslations("course.sidebar");
   const [expandedChapters, setExpandedChapters] = useState<Set<string>>(
     new Set(currentChapterId ? [currentChapterId] : [])
   );
@@ -93,9 +95,9 @@ export const CourseHierarchy = ({
   return (
     <div className="bg-white rounded-lg border">
       <div className="p-4 border-b">
-        <h3 className="font-semibold text-lg">Course Content</h3>
+        <h3 className="font-semibold text-lg">{t("course_content")}</h3>
         <p className="text-sm text-gray-600">
-          {content.chapters.length} chapters • Track your progress
+          {t("chapters_progress_desc", { count: content.chapters.length })}
         </p>
       </div>
 
@@ -251,23 +253,17 @@ export const CourseHierarchy = ({
                   <span 
                     className="font-medium text-gray-400 cursor-not-allowed"
                     title={content.finalExam.lockReason}
-                  >
-                    Final Exam
-                  </span>
+                  >{t("final_exam")}</span>
                 ) : (
                   <Link
                     href={`/courses/${courseId}/final-exam`}
                     className="font-medium text-gray-900 hover:text-indigo-600 transition-colors"
-                  >
-                    Final Exam
-                  </Link>
+                  >{t("final_exam")}</Link>
                 )}
               </div>
               
               {content.finalExam.isCompleted && (
-                <Badge variant="default" className="bg-green-100 text-green-800">
-                  Passed
-                </Badge>
+                <Badge variant="default" className="bg-green-100 text-green-800">{t("passed")}</Badge>
               )}
             </div>
             
@@ -298,26 +294,20 @@ export const CourseHierarchy = ({
                   <Link
                     href={`/courses/${courseId}/certificate`}
                     className="font-medium text-gray-900 hover:text-yellow-600 transition-colors"
-                  >
-                    Certificate of Completion
-                  </Link>
+                  >{t("certificate_title")}</Link>
                 ) : (
-                  <span className="font-medium text-gray-400 cursor-not-allowed">
-                    Certificate of Completion
-                  </span>
+                  <span className="font-medium text-gray-400 cursor-not-allowed">{t("certificate_title")}</span>
                 )}
               </div>
               
               {content.certificate.isEarned && (
-                <Badge variant="default" className="bg-yellow-100 text-yellow-800">
-                  Earned
-                </Badge>
+                <Badge variant="default" className="bg-yellow-100 text-yellow-800">{t("certificate_earned")}</Badge>
               )}
             </div>
             
             {!content.certificate.isAvailable && (
               <p className="text-xs text-gray-500 mt-1 ml-9">
-                Complete all chapters and pass the final exam to earn your certificate
+                {t("certificate_unlock_hint")}
               </p>
             )}
           </div>

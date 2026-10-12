@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { Save, CheckCircle, XCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface CertificateRequirementsProps {
   courseId: string;
@@ -27,6 +28,7 @@ export const CertificateRequirements = ({
   totalQuizzes,
   totalAssignments,
 }: CertificateRequirementsProps) => {
+  const t = useTranslations("teacher.certificate_requirements");
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -53,10 +55,10 @@ export const CertificateRequirements = ({
       };
 
       await axios.patch(`/api/courses/${courseId}/certificate-template/requirements`, data);
-      toast.success("Requirements updated successfully");
+      toast.success(t("updated"));
       router.refresh();
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }
@@ -66,18 +68,18 @@ export const CertificateRequirements = ({
     <div className="space-y-6">
       {/* Course Statistics */}
       <Card className="p-4 bg-blue-50 dark:bg-blue-950">
-        <h4 className="font-medium mb-3">Course Content Summary</h4>
+        <h4 className="font-medium mb-3">{t("summary_title")}</h4>
         <div className="grid grid-cols-3 gap-4 text-sm">
           <div>
-            <p className="text-muted-foreground">Chapters</p>
+            <p className="text-muted-foreground">{t("chapters")}</p>
             <p className="text-2xl font-bold">{totalChapters}</p>
           </div>
           <div>
-            <p className="text-muted-foreground">Quizzes</p>
+            <p className="text-muted-foreground">{t("quizzes")}</p>
             <p className="text-2xl font-bold">{totalQuizzes}</p>
           </div>
           <div>
-            <p className="text-muted-foreground">Assignments</p>
+            <p className="text-muted-foreground">{t("assignments")}</p>
             <p className="text-2xl font-bold">{totalAssignments}</p>
           </div>
         </div>
@@ -86,9 +88,9 @@ export const CertificateRequirements = ({
       {/* Minimum Percentage */}
       <div className="space-y-4">
         <div>
-          <Label htmlFor="minPercentage">Minimum Percentage Required</Label>
+          <Label htmlFor="minPercentage">{t("min_label")}</Label>
           <p className="text-sm text-muted-foreground mb-2">
-            Students must achieve at least this percentage to earn a certificate
+            {t("min_desc")}
           </p>
           <div className="flex items-center gap-4">
             <Input
@@ -259,9 +261,7 @@ export const CertificateRequirements = ({
       {/* Save Button */}
       <div className="flex justify-end">
         <Button onClick={onSubmit} disabled={isLoading}>
-          <Save className="h-4 w-4 mr-2" />
-          Save Requirements
-        </Button>
+          <Save className="h-4 w-4 mr-2" />{t("save")}</Button>
       </div>
     </div>
   );

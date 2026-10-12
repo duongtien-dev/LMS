@@ -4,12 +4,14 @@ import * as React from "react";
 import { CartesianGrid, LabelList, Line, LineChart, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { useTranslations } from "next-intl";
 
 interface OverviewChartProps {
   data: any[];
 }
 
 export function OverviewChart({ data }: OverviewChartProps) {
+  const t = useTranslations("teacher.analytics_charts");
   const [activeChart, setActiveChart] = React.useState<string | null>(null);
 
   const courseTitles = React.useMemo(() => {
@@ -32,7 +34,7 @@ export function OverviewChart({ data }: OverviewChartProps) {
 
   const chartConfig: ChartConfig = {
     views: {
-      label: "Enrollments",
+      label: t("enrollments"),
     },
     ...courseTitles.reduce((acc, key, index) => {
       acc[key] = {
@@ -70,9 +72,9 @@ export function OverviewChart({ data }: OverviewChartProps) {
     <Card className="xl:col-span-2" x-chunk="dashboard-01-chunk-4">
       <CardHeader className="flex flex-col items-stretch space-y-0 border-b p-0 sm:flex-row">
         <div className="flex flex-1 flex-col justify-center gap-1 px-6 py-5 sm:py-6">
-          <CardTitle>Enrollments</CardTitle>
+          <CardTitle>{t("enrollments")}</CardTitle>
           <CardDescription>
-            Recent Enrollments in the top courses
+            {t("recent_enrollments")}
           </CardDescription>
         </div>
         <div className="flex">

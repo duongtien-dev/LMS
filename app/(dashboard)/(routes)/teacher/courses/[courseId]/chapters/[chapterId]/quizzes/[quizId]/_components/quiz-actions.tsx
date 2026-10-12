@@ -5,6 +5,7 @@ import { Trash } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { ConfirmModal } from "@/components/modals/confirm-modal";
@@ -24,6 +25,7 @@ export const QuizActions = ({
   quizId,
   isPublished,
 }: QuizActionsProps) => {
+  const t = useTranslations("teacher.quiz_actions");
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -33,15 +35,15 @@ export const QuizActions = ({
 
       if (isPublished) {
         await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/quizzes/${quizId}/unpublish`);
-        toast.success("Quiz unpublished");
+        toast.success(t("unpublished"));
       } else {
         await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/quizzes/${quizId}/publish`);
-        toast.success("Quiz published");
+        toast.success(t("published"));
       }
 
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }
@@ -53,12 +55,12 @@ export const QuizActions = ({
 
       await axios.delete(`/api/courses/${courseId}/chapters/${chapterId}/quizzes/${quizId}`);
 
-      toast.success("Quiz deleted");
+      toast.success(t("deleted"));
       router.refresh();
       router.push(`/teacher/courses/${courseId}/chapters/${chapterId}`);
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     } finally {
       setIsLoading(false);
     }
@@ -67,7 +69,7 @@ export const QuizActions = ({
   return (
     <div className="flex items-center gap-x-2">
       <Button onClick={onClick} disabled={disabled || isLoading} variant="outline" size="sm">
-        {isPublished ? "Unpublish" : "Publish"}
+        {isPublished ? t("unpublish") : t("publish")}
       </Button>
       <ConfirmModal onConfirm={onDelete}>
         <Button size="sm" disabled={isLoading}>

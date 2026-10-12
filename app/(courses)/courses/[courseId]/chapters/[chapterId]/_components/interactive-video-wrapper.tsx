@@ -6,6 +6,7 @@ import { InteractiveVideoPlayer } from "@/components/video/interactive-video-pla
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { useConfettiStore } from "@/hooks/use-confetti-store";
+import { useTranslations } from "next-intl";
 
 interface InteractiveVideoWrapperProps {
   url: string;
@@ -28,6 +29,7 @@ export const InteractiveVideoWrapper = ({
   completeOnEnd,
   allowDownload = false,
 }: InteractiveVideoWrapperProps) => {
+  const t = useTranslations("course.video_player");
   const router = useRouter();
   const confetti = useConfettiStore();
   const [isUpdating, setIsUpdating] = useState(false);
@@ -43,9 +45,9 @@ export const InteractiveVideoWrapper = ({
 
         if (!nextChapterId) {
           confetti.onOpen();
-          toast.success("Congratulations! You've completed the course! 🎉");
+          toast.success(t("course_completed"));
         } else {
-          toast.success("Chapter completed! Moving to next lesson...");
+          toast.success(t("chapter_completed_next"));
         }
 
         router.refresh();
@@ -59,7 +61,7 @@ export const InteractiveVideoWrapper = ({
       }
     } catch (error) {
       console.error("Failed to update progress:", error);
-      toast.error("Failed to update progress");
+      toast.error(t("progress_failed"));
     } finally {
       setIsUpdating(false);
     }

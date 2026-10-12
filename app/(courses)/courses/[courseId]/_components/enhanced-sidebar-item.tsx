@@ -12,6 +12,7 @@ import {
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 interface EnhancedChapter {
   id: string;
@@ -48,6 +49,7 @@ export const EnhancedSidebarItem = ({
   chapter,
   courseId,
 }: EnhancedSidebarItemProps) => {
+  const t = useTranslations("course.sidebar");
   const pathname = usePathname();
   const router = useRouter();
 
@@ -70,10 +72,10 @@ export const EnhancedSidebarItem = ({
     const diffTime = due.getTime() - now.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-    if (diffDays < 0) return `${Math.abs(diffDays)}d overdue`;
-    if (diffDays === 0) return "Due today";
-    if (diffDays === 1) return "Due tomorrow";
-    return `${diffDays}d left`;
+    if (diffDays < 0) return t("days_overdue", { days: Math.abs(diffDays) });
+    if (diffDays === 0) return t("due_today");
+    if (diffDays === 1) return t("due_tomorrow");
+    return t("days_left", { days: diffDays });
   };
 
   return (

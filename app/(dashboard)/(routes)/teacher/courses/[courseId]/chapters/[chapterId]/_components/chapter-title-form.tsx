@@ -8,6 +8,7 @@ import { Pencil } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import {
   Form,
@@ -36,6 +37,7 @@ export const ChapterTitleForm = ({
   courseId,
   chapterId,
 }: ChapterTitleFormProps) => {
+  const t = useTranslations("teacher.chapter_forms");
   const [isEditing, setIsEditing] = useState(false);
 
   const toggleEdit = () => setIsEditing((current) => !current);
@@ -52,25 +54,25 @@ export const ChapterTitleForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}`, values);
-      toast.success("Chapter updated");
+      toast.success(t("updated"));
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     }
   }
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Chapter title
+        {t("title_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit title
+              {t("title_edit")}
             </>
           )}
         </Button>
@@ -106,9 +108,7 @@ export const ChapterTitleForm = ({
               <Button
                 disabled={!isValid || isSubmitting}
                 type="submit"
-              >
-                Save
-              </Button>
+              >{t("save")}</Button>
             </div>
           </form>
         </Form>

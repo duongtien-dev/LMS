@@ -6,8 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Input } from '@/components/ui/input';
 import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 export const Topbar = () => {
+  const t = useTranslations("teacher.analytics_charts");
   const pathname = usePathname();
 
   return (
@@ -33,7 +35,7 @@ export const Topbar = () => {
         <SheetTrigger asChild>
           <Button variant="outline" size="icon" className="shrink-0 md:hidden">
             <Menu className="h-5 w-5" />
-            <span className="sr-only">Toggle navigation menu</span>
+            <span className="sr-only">{t("toggle_nav")}</span>
           </Button>
         </SheetTrigger>
         <SheetContent side="left">

@@ -7,6 +7,7 @@ import { checkPurchase } from "@/actions/Courses/get-purchase";
 import { currentUser } from "@/lib/auth";
 import { Logo } from "@/components/logo";
 import { getEnhancedChapterAccessibility } from "@/lib/chapter-access";
+import { getTranslations } from "next-intl/server";
 import { EnhancedSidebarItem } from "./enhanced-sidebar-item";
 
 type progressProps = {
@@ -43,6 +44,7 @@ export const EnhancedCourseSidebar = async ({
     isInstructor
   );
 
+  const t = await getTranslations("course.sidebar");
   const completionText = `(${progress.completedChapters}/${progress.totalChapters})`;
 
   // Calculate total items and completed items for enhanced progress
@@ -73,7 +75,7 @@ export const EnhancedCourseSidebar = async ({
             {showContent ? (
               <>
                 <p className="text-sm text-gray-600">
-                  Overall Progress: {completedItems} of {totalItems} items
+                  {t("completed_chapters", { completionText: `${completedItems}/${totalItems}` })}
                 </p>
                 <div className="py-4">
                   <CourseProgress variant="success" value={enhancedProgress} />

@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight, PlayCircle, HelpCircle, FileText, CheckCircl
 import { Chapter, Quiz, Assignment, ChapterVideo } from "@prisma/client";
 import { CourseSidebarItem } from "./course-sidebar-item";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 type ChapterWithProgress = Chapter & {
   userProgress: { isCompleted: boolean }[] | null;
@@ -36,6 +37,7 @@ export const CollapsibleChapterItem = ({
   purchased,
   isInstructor,
 }: CollapsibleChapterItemProps) => {
+  const t = useTranslations("course.video_player");
   const [isExpanded, setIsExpanded] = useState(false);
   
   const isChapterCompleted = !!chapter.userProgress?.[0]?.isCompleted;
@@ -176,7 +178,7 @@ export const CollapsibleChapterItem = ({
             const assignmentLabel = assignment.isPublished 
               ? assignment.title 
               : isInstructor 
-              ? `${assignment.title} (Draft)` 
+              ? `${assignment.title} (${t("draft")})` 
               : assignment.title;
             
             return (
@@ -214,7 +216,7 @@ export const CollapsibleChapterItem = ({
                   </div>
                   {assignment.dueDate && (
                     <span className="text-xs text-slate-400">
-                      Due {new Date(assignment.dueDate).toLocaleDateString()}
+                      {t("due")} {new Date(assignment.dueDate).toLocaleDateString()}
                     </span>
                   )}
                 </div>

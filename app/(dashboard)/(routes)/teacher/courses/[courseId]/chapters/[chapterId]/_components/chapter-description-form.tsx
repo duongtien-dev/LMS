@@ -8,6 +8,7 @@ import { Pencil } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Chapter } from "@prisma/client";
 
 import {
@@ -38,6 +39,7 @@ export const ChapterDescriptionForm = ({
   courseId,
   chapterId,
 }: ChapterDescriptionFormProps) => {
+  const t = useTranslations("teacher.chapter_forms");
   const [isEditing, setIsEditing] = useState(false);
 
   const toggleEdit = () => setIsEditing((current) => !current);
@@ -59,25 +61,25 @@ export const ChapterDescriptionForm = ({
         `/api/courses/${courseId}/chapters/${chapterId}`,
         values
       );
-      toast.success("Chapter updated");
+      toast.success(t("updated"));
       toggleEdit();
       router.refresh();
     } catch {
-      toast.error("Something went wrong");
+      toast.error(t("failed"));
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Chapter description
+        {t("desc_label")}
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
-            <>Cancel</>
+            <>{t("cancel")}</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit description
+              {t("desc_edit")}
             </>
           )}
         </Button>
@@ -116,9 +118,7 @@ export const ChapterDescriptionForm = ({
               )}
             />
             <div className="flex items-center gap-x-2">
-              <Button disabled={!isValid || isSubmitting} type="submit">
-                Save
-              </Button>
+              <Button disabled={!isValid || isSubmitting} type="submit">{t("save")}</Button>
             </div>
           </form>
         </Form>
