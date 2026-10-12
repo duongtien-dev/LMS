@@ -5,12 +5,14 @@ import { Button } from "./ui/button";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { LanguageToggle } from "@/components/language-toggle";
+import { useTranslations } from "next-intl";
 
 interface NavBarProps {
   userId?: string;
 }
 
 function NavBar({ userId }: NavBarProps) {
+  const t = useTranslations("common.landing");
   const [menu, setMenu] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -58,15 +60,13 @@ function NavBar({ userId }: NavBarProps) {
                     variant="ghost"
                     size="lg"
                     className="text-md hover:bg-custom-primary/15"
-                  >
-                    Sign In
-                  </Button>
+                  >{t("sign_in")}</Button>
                 </Link>
               )}
 
               <Link href="/auth">
                 <Button variant="outline" size="lg" className="text-md">
-                  {userId ? "Sign Out" : "Sign Up"}
+                  {userId ? t("sign_out") : t("sign_up")}
                 </Button>
               </Link>
             </div>

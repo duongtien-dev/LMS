@@ -9,8 +9,10 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 export const AdminGlobalAnnouncementForm = () => {
+  const t = useTranslations("admin.dashboard.announcement");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
@@ -48,17 +50,17 @@ export const AdminGlobalAnnouncementForm = () => {
         isActive: true,
       });
       setHasAnnouncement(true);
-      toast.success("Global announcement updated");
+      toast.success(t("updated"));
     } catch (error) {
       console.error(error);
-      toast.error("Failed to save announcement");
+      toast.error(t("save_failed"));
     } finally {
       setLoading(false);
     }
   };
 
   const onRemove = async () => {
-    if (!confirm("Are you sure you want to remove the announcement?")) {
+    if (!confirm(t("confirm_remove"))) {
       return;
     }
     try {
@@ -67,10 +69,10 @@ export const AdminGlobalAnnouncementForm = () => {
       setTitle("");
       setContent("");
       setHasAnnouncement(false);
-      toast.success("Announcement removed");
+      toast.success(t("removed"));
     } catch (error) {
       console.error(error);
-      toast.error("Failed to remove announcement");
+      toast.error(t("remove_failed"));
     } finally {
       setDeleting(false);
     }
@@ -79,26 +81,26 @@ export const AdminGlobalAnnouncementForm = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Global Announcement</CardTitle>
+        <CardTitle>{t("title")}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="ga-title">Title</Label>
+            <Label htmlFor="ga-title">{t("label_title")}</Label>
             <Input
               id="ga-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Platform-wide announcement title"
+              placeholder={t("title_placeholder")}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="ga-content">Content</Label>
+            <Label htmlFor="ga-content">{t("label_content")}</Label>
             <Textarea
               id="ga-content"
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              placeholder="Message shown on all dashboards"
+              placeholder={t("content_placeholder")}
               rows={4}
             />
           </div>
@@ -107,7 +109,7 @@ export const AdminGlobalAnnouncementForm = () => {
               type="submit"
               disabled={loading || deleting || !title.trim() || !content.trim()}
             >
-              {loading ? "Saving..." : "Save announcement"}
+              {loading ? t("saving") : t("save")}
             </Button>
             {hasAnnouncement && (
               <Button
@@ -116,7 +118,7 @@ export const AdminGlobalAnnouncementForm = () => {
                 disabled={loading || deleting}
                 onClick={onRemove}
               >
-                {deleting ? "Removing..." : "Remove announcement"}
+                {deleting ? t("removing") : t("remove")}
               </Button>
             )}
           </div>

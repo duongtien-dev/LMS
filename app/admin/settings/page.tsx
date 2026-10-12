@@ -27,10 +27,13 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useCurrentUser } from "@/hooks/use-current-user";
+import { useTranslations } from "next-intl";
 import { FormError } from "@/components/form-error";
 import { FormSuccess } from "@/components/form-success";
 
 const AdminSettingsPage = () => {
+  const t = useTranslations("settings.settings");
+  const tAdmin = useTranslations("admin.settings_page");
   const user = useCurrentUser();
 
   const [error, setError] = useState<string | undefined>();
@@ -59,7 +62,7 @@ const AdminSettingsPage = () => {
             setSuccess(data.success);
           }
         })
-        .catch(() => setError("Something went wrong!"));
+        .catch(() => setError(t("something_went_wrong")));
     });
   };
 
@@ -67,9 +70,9 @@ const AdminSettingsPage = () => {
     <div className="max-w-3xl mx-auto p-6 space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Admin Account Settings</CardTitle>
+          <CardTitle>{tAdmin("title")}</CardTitle>
           <CardDescription>
-            Manage your admin password and security options.
+            {tAdmin("desc")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -82,17 +85,17 @@ const AdminSettingsPage = () => {
                     name="password"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Current Password</FormLabel>
+                        <FormLabel>{t("current_password")}</FormLabel>
                         <FormControl>
                           <Input
                             {...field}
-                            placeholder="Enter current password"
+                            placeholder={t("current_password_placeholder")}
                             type="password"
                             disabled={isPending}
                           />
                         </FormControl>
                         <FormDescription>
-                          Required to change your password
+                          {t("current_password_desc")}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -103,17 +106,17 @@ const AdminSettingsPage = () => {
                     name="newPassword"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>New Password</FormLabel>
+                        <FormLabel>{t("new_password")}</FormLabel>
                         <FormControl>
                           <Input
                             {...field}
-                            placeholder="Enter new password"
+                            placeholder={t("new_password_placeholder")}
                             type="password"
                             disabled={isPending}
                           />
                         </FormControl>
                         <FormDescription>
-                          Leave blank to keep current password
+                          {t("new_password_desc")}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -124,9 +127,7 @@ const AdminSettingsPage = () => {
 
               <FormError message={error} />
               <FormSuccess message={success} />
-              <Button disabled={isPending} type="submit">
-                Save Changes
-              </Button>
+              <Button disabled={isPending} type="submit">{t("save_changes")}</Button>
             </form>
           </Form>
         </CardContent>
@@ -134,29 +135,26 @@ const AdminSettingsPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-red-600">Danger Zone</CardTitle>
-          <CardDescription>Delete your account permanently</CardDescription>
+          <CardTitle className="text-red-600">{t("danger_zone")}</CardTitle>
+          <CardDescription>{t("danger_zone_desc")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Once you delete your account, there is no going back. Please be
-              certain.
+              {t("delete_warning")}
             </p>
             <Button
               variant="destructive"
               onClick={() => {
                 if (
                   confirm(
-                    "Are you sure you want to delete your account? This action cannot be undone.",
+                    t("delete_confirm"),
                   )
                 ) {
-                  alert("Delete account functionality will be implemented");
+                  alert(t("delete_pending_feature"));
                 }
               }}
-            >
-              Delete Account
-            </Button>
+            >{t("delete_account")}</Button>
           </div>
         </CardContent>
       </Card>

@@ -4,6 +4,8 @@ import { useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 
+import { useTranslations } from "next-intl";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,6 +26,7 @@ export const AdminCourseActions = ({
   courseId,
   isPublished,
 }: AdminCourseActionsProps) => {
+  const t = useTranslations("admin.course_actions");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [comment, setComment] = useState("");
@@ -35,13 +38,13 @@ export const AdminCourseActions = ({
       await axios.patch(`/api/admin/courses/${courseId}/unpublish`, {
         comment,
       });
-      toast.success("Course unpublished and teacher notified");
+      toast.success(t("unpublished_toast"));
       setOpen(false);
       setComment("");
       router.refresh();
     } catch (error) {
       console.error(error);
-      toast.error("Failed to update course");
+      toast.error(t("update_failed"));
     } finally {
       setIsLoading(false);
     }
@@ -49,7 +52,7 @@ export const AdminCourseActions = ({
 
   if (!isPublished) {
     return (
-      <span className="text-xs text-muted-foreground">Already unpublished</span>
+      <span className="text-xs text-muted-foreground">{t("already_unpublished")}</span>
     );
   }
 
@@ -61,22 +64,21 @@ export const AdminCourseActions = ({
         onClick={() => setOpen(true)}
         disabled={isLoading}
       >
-        Hide & comment
+        {t("hide_comment")}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Hide course & send feedback</DialogTitle>
+            <DialogTitle>{t("dialog_title")}</DialogTitle>
           </DialogHeader>
           <div className="space-y-2 py-2">
             <p className="text-sm text-muted-foreground">
-              This will unpublish the course so students can no longer enroll.
-              Add a short explanation for the instructor.
+              {t("dialog_desc")}
             </p>
             <Textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              placeholder="Explain why you are hiding this course (e.g. missing content, policy issue, incorrect information)..."
+              placeholder={t("comment_placeholder")}
               rows={4}
             />
           </div>
@@ -86,12 +88,8 @@ export const AdminCourseActions = ({
               size="sm"
               onClick={() => setOpen(false)}
               disabled={isLoading}
-            >
-              Cancel
-            </Button>
-            <Button size="sm" onClick={handleHide} disabled={isLoading}>
-              Confirm hide
-            </Button>
+            >{t("cancel")}</Button>
+            <Button size="sm" onClick={handleHide} disabled={isLoading}>{t("confirm_hide")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

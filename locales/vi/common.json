@@ -42,5 +42,32 @@
     "minutes_ago": "{count} phút trước",
     "hours_ago": "{count} giờ trước",
     "days_ago": "{count} ngày trước"
+  },
+  "theme": {
+    "toggle": "Đổi giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Hệ thống"
+  },
+  "error_page": {
+    "title": "Đã có lỗi xảy ra",
+    "desc": "Đã gặp lỗi không mong muốn khi hiển thị trang này.",
+    "retry": "Thử lại"
+  },
+  "not_found": {
+    "title": "Không tìm thấy trang",
+    "desc": "Trang bạn tìm không tồn tại hoặc đã bị di chuyển.",
+    "home": "Về trang chủ"
+  },
+  "landing": {
+    "sign_in": "Đăng nhập",
+    "sign_up": "Đăng ký",
+    "sign_out": "Đăng xuất",
+    "redirecting": "Đang chuyển tới bảng điều khiển...",
+    "hero_line1": "Học trực tuyến",
+    "hero_line2": "mà bạn có thể truy cập",
+    "hero_line3": "mọi lúc mọi nơi!",
+    "hero_desc": "Khám phá cách mới để giao tiếp & kết nối với chat nhanh, dễ dàng & miễn phí không giới hạn ngay hôm nay!",
+    "get_started": "Bắt đầu ngay"
   }
 }

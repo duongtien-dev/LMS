@@ -7,8 +7,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
+import { useTranslations } from "next-intl";
 
 export default function HomePage() {
+  const t = useTranslations("common.landing");
   const { data: session, status } = useSession();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
@@ -39,7 +41,7 @@ export default function HomePage() {
     return (
       <div className="h-screen w-screen flex items-center justify-center bg-white">
         <div className="animate-pulse">
-          <p>Redirecting to dashboard...</p>
+          <p>{t("redirecting")}</p>
         </div>
       </div>
     );
@@ -61,14 +63,10 @@ export default function HomePage() {
                       variant="ghost"
                       size="lg"
                       className="text-md hover:bg-custom-primary/15"
-                    >
-                      Sign In
-                    </Button>
+                    >{t("sign_in")}</Button>
                   </Link>
                   <Link href="/auth">
-                    <Button variant="outline" size="lg" className="text-md">
-                      Sign Up
-                    </Button>
+                    <Button variant="outline" size="lg" className="text-md">{t("sign_up")}</Button>
                   </Link>
                 </div>
               </div>
@@ -82,20 +80,17 @@ export default function HomePage() {
             <div className="flex flex-col items-start justify-between sm:flex-row sm:justify-between sm:items-center">
               <div className="lg:max-w-[530px] sm:max-w-[400px] min-w-[100px] sm:min-h-[350px] text-lg sm:mr-[15px] md:mr-[30px] mb-5 sm:mb-0">
                 <p className="mb-5 text-[32px] sm:text-[37px] lg:text-[55px] md:text-[42px] leading-[112.52%] font-semibold font-poppins text-secondary1 block min-h-[78px] sm:min-h-[83px] md:min-h-[101px] lg:min-h-[146px]">
-                  Online{" "}
+                  {t("hero_line1")}{" "}
                   <span className="text-custom-primary">
-                    Learning you can access
+                    {t("hero_line2")}
                   </span>{" "}
-                  anywhere easily!
+                  {t("hero_line3")}
                 </p>
                 <p className="my-[20px] max-w-[320px] md:max-w-none md:mb-[32px] text-[15px] font-light leading-[129%] sm:text-[18px] font-roboto">
-                  Discover a new way to communicate & connect with fast, easy &
-                  unlimited free chat today!
+                  {t("hero_desc")}
                 </p>
                 <Link href="/auth">
-                  <Button variant="default" size="custom">
-                    Get Started
-                  </Button>
+                  <Button variant="default" size="custom">{t("get_started")}</Button>
                 </Link>
               </div>
               <div className="text-left sm:max-w-none sm:-mr-[50px] md:-mr-[100px] sm:min-h-[400px] mt-[20px] sm:mt-0">

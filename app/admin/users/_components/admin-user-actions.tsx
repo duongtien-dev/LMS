@@ -3,6 +3,7 @@
 import { useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -26,6 +27,7 @@ export const AdminUserActions = ({
   userId,
   userName,
 }: AdminUserActionsProps) => {
+  const t = useTranslations("admin.user_actions");
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -39,13 +41,13 @@ export const AdminUserActions = ({
         title,
         body,
       });
-      toast.success("Message sent");
+      toast.success(t("sent"));
       setOpen(false);
       setTitle("");
       setBody("");
     } catch (error) {
       console.error(error);
-      toast.error("Failed to send message");
+      toast.error(t("send_failed"));
     } finally {
       setLoading(false);
     }
@@ -60,25 +62,25 @@ export const AdminUserActions = ({
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Message {userName}</DialogTitle>
+          <DialogTitle>{t("dialog_title", { name: userName })}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 py-2">
           <div className="space-y-2">
-            <Label htmlFor="title">Title</Label>
+            <Label htmlFor="title">{t("label_title")}</Label>
             <Input
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Subject of your message"
+              placeholder={t("title_placeholder")}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="body">Message</Label>
+            <Label htmlFor="body">{t("message_btn")}</Label>
             <Textarea
               id="body"
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              placeholder="Write your message to this user"
+              placeholder={t("body_placeholder")}
               rows={5}
             />
           </div>
@@ -88,7 +90,7 @@ export const AdminUserActions = ({
             onClick={onSend}
             disabled={loading || !title.trim() || !body.trim()}
           >
-            {loading ? "Sending..." : "Send"}
+            {loading ? t("sending") : t("send")}
           </Button>
         </DialogFooter>
       </DialogContent>

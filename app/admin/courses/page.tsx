@@ -12,9 +12,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { getTranslations } from "next-intl/server";
 import { AdminCourseActions } from "./_components/admin-course-actions";
 
 const AdminCoursesPage = async () => {
+  const t = await getTranslations("admin.courses_page");
   const user = await currentUser();
 
   if (!user) {
@@ -42,16 +44,16 @@ const AdminCoursesPage = async () => {
     <div className="p-6 space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Courses</CardTitle>
+          <CardTitle>{t("title")}</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Title</TableHead>
-                <TableHead>Instructor</TableHead>
-                <TableHead>Published</TableHead>
-                <TableHead>Actions</TableHead>
+                <TableHead>{t("col_title")}</TableHead>
+                <TableHead>{t("col_instructor")}</TableHead>
+                <TableHead>{t("col_published")}</TableHead>
+                <TableHead>{t("col_actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -61,7 +63,7 @@ const AdminCoursesPage = async () => {
                   <TableCell>
                     {course.user?.name || course.user?.email || "-"}
                   </TableCell>
-                  <TableCell>{course.isPublished ? "Yes" : "No"}</TableCell>
+                  <TableCell>{course.isPublished ? t("yes") : t("no")}</TableCell>
                   <TableCell>
                     <AdminCourseActions
                       courseId={course.id}

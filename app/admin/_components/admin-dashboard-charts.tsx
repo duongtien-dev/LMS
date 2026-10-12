@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import DoughnutChart from "@/app/(dashboard)/_components/doughnutChart";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
 
 interface AdminDashboardChartsProps {
   categoryLabels: string[];
@@ -25,6 +26,7 @@ export const AdminDashboardCharts = ({
   studentCategoryLabels,
   studentCategoryData,
 }: AdminDashboardChartsProps) => {
+  const t = useTranslations("admin.dashboard.charts");
   const [coursesFilter, setCoursesFilter] = useState<string>("all");
   const [studentsFilter, setStudentsFilter] = useState<string>("all");
 
@@ -66,22 +68,22 @@ export const AdminDashboardCharts = ({
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle>Courses by Category</CardTitle>
+                  <CardTitle>{t("courses_by_category")}</CardTitle>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Distribution of courses across categories
+                    {t("courses_by_category_desc")}
                   </p>
                 </div>
                 <div className="w-48">
-                  <Label className="text-xs">Filter Category</Label>
+                  <Label className="text-xs">{t("filter_category")}</Label>
                   <Select
                     value={coursesFilter}
                     onValueChange={setCoursesFilter}
                   >
                     <SelectTrigger className="h-9 text-sm">
-                      <SelectValue placeholder="All Categories" />
+                      <SelectValue placeholder={t("all_categories")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">All Categories</SelectItem>
+                      <SelectItem value="all">{t("all_categories")}</SelectItem>
                       {categoryLabels.map((label) => (
                         <SelectItem key={label} value={label}>
                           {label}
@@ -101,7 +103,7 @@ export const AdminDashboardCharts = ({
                 />
               ) : (
                 <div className="flex items-center justify-center h-[320px] text-muted-foreground">
-                  No data available
+                  {t("no_data")}
                 </div>
               )}
             </CardContent>
@@ -115,13 +117,13 @@ export const AdminDashboardCharts = ({
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle>Student Enrollment by Category</CardTitle>
+                  <CardTitle>{t("students_by_category")}</CardTitle>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Unique students enrolled per category
+                    {t("students_by_category_desc")}
                   </p>
                 </div>
                 <div className="w-48">
-                  <Label className="text-xs">Filter Category</Label>
+                  <Label className="text-xs">{t("filter_category")}</Label>
                   <Select
                     value={studentsFilter}
                     onValueChange={setStudentsFilter}
@@ -130,7 +132,7 @@ export const AdminDashboardCharts = ({
                       <SelectValue placeholder="All Categories" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">All Categories</SelectItem>
+                      <SelectItem value="all">{t("all_categories")}</SelectItem>
                       {studentCategoryLabels.map((label) => (
                         <SelectItem key={label} value={label}>
                           {label}
@@ -150,7 +152,7 @@ export const AdminDashboardCharts = ({
                 />
               ) : (
                 <div className="flex items-center justify-center h-[320px] text-muted-foreground">
-                  No data available
+                  {t("no_data")}
                 </div>
               )}
             </CardContent>

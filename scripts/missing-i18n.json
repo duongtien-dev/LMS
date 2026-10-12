@@ -1,0 +1,862 @@
+[
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\loading.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-playlist.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-video-player.tsx",
+    "sample": "toast.success(\"Progress updated\""
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\course-enroll-button.tsx",
+    "sample": "toast.success(\"Successfully enrolled in the course!\""
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\interactive-video-wrapper.tsx",
+    "sample": "toast.success(\"Congratulations! You'"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\skeleton-loader-attachments.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\video-player.tsx",
+    "sample": ">(streamUrl);\r   const router = useRouter();\r   const confetti = useConfettiStore();\r   const playerRef = useRef<"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\layout.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\live\\[liveSessionId]\\_components\\student-live-viewer-wrapper.tsx",
+    "sample": "> (\r       <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\overview\\loading.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\_components\\collapsible-chapter-item.tsx",
+    "sample": "> 0 ? Math.round((completedItems / totalItems) * 100) : 0;\r \r   return (\r     <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\_components\\course-hierarchy.tsx",
+    "sample": ">;\r     quizzes: Array<"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\_components\\course-mobile-sidebar.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\_components\\course-navbar.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\_components\\enhanced-course-sidebar.tsx",
+    "sample": "> 0 ? (completedItems / totalItems) * 100 : 0;\r \r   return (\r     <"
+  },
+  {
+    "file": "app\\(courses)\\courses\\[courseId]\\_components\\enhanced-sidebar-item.tsx",
+    "sample": ">;\r   assignments: Array<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\(root)\\browse\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\(root)\\browse\\_components\\category-item.tsx",
+    "sample": ">\r     <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\(root)\\browse\\_components\\skeleton-loader-browse.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\(root)\\collections\\layout.tsx",
+    "sample": ">\r      <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\(root)\\dashboard\\_components\\skeleton-loader.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\(root)\\instructors\\layout.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\(root)\\instructors\\_components\\studentSkeleton.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\(root)\\instructors\\_components\\teacherListSkeleton.tsx",
+    "sample": ">\r        <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\courses\\[courseId]\\page.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\courses\\_components\\course-analytics.tsx",
+    "sample": ">\r             <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\layout.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\page.tsx",
+    "sample": ">\r             <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\_components\\overview-chart.tsx",
+    "sample": "\"Enrollments\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\_components\\skeleton-loader.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\analytics\\_components\\topbar.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\announcements\\page.tsx",
+    "sample": ">\r             <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\_components\\analytics-charts.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\_components\\device-stats.tsx",
+    "sample": "\"Desktop\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\_components\\engagement-metrics.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\_components\\peak-times-chart.tsx",
+    "sample": "> p.count === maxCount);\r \r   return (\r     <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\analytics\\_components\\revenue-chart.tsx",
+    "sample": "> sum + item.count,\r     0,\r   );\r \r   return (\r     <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\assignments\\new\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\assignments\\page.tsx",
+    "sample": "> a.verificationStatus === \"rejected\");\r \r   return (\r     <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\assignments\\[assignmentId]\\edit\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\assignments\\[assignmentId]\\page.tsx",
+    "sample": "> new Date(assignment.dueDate);\r \r   return (\r     <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\assignments\\_components\\assignment-status-summary.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\assignments\\_components\\assignment-verification.tsx",
+    "sample": "\"Assignment verified and visible to students\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\certificates\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\certificates\\_components\\certificate-requirements.tsx",
+    "sample": "toast.success(\"Requirements updated successfully\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\certificates\\_components\\certificate-template-form.tsx",
+    "sample": "\"Certificate of Completion\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\certificates\\_components\\issued-certificates-list.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\page.tsx",
+    "sample": "\"This chapter is unpublished. It will not be visible in the course\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\quizzes\\[quizId]\\page.tsx",
+    "sample": "\"This quiz is unpublished. It will not be visible in the course\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\quizzes\\[quizId]\\_components\\quiz-actions.tsx",
+    "sample": "toast.success(\"Quiz unpublished\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\quizzes\\[quizId]\\_components\\quiz-question-form.tsx",
+    "sample": "\"NORMAL\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\quizzes\\[quizId]\\_components\\quiz-question-list-form.tsx",
+    "sample": "> (\r         <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\quizzes\\[quizId]\\_components\\quiz-timeline-form.tsx",
+    "sample": "> !current);\r \r   const onSubmit = async (values: z.infer<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\quizzes\\[quizId]\\_components\\quiz-title-form.tsx",
+    "sample": "> !current);\r \r   const onSubmit = async (values: z.infer<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-actions.tsx",
+    "sample": "toast.success(\"Chapter unpublished\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-assignment-form.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-description-form.tsx",
+    "sample": "> !current);\r \r   const router = useRouter();\r \r   const form = useForm<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-quiz-form.tsx",
+    "sample": "toast.success(\"Quiz created. Now add questions.\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-quiz-manager.tsx",
+    "sample": "> quiz.id === selectedQuizId\r   );\r \r   return (\r     <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-quizlist.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-title-form.tsx",
+    "sample": "> !current);\r \r   const router = useRouter();\r \r   const form = useForm<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-video-form.tsx",
+    "sample": "> !current);\r \r   const router = useRouter();\r \r   const onSubmit = async (values: z.infer<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\chapters\\[chapterId]\\_components\\chapter-videos-form.tsx",
+    "sample": "\"Title is required\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\create\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\create\\_components\\final-exam-title-form.tsx",
+    "sample": "\"Title is required\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\[finalExamId]\\page.tsx",
+    "sample": "\"This final exam is unpublished. It will not be visible to students\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\[finalExamId]\\_components\\final-exam-actions.tsx",
+    "sample": "toast.success(\"Final exam unpublished\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\[finalExamId]\\_components\\final-exam-questions-form.tsx",
+    "sample": ">(initialData);\r   const [isDialogOpen, setIsDialogOpen] = useState(false);\r   const [isLoading, setIsLoading] = useStat"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\[finalExamId]\\_components\\final-exam-timeline-form.tsx",
+    "sample": "\"Time limit must be at least 1 minute\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\[finalExamId]\\_components\\final-exam-title-form.tsx",
+    "sample": "> !current);\r \r   const onSubmit = async (values: z.infer<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\_components\\columns.tsx",
+    "sample": ">\r           Title\r           <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\final-exams\\_components\\data-table.tsx",
+    "sample": ">([]);\r   const [columnFilters, setColumnFilters] = React.useState<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\live-sessions\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\live-sessions\\[liveSessionId]\\stream\\page.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\live-sessions\\_components\\create-live-session-form.tsx",
+    "sample": "toast.error(\"Please enter a session title\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\live-sessions\\_components\\live-sessions-list.tsx",
+    "sample": "toast.success(\"Live session started!\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\quizzes\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\resources\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\students\\page.tsx",
+    "sample": "\"Unknown\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\audience-form.tsx",
+    "sample": "> !current);\r \r   const router = useRouter();\r \r   const form = useForm<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\certificate-manager.tsx",
+    "sample": ">(null);\r   const [isAutoFetching, setIsAutoFetching] = useState(true);\r   const [autoFetchError, setAutoFetchError] = u"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\chapter-preview-toggle.tsx",
+    "sample": "\"Chapter marked as preview - students can watch for free!\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\chapters-list.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\faq-form.tsx",
+    "sample": "> !current);\r \r   const router = useRouter();\r \r   const form = useForm<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\final-exam-manager.tsx",
+    "sample": "toast.success(\"Final exam created successfully!\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\highlights-form.tsx",
+    "sample": "> !current);\r \r   const router = useRouter();\r \r   const form = useForm<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\learning-outcomes-form.tsx",
+    "sample": "\"Outcome cannot be empty\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\live-session-form.tsx",
+    "sample": "toast.error(\"Please enter a title for the live session\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\prerequisites-form.tsx",
+    "sample": "> !current);\r \r   const router = useRouter();\r \r   const form = useForm<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\projects-form.tsx",
+    "sample": "> !current);\r \r   const router = useRouter();\r \r   const form = useForm<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\promo-video-form.tsx",
+    "sample": "\"Video is required\""
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\tags-form.tsx",
+    "sample": "> !current);\r \r   const router = useRouter();\r \r   const form = useForm<"
+  },
+  {
+    "file": "app\\(dashboard)\\(routes)\\teacher\\courses\\[courseId]\\_components\\testimonials-management.tsx",
+    "sample": "toast.error(\"Please fill in student name and testimonial content\""
+  },
+  {
+    "file": "app\\(dashboard)\\layout.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\_components\\mobile-sidebar.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\_components\\navbar.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\(dashboard)\\_components\\sidebar-item.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\_components\\sidebar.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(dashboard)\\_components\\user-button.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\(protected)\\layout.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\admin\\analytics\\page.tsx",
+    "sample": ">(\"30d\");\r   const [activeMetric, setActiveMetric] = useState<"
+  },
+  {
+    "file": "app\\admin\\courses\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\admin\\courses\\_components\\admin-course-actions.tsx",
+    "sample": "toast.success(\"Course unpublished and teacher notified\""
+  },
+  {
+    "file": "app\\admin\\layout.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\admin\\page.tsx",
+    "sample": "\"Unknown\""
+  },
+  {
+    "file": "app\\admin\\settings\\page.tsx",
+    "sample": ">();\r   const [success, setSuccess] = useState<"
+  },
+  {
+    "file": "app\\admin\\users\\page.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\admin\\users\\_components\\admin-user-actions.tsx",
+    "sample": "toast.success(\"Message sent\""
+  },
+  {
+    "file": "app\\admin\\_components\\admin-dashboard-charts.tsx",
+    "sample": ">(\"all\");\r   const [studentsFilter, setStudentsFilter] = useState<"
+  },
+  {
+    "file": "app\\admin\\_components\\admin-global-announcement-form.tsx",
+    "sample": "\"Failed to load latest global announcement\""
+  },
+  {
+    "file": "app\\admin\\_components\\admin-sidebar.tsx",
+    "sample": "\"Overview\""
+  },
+  {
+    "file": "app\\api\\uploadthing\\core.ts",
+    "sample": "\"Unauthorized - Please log in\""
+  },
+  {
+    "file": "app\\error.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\not-found.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "app\\page.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "app\\runtime-config.ts",
+    "sample": "\"Hydration\""
+  },
+  {
+    "file": "components\\assignments\\assignment-calendar.tsx",
+    "sample": ">([]);\r   const [selectedDate, setSelectedDate] = useState<"
+  },
+  {
+    "file": "components\\assignments\\create-assignment-form.tsx",
+    "sample": "\"Title is required\""
+  },
+  {
+    "file": "components\\banner.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\certificates\\student-certificate-download-button.tsx",
+    "sample": "toast.success(\"Certificate downloaded!\""
+  },
+  {
+    "file": "components\\certificates\\student-certificate-preview.tsx",
+    "sample": ">(null);\r   const [error, setError] = useState<"
+  },
+  {
+    "file": "components\\courses\\checkout-success-handler.tsx",
+    "sample": "\"POST\""
+  },
+  {
+    "file": "components\\courses\\course-progress.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\courses\\courses-list.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\courses\\start-learning-button.tsx",
+    "sample": ">\r       Start Learning\r     <"
+  },
+  {
+    "file": "components\\courses\\student-course-navbar.tsx",
+    "sample": "\"Overview\""
+  },
+  {
+    "file": "components\\editor.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\file-upload.tsx",
+    "sample": "toast.success(\"Upload complete!\""
+  },
+  {
+    "file": "components\\form-error.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\form-success.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\icon-badge.tsx",
+    "sample": ">;\r type IconVariantsProps = VariantProps<"
+  },
+  {
+    "file": "components\\live\\simple-teacher-stream-wrapper.tsx",
+    "sample": "> (\r       <"
+  },
+  {
+    "file": "components\\live\\student-live-viewer.tsx",
+    "sample": ">(\"chat\");\r \r   // Chat\r   const [chatMessages, setChatMessages] = useState<"
+  },
+  {
+    "file": "components\\live\\teacher-live-stream-wrapper.tsx",
+    "sample": "> (\r       <"
+  },
+  {
+    "file": "components\\live\\teacher-live-stream.tsx",
+    "sample": "\"Teacher\""
+  },
+  {
+    "file": "components\\live\\teacher-polls.tsx",
+    "sample": "toast.error(\"Please fill in all fields\""
+  },
+  {
+    "file": "components\\live\\youtube-style-stream.tsx",
+    "sample": "\"Live Session\""
+  },
+  {
+    "file": "components\\logo.tsx",
+    "sample": "> \r         <"
+  },
+  {
+    "file": "components\\Navbar.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "components\\notes\\note-editor.tsx",
+    "sample": "> Promise<"
+  },
+  {
+    "file": "components\\notes\\notes-list.tsx",
+    "sample": "toast.error(\"Failed to load notes\""
+  },
+  {
+    "file": "components\\notes\\notes-panel.tsx",
+    "sample": ">([]);\r   const [isLoading, setIsLoading] = useState(true);\r   const [isEditorOpen, setIsEditorOpen] = useState(false);\r"
+  },
+  {
+    "file": "components\\notes\\universal-notes.tsx",
+    "sample": "\"CHAPTER\""
+  },
+  {
+    "file": "components\\notifications\\notification-preferences.tsx",
+    "sample": "\"COURSE\""
+  },
+  {
+    "file": "components\\preview.tsx",
+    "sample": ">No content<"
+  },
+  {
+    "file": "components\\providers\\providers.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\skeleton-loader.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "components\\theme-toggle.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\ui\\alert-dialog.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\alert.tsx",
+    "sample": ">svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground\",\r   {"
+  },
+  {
+    "file": "components\\ui\\animate-tooltip.tsx",
+    "sample": "> (\r         <"
+  },
+  {
+    "file": "components\\ui\\avatar.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\badge.tsx",
+    "sample": ">,\r     VariantProps<"
+  },
+  {
+    "file": "components\\ui\\button.tsx",
+    "sample": ">,\r     VariantProps<"
+  },
+  {
+    "file": "components\\ui\\calendar.tsx",
+    "sample": "\"Calendar\""
+  },
+  {
+    "file": "components\\ui\\card.tsx",
+    "sample": "> (\r   <"
+  },
+  {
+    "file": "components\\ui\\carousel.tsx",
+    "sample": ">[0]\r   api: ReturnType<"
+  },
+  {
+    "file": "components\\ui\\chart.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\ui\\checkbox.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\combobox.tsx",
+    "sample": ">\r       <"
+  },
+  {
+    "file": "components\\ui\\command.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\dialog.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\dropdown-menu.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\form.tsx",
+    "sample": "> = FieldPath<"
+  },
+  {
+    "file": "components\\ui\\input.tsx",
+    "sample": "\"Input\""
+  },
+  {
+    "file": "components\\ui\\label.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\popover.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\progress.tsx",
+    "sample": ">,\r     VariantProps<"
+  },
+  {
+    "file": "components\\ui\\radio-group.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\scroll-area.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\select.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\separator.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\sheet.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\slider.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\switch.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\table.tsx",
+    "sample": "> (\r   <"
+  },
+  {
+    "file": "components\\ui\\tabs.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\ui\\textarea.tsx",
+    "sample": "\"Textarea\""
+  },
+  {
+    "file": "components\\ui\\tooltip.tsx",
+    "sample": ">,\r   React.ComponentPropsWithoutRef<"
+  },
+  {
+    "file": "components\\video\\enhanced-video-player.tsx",
+    "sample": ">(null);\r   const containerRef = useRef<"
+  },
+  {
+    "file": "components\\video\\interactive-video-player.tsx",
+    "sample": ">(null);\r   const containerRef = useRef<"
+  },
+  {
+    "file": "components\\video\\universal-video-player.tsx",
+    "sample": ">\r         <"
+  },
+  {
+    "file": "components\\video\\video-player-with-notes.tsx",
+    "sample": "\"Escape\""
+  },
+  {
+    "file": "actions\\admin.ts",
+    "sample": "\"Admin features removed\""
+  },
+  {
+    "file": "actions\\assignments\\create-assignment.ts",
+    "sample": "\"Unauthorized\""
+  },
+  {
+    "file": "actions\\assignments\\get-assignments.ts",
+    "sample": "\"Unauthorized\""
+  },
+  {
+    "file": "actions\\assignments\\get-student-calendar.ts",
+    "sample": "\"Unauthorized\""
+  },
+  {
+    "file": "actions\\assignments\\grade-submission.ts",
+    "sample": "\"Unauthorized\""
+  },
+  {
+    "file": "actions\\assignments\\submit-assignment.ts",
+    "sample": "\"Unauthorized\""
+  },
+  {
+    "file": "actions\\Courses\\get-chapter.ts",
+    "sample": "\"Chapter or course not found\""
+  },
+  {
+    "file": "actions\\Courses\\get-dashboard-courses.ts",
+    "sample": "> (course.progress ?? 0) <"
+  },
+  {
+    "file": "actions\\login.ts",
+    "sample": "\"Invalid fields!\""
+  },
+  {
+    "file": "actions\\new-verification.ts",
+    "sample": "\"Invalid verification link.\""
+  },
+  {
+    "file": "actions\\profile.ts",
+    "sample": "\"Profile updated successfully!\""
+  },
+  {
+    "file": "actions\\register.ts",
+    "sample": "\"Invalid fields!\""
+  },
+  {
+    "file": "actions\\settings.ts",
+    "sample": "\"Unauthorized\""
+  },
+  {
+    "file": "lib\\cache.ts",
+    "sample": "> Promise<"
+  },
+  {
+    "file": "lib\\certificates\\generateCertificatePdf.ts",
+    "sample": "\"Course Instructor\""
+  },
+  {
+    "file": "lib\\chapter-access.ts",
+    "sample": ">;\r   assignments: Array<"
+  },
+  {
+    "file": "lib\\events\\email-service.ts",
+    "sample": ">\";\r const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || \"LMS Platform\";\r const APP_URL = process.env.NEXTAUTH_URL || \""
+  },
+  {
+    "file": "lib\\events\\event-bus.ts",
+    "sample": "> void | Promise<"
+  },
+  {
+    "file": "lib\\events\\notification-service.ts",
+    "sample": "\"Course Enrolled Successfully!\""
+  },
+  {
+    "file": "lib\\events\\types.ts",
+    "sample": "\"EMAIL\""
+  },
+  {
+    "file": "lib\\final-exam-system.ts",
+    "sample": "\"Course not found\""
+  },
+  {
+    "file": "lib\\hooks.ts",
+    "sample": "> AppDispatch = useDispatch;\r export const useAppSelector: TypedUseSelectorHook<"
+  },
+  {
+    "file": "lib\\mail.ts",
+    "sample": "\"LMS Platform\""
+  },
+  {
+    "file": "lib\\plagiarism-check.ts",
+    "sample": ">;\r   externalMatches: Array<"
+  },
+  {
+    "file": "lib\\rate-limiter.ts",
+    "sample": "\"Too many requests. Please try again later.\""
+  },
+  {
+    "file": "lib\\storeApi.ts",
+    "sample": ">;\r   quizPerformance: Array<"
+  },
+  {
+    "file": "lib\\trackUserActivity.ts",
+    "sample": "\"User not found\""
+  },
+  {
+    "file": "lib\\uploadthing.ts",
+    "sample": ">();\r export const UploadDropzone = generateUploadDropzone<"
+  }
+]

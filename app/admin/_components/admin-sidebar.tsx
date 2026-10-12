@@ -7,40 +7,42 @@ import {
   Settings,
   BarChart2,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Logo } from "@/components/logo";
 import { UserButton } from "@/app/(dashboard)/_components/user-button";
 import { SidebarItem } from "@/app/(dashboard)/_components/sidebar-item";
 
-const adminRoutes = [
-  {
-    icon: LayoutDashboard,
-    label: "Overview",
-    href: "/admin",
-  },
-  {
-    icon: Users,
-    label: "Users",
-    href: "/admin/users",
-  },
-  {
-    icon: BookOpen,
-    label: "Courses",
-    href: "/admin/courses",
-  },
-  {
-    icon: BarChart2,
-    label: "Analytics",
-    href: "/admin/analytics",
-  },
-  {
-    icon: Settings,
-    label: "Settings",
-    href: "/admin/settings",
-  },
-];
-
 export const AdminSidebar = () => {
+  const t = useTranslations("admin.sidebar");
+  const adminRoutes = [
+    {
+      icon: LayoutDashboard,
+      label: t("overview"),
+      href: "/admin",
+    },
+    {
+      icon: Users,
+      label: t("users"),
+      href: "/admin/users",
+    },
+    {
+      icon: BookOpen,
+      label: t("courses"),
+      href: "/admin/courses",
+    },
+    {
+      icon: BarChart2,
+      label: t("analytics"),
+      href: "/admin/analytics",
+    },
+    {
+      icon: Settings,
+      label: t("settings"),
+      href: "/admin/settings",
+    },
+  ];
+
   return (
     <div className="h-full border-r flex flex-col overflow-y-auto bg-white shadow-sm">
       <div className="p-6 pt-8">

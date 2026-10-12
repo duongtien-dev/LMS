@@ -42,5 +42,32 @@
     "minutes_ago": "{count}m ago",
     "hours_ago": "{count}h ago",
     "days_ago": "{count}d ago"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "error_page": {
+    "title": "Something went wrong",
+    "desc": "We hit an unexpected error while rendering this page.",
+    "retry": "Try again"
+  },
+  "not_found": {
+    "title": "Page Not Found",
+    "desc": "The page you are looking for does not exist or has been moved.",
+    "home": "Go Home"
+  },
+  "landing": {
+    "sign_in": "Sign In",
+    "sign_up": "Sign Up",
+    "sign_out": "Sign Out",
+    "redirecting": "Redirecting to dashboard...",
+    "hero_line1": "Online",
+    "hero_line2": "Learning you can access",
+    "hero_line3": "anywhere easily!",
+    "hero_desc": "Discover a new way to communicate & connect with fast, easy & unlimited free chat today!",
+    "get_started": "Get Started"
   }
 }

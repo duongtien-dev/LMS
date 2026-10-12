@@ -12,9 +12,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { getTranslations } from "next-intl/server";
 import { AdminUserActions } from "./_components/admin-user-actions";
 
 const AdminUsersPage = async () => {
+  const t = await getTranslations("admin.users_page");
   const user = await currentUser();
 
   if (!user) {
@@ -41,17 +43,17 @@ const AdminUsersPage = async () => {
     <div className="p-6 space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Users</CardTitle>
+          <CardTitle>{t("title")}</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Role</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Actions</TableHead>
+                <TableHead>{t("col_name")}</TableHead>
+                <TableHead>{t("col_email")}</TableHead>
+                <TableHead>{t("col_role")}</TableHead>
+                <TableHead>{t("col_type")}</TableHead>
+                <TableHead>{t("col_actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

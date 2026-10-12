@@ -1,0 +1,116 @@
+{
+  "sidebar": {
+    "overview": "Tổng quan",
+    "users": "Người dùng",
+    "courses": "Khóa học",
+    "analytics": "Phân tích",
+    "settings": "Cài đặt"
+  },
+  "dashboard": {
+    "title": "Bảng điều khiển quản trị",
+    "total_users": "Tổng người dùng",
+    "total_courses": "Tổng khóa học",
+    "total_teachers": "Giảng viên",
+    "total_students": "Học viên",
+    "recent_users": "Người dùng gần đây",
+    "recent_courses": "Khóa học gần đây",
+    "col_name": "Tên",
+    "col_email": "Email",
+    "col_role": "Vai trò",
+    "col_type": "Loại",
+    "col_title": "Tiêu đề",
+    "col_instructor": "Giảng viên",
+    "col_published": "Đã xuất bản",
+    "yes": "Có",
+    "no": "Không",
+    "charts": {
+      "new_enrollments": "Lượt đăng ký mới theo thời gian",
+      "monthly_revenue": "Doanh thu hàng tháng (Thanh toán hoàn tất ₹)",
+      "cumulative_revenue": "Tăng trưởng doanh thu lũy kế (₹)",
+      "top_courses": "Top 10 khóa học theo doanh thu (₹)",
+      "top_teachers": "Top 10 giảng viên theo doanh thu (₹)",
+      "courses_by_category": "Khóa học theo danh mục",
+      "courses_by_category_desc": "Phân bố khóa học theo danh mục",
+      "students_by_category": "Học viên theo danh mục",
+      "students_by_category_desc": "Số học viên duy nhất theo từng danh mục",
+      "filter_category": "Lọc danh mục",
+      "all_categories": "Tất cả danh mục",
+      "no_data": "Chưa có dữ liệu"
+    },
+    "announcement": {
+      "title": "Thông báo toàn hệ thống",
+      "label_title": "Tiêu đề",
+      "title_placeholder": "Tiêu đề thông báo toàn hệ thống",
+      "label_content": "Nội dung",
+      "content_placeholder": "Thông điệp hiển thị trên mọi bảng điều khiển",
+      "save": "Lưu thông báo",
+      "saving": "Đang lưu...",
+      "remove": "Gỡ thông báo",
+      "removing": "Đang gỡ...",
+      "updated": "Đã cập nhật thông báo toàn hệ thống",
+      "save_failed": "Lưu thông báo thất bại",
+      "removed": "Đã gỡ thông báo",
+      "remove_failed": "Gỡ thông báo thất bại",
+      "confirm_remove": "Bạn có chắc muốn gỡ thông báo này?"
+    }
+  },
+  "courses_page": {
+    "title": "Khóa học",
+    "col_title": "Tiêu đề",
+    "col_instructor": "Giảng viên",
+    "col_published": "Đã xuất bản",
+    "col_actions": "Hành động",
+    "yes": "Có",
+    "no": "Không"
+  },
+  "course_actions": {
+    "already_unpublished": "Đã gỡ xuất bản",
+    "hide_comment": "Ẩn & nhận xét",
+    "dialog_title": "Ẩn khóa học & gửi phản hồi",
+    "dialog_desc": "Khóa học sẽ bị gỡ xuất bản để học viên không thể đăng ký nữa. Hãy thêm giải thích ngắn cho giảng viên.",
+    "comment_placeholder": "Giải thích lý do ẩn khóa học (ví dụ: thiếu nội dung, vi phạm chính sách, thông tin sai)...",
+    "cancel": "Hủy",
+    "confirm_hide": "Xác nhận ẩn",
+    "unpublished_toast": "Đã gỡ xuất bản khóa học và thông báo cho giảng viên",
+    "update_failed": "Cập nhật khóa học thất bại"
+  },
+  "users_page": {
+    "title": "Người dùng",
+    "col_name": "Tên",
+    "col_email": "Email",
+    "col_role": "Vai trò",
+    "col_type": "Loại",
+    "col_actions": "Hành động"
+  },
+  "user_actions": {
+    "message_btn": "Nhắn tin",
+    "dialog_title": "Nhắn tin tới {name}",
+    "label_title": "Tiêu đề",
+    "title_placeholder": "Chủ đề tin nhắn của bạn",
+    "label_body": "Tin nhắn",
+    "body_placeholder": "Viết tin nhắn tới người dùng này",
+    "send": "Gửi",
+    "sending": "Đang gửi...",
+    "sent": "Đã gửi tin nhắn",
+    "send_failed": "Gửi tin nhắn thất bại"
+  },
+  "analytics_page": {
+    "loading": "Đang tải phân tích...",
+    "no_data": "Chưa có dữ liệu phân tích.",
+    "revenue_by_course": "Doanh thu theo khóa học",
+    "revenue_by_teacher": "Doanh thu theo giảng viên",
+    "col_teacher": "Giảng viên",
+    "col_enrollments": "Lượt đăng ký",
+    "col_revenue": "Doanh thu",
+    "sort_revenue": "Sắp xếp theo doanh thu",
+    "sort_enrollments": "Sắp xếp theo lượt đăng ký",
+    "no_course_revenue": "Chưa có dữ liệu doanh thu theo khóa học.",
+    "no_teacher_revenue": "Chưa có dữ liệu doanh thu theo giảng viên.",
+    "published": "Đã xuất bản",
+    "unpublished": "Chưa xuất bản"
+  },
+  "settings_page": {
+    "title": "Cài đặt tài khoản quản trị",
+    "desc": "Quản lý mật khẩu và bảo mật tài khoản quản trị."
+  }
+}
