@@ -21,6 +21,8 @@ import {
   Circle,
   ChevronLeft,
   Shield,
+  MonitorUp,
+  MonitorOff,
 } from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
@@ -30,7 +32,8 @@ import { useRouter } from "next/navigation";
 type IAgoraRTCClient = import("agora-rtc-sdk-ng").IAgoraRTCClient;
 type ICameraVideoTrack = import("agora-rtc-sdk-ng").ICameraVideoTrack;
 type IMicrophoneAudioTrack = import("agora-rtc-sdk-ng").IMicrophoneAudioTrack;
-
+type IScreenVideoTrack = import("agora-rtc-sdk-ng").ILocalVideoTrack;
+``
 interface ChatMessage {
   id: string;
   message: string;
@@ -61,11 +64,14 @@ export const YouTubeStyleStream = ({
 }: YouTubeStyleStreamProps) => {
   const router = useRouter();
   const [isStreaming, setIsStreaming] = useState(false);
+  const [isJoined, setIsJoined] = useState(false);
   const [isCameraOn, setIsCameraOn] = useState(true);
   const [isMicOn, setIsMicOn] = useState(true);
   const [viewerCount, setViewerCount] = useState(0);
   const [duration, setDuration] = useState(0);
   const [showChat, setShowChat] = useState(true);
+  const [isSharing, setIsSharing] = useState(false);
+  const [isShareLoading, setIsShareLoading] = useState(false);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [isSendingMsg, setIsSendingMsg] = useState(false);
@@ -73,6 +79,7 @@ export const YouTubeStyleStream = ({
   const clientRef = useRef<IAgoraRTCClient | null>(null);
   const videoTrackRef = useRef<ICameraVideoTrack | null>(null);
   const audioTrackRef = useRef<IMicrophoneAudioTrack | null>(null);
+  const screenTrackRef = useRef<IScreenVideoTrack | null>(null);
   const videoContainerRef = useRef<HTMLDivElement>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
@@ -131,13 +138,33 @@ export const YouTubeStyleStream = ({
       clientRef.current = client;
       await client.setClientRole("host");
       await client.join(appId, channelName, token, null);
+      setIsJoined(true);
 
-      const [audioTrack, videoTrack] =
-        await AgoraRTC.createMicrophoneAndCameraTracks();
+      // Create camera/mic separately so one missing device doesn't kill the whole stream.
+      // Screen share stays available even when camera/mic is missing.
+      let videoTrack: ICameraVideoTrack | null = null;
+      let audioTrack: IMicrophoneAudioTrack | null = null;
+      try {
+        videoTrack = await AgoraRTC.createCameraVideoTrack();
+      } catch (e) {
+        console.error("Camera not available:", e);
+        toast.error("Camera not found - you can still share screen");
+        setIsCameraOn(false);
+      }
+      try {
+        audioTrack = await AgoraRTC.createMicrophoneAudioTrack();
+      } catch (e) {
+        console.error("Microphone not available:", e);
+        toast.error("Microphone not found");
+        setIsMicOn(false);
+      }
+      const toPublish = [videoTrack, audioTrack].filter(
+        (t): t is ICameraVideoTrack | IMicrophoneAudioTrack => !!t
+      );
       videoTrackRef.current = videoTrack;
       audioTrackRef.current = audioTrack;
-      if (videoContainerRef.current) videoTrack.play(videoContainerRef.current);
-      await client.publish([videoTrack, audioTrack]);
+      if (videoTrack && videoContainerRef.current) videoTrack.play(videoContainerRef.current);
+      if (toPublish.length > 0) await client.publish(toPublish);
       setIsStreaming(true);
       toast.success("You're now live!");
 
@@ -150,21 +177,125 @@ export const YouTubeStyleStream = ({
   };
 
   const toggleCamera = async () => {
-    if (videoTrackRef.current) {
-      await videoTrackRef.current.setEnabled(!isCameraOn);
-      setIsCameraOn(!isCameraOn);
+    if (isSharing) return;
+    if (!videoTrackRef.current) {
+      // Try to re-acquire camera (e.g. plugged in after join)
+      try {
+        const AgoraRTC = (await import("agora-rtc-sdk-ng")).default;
+        const track = await AgoraRTC.createCameraVideoTrack();
+        videoTrackRef.current = track;
+        if (videoContainerRef.current) track.play(videoContainerRef.current);
+        if (clientRef.current && isJoined) await clientRef.current.publish(track);
+        setIsCameraOn(true);
+      } catch (e) {
+        console.error("Camera re-acquire failed:", e);
+        toast.error("Camera not found");
+      }
+      return;
     }
+    await videoTrackRef.current.setEnabled(!isCameraOn);
+    setIsCameraOn(!isCameraOn);
   };
 
   const toggleMic = async () => {
-    if (audioTrackRef.current) {
-      await audioTrackRef.current.setEnabled(!isMicOn);
-      setIsMicOn(!isMicOn);
+    if (!audioTrackRef.current) {
+      try {
+        const AgoraRTC = (await import("agora-rtc-sdk-ng")).default;
+        const track = await AgoraRTC.createMicrophoneAudioTrack();
+        audioTrackRef.current = track;
+        if (clientRef.current && isJoined) await clientRef.current.publish(track);
+        setIsMicOn(true);
+      } catch (e) {
+        console.error("Mic re-acquire failed:", e);
+        toast.error("Microphone not found");
+      }
+      return;
+    }
+    await audioTrackRef.current.setEnabled(!isMicOn);
+    setIsMicOn(!isMicOn);
+  };
+
+  /* ── Share screen (Agora screen video track) ── */
+  const stopShareView = useCallback(async (showCamera = true) => {
+    const client = clientRef.current;
+    const screenTrack = screenTrackRef.current;
+    screenTrackRef.current = null;
+    if (screenTrack) {
+      try {
+        if (client) await client.unpublish(screenTrack);
+      } catch (e) { console.error("Unpublish screen error:", e); }
+      try { screenTrack.stop(); } catch { /* ignore */ }
+      try { screenTrack.close(); } catch { /* ignore */ }
+    }
+    setIsSharing(false);
+    // Restore camera view
+    if (showCamera && videoTrackRef.current && videoContainerRef.current) {
+      try {
+        videoTrackRef.current.play(videoContainerRef.current);
+      } catch (e) { console.error("Replay camera error:", e); }
+    }
+  }, []);
+
+  const toggleShare = async () => {
+    const client = clientRef.current;
+    if (!client || !isJoined || isShareLoading) return;
+    // Stop sharing
+    if (isSharing) {
+      setIsShareLoading(true);
+      try {
+        await stopShareView(true);
+        toast.success("Stopped sharing");
+      } catch (e) {
+        console.error("Stop share error:", e);
+      } finally {
+        setIsShareLoading(false);
+      }
+      return;
+    }
+    // Start sharing
+    setIsShareLoading(true);
+    try {
+      const AgoraRTC = (await import("agora-rtc-sdk-ng")).default;
+      const screenTrack = await AgoraRTC.createScreenVideoTrack(
+        { encoderConfig: "1080p_1", optimizationMode: "detail" },
+        "disable"
+      );
+      // Agora may return [video, audio] when audio is enabled; we use "disable" so single track
+      const track = (Array.isArray(screenTrack) ? screenTrack[0] : screenTrack) as IScreenVideoTrack;
+      screenTrackRef.current = track;
+      // Pause camera publish, publish screen instead
+      if (videoTrackRef.current) {
+        try { await client.unpublish(videoTrackRef.current); } catch { /* ignore */ }
+        try { await videoTrackRef.current.setEnabled(false); } catch { /* ignore */ }
+      }
+      await client.publish(track);
+      if (videoContainerRef.current) track.play(videoContainerRef.current);
+      // Auto-stop when user clicks browser "Stop sharing"
+      track.on("track-ended", () => {
+        stopShareView(true);
+        toast("Screen sharing stopped");
+      });
+      setIsSharing(true);
+      setIsCameraOn(false);
+      toast.success("Sharing your screen");
+    } catch (error: any) {
+      console.error("Error sharing screen:", error);
+      if (error?.name === "NotAllowedError" || error?.code === "PERMISSION_DENIED") {
+        toast.error("Screen share cancelled");
+      } else if (error?.code === "NOT_SUPPORTED") {
+        toast.error("Screen sharing not supported in this browser");
+      } else {
+        toast.error("Failed to share screen");
+      }
+    } finally {
+      setIsShareLoading(false);
     }
   };
 
   const cleanup = async () => {
     try {
+      screenTrackRef.current?.close();
+      screenTrackRef.current = null;
       videoTrackRef.current?.close();
       audioTrackRef.current?.close();
       await clientRef.current?.leave();
@@ -285,8 +416,16 @@ export const YouTubeStyleStream = ({
               {isMicOn ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}
             </button>
             <button onClick={toggleCamera}
-              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${isCameraOn ? "bg-gray-700 hover:bg-gray-600 text-white" : "bg-red-600 hover:bg-red-700 text-white"}`}>
-              {isCameraOn ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}
+              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${isCameraOn && !isSharing ? "bg-gray-700 hover:bg-gray-600 text-white" : "bg-red-600 hover:bg-red-700 text-white"}`}
+              title={isSharing ? "Camera paused while sharing" : isCameraOn ? "Camera off" : "Camera on"}
+              disabled={isSharing}>
+              {isCameraOn && !isSharing ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}
+            </button>
+            <button onClick={toggleShare}
+              disabled={!isJoined || isShareLoading}
+              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${isSharing ? "bg-green-600 hover:bg-green-700 text-white" : "bg-gray-700 hover:bg-gray-600 text-white"} disabled:opacity-50 disabled:cursor-not-allowed`}
+              title={!isJoined ? "Connecting..." : isSharing ? "Stop sharing" : "Share screen"}>
+              {isSharing ? <MonitorOff className="h-5 w-5" /> : <MonitorUp className="h-5 w-5" />}
             </button>
             <button onClick={() => setShowChat(!showChat)}
               className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${showChat ? "bg-blue-600 hover:bg-blue-700 text-white" : "bg-gray-700 hover:bg-gray-600 text-white"}`}

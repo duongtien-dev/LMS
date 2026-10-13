@@ -147,7 +147,6 @@ export const EnhancedSidebarItem = ({
                   <PlayCircle className="h-2 w-2 text-gray-500" />
                 )}
               </div>
-              <span className="text-xs">📹</span>
               <span>Video Lecture</span>
             </div>
 
@@ -178,7 +177,6 @@ export const EnhancedSidebarItem = ({
                     <Lock className="h-2 w-2 text-gray-400" />
                   )}
                 </div>
-                <span className="text-xs">🧠</span>
                 <span className="flex-1 truncate">{quiz.title}</span>
                 {quiz.timeline && (
                   <span className="text-xs text-gray-500 flex items-center gap-1">

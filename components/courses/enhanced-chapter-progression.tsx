@@ -263,7 +263,6 @@ export const EnhancedChapterProgression = ({
                             <Lock className="h-3 w-3 text-gray-400" />
                           )}
                         </div>
-                        <span className="text-xs">🧠</span>
                         {quiz.isAccessible ? (
                           <Link
                             href={`/courses/${courseId}/chapters/${chapter.id}/quiz/${quiz.id}`}
