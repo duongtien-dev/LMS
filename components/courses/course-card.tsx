@@ -63,7 +63,13 @@ export const CourseCard = ({
   // const [isAddingToWatchLater, setIsAddingToWatchLater] = useState(false); // State to track API call status
   const [isInWatchLater, setIsInWatchLater] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
-  const link = `${process.env.NEXT_PUBLIC_APP_URL}/courses/${id}`;
+  const [origin, setOrigin] = useState("");
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
+
+  const link = `${origin}/courses/${id}`;
 
   const handleCopy = () => {
     navigator.clipboard

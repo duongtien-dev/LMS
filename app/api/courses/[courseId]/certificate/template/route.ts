@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { currentUser } from "@/lib/auth";
+import { getBaseUrl } from "@/lib/get-base-url";
 
 export async function POST(
   req: NextRequest,
@@ -120,10 +121,10 @@ export async function POST(
 
       if (issuedCertificates.length > 0) {
         // Trigger regeneration in background
+        const baseUrl = getBaseUrl();
+
         fetch(
-          `${
-            process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
-          }/api/courses/${courseId}/certificate/regenerate-all`,
+          `${baseUrl}/api/courses/${courseId}/certificate/regenerate-all`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -252,10 +253,10 @@ export async function PATCH(
 
     if (issuedCertificates.length > 0) {
       // Trigger regeneration in background (don't await to avoid blocking response)
+      const baseUrl = getBaseUrl();
+
       fetch(
-        `${
-          process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
-        }/api/courses/${courseId}/certificate/regenerate-all`,
+        `${baseUrl}/api/courses/${courseId}/certificate/regenerate-all`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

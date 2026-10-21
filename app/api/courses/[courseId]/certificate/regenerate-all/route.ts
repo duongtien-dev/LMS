@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import axios from "axios";
+import { getBaseUrl } from "@/lib/get-base-url";
 
 // POST: Regenerate all certificates for students in a course
 // Body: { certificateIds: string[] }
@@ -38,10 +39,10 @@ export async function POST(
     const results = await Promise.allSettled(
       certificateIds.map(async (certId) => {
         try {
+          const baseUrl = getBaseUrl();
+
           const response = await axios.post(
-            `${
-              process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
-            }/api/courses/${params.courseId}/certificate/issue`,
+            `${baseUrl}/api/courses/${params.courseId}/certificate/issue`,
             { certificateId: certId },
             {
               headers: {

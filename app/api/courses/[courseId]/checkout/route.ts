@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { stripe } from "@/lib/stripe";
+import { getBaseUrl } from "@/lib/get-base-url";
 
 export async function POST(
   req: Request,
@@ -172,12 +173,16 @@ export async function POST(
       purchaseId: pendingPurchase.id,
     });
 
+    // Build absolute base URL from the incoming request so it works
+    // correctly on both local dev (localhost) and production (Vercel).
+    const baseUrl = getBaseUrl();
+
     const session = await stripe.checkout.sessions.create({
       customer_email: user.email,
       line_items,
       mode: "payment",
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/courses/${course.id}/chapters?success=1`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/courses/${course.id}/overview?canceled=1`,
+      success_url: `${baseUrl}/courses/${course.id}/chapters?success=1`,
+      cancel_url: `${baseUrl}/courses/${course.id}/overview?canceled=1`,
       metadata: {
         courseId: course.id,
         userId: user.id,
