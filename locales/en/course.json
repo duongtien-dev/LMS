@@ -1,4 +1,18 @@
 {
+  "ai_assistant": {
+    "trigger": "Ask AI",
+    "title": "AI Study Assistant",
+    "intro": "Ask me anything about this course. I answer based on the course's chapters and discussions only.",
+    "suggest_summary": "Summarize this course",
+    "suggest_next": "Which chapter should I study next?",
+    "suggest_certificate": "What are the certificate requirements?",
+    "input_placeholder": "Ask about the course content...",
+    "send": "Send",
+    "disclaimer": "Answers are generated from course content — double-check important information.",
+    "not_configured": "AI is not configured on the server. Please contact the administrator.",
+    "rate_limited": "You're asking too fast. Please wait a moment and try again.",
+    "failed": "Could not get an answer. Please try again."
+  },
   "courses": "Courses",
   "my_courses": "My Courses",
   "browse_courses": "Browse Courses",

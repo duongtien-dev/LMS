@@ -38,6 +38,7 @@ A production-grade, full-featured Learning Management System built with Next.js 
 - **Notes** — Teacher-uploaded notes and student personal notes
 - **AI Question Generation** — Teacher: generate MCQ quizzes & final-exam questions from course content (Gemini primary, Cline fallback)
 - **AI Course Landing Writer** — Teacher: generate description, learning outcomes, prerequisites, highlights, audience, tags & FAQs in one click
+- **AI Study Assistant** — Student: streaming course-scoped Q&A chat (answers grounded in chapters + discussion best answers)
 
 ### Event-Driven Notifications (NEW)
 

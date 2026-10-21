@@ -5,6 +5,7 @@ import { currentUser } from "@/lib/auth";
 import { getProgress } from "@/actions/Courses/get-progress";
 import { CourseNavbar } from "./_components/course-navbar";
 import { CourseSidebar } from "./_components/course-sidebar";
+import { AiAssistantWidget } from "@/components/ai/ai-assistant-widget";
 
 type progressProps = {
   progressPercentage: number;
@@ -79,6 +80,7 @@ const CourseLayout = async ({
       <main className="md:pl-72 pt-[80px] h-full">
         {children}
       </main>
+      <AiAssistantWidget courseId={params.courseId} />
     </div>
   )
 }

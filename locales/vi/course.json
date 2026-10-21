@@ -1,4 +1,18 @@
 {
+  "ai_assistant": {
+    "trigger": "Hỏi AI",
+    "title": "Trợ lý học tập AI",
+    "intro": "Hỏi mình bất cứ điều gì về khóa học này. Mình chỉ trả lời dựa trên các chương và thảo luận trong khóa học thôi nhé.",
+    "suggest_summary": "Tóm tắt khóa học này",
+    "suggest_next": "Mình nên học chương nào tiếp theo?",
+    "suggest_certificate": "Điều kiện nhận chứng chỉ là gì?",
+    "input_placeholder": "Hỏi về nội dung khóa học...",
+    "send": "Gửi",
+    "disclaimer": "Câu trả lời được tạo từ nội dung khóa học — hãy kiểm tra lại thông tin quan trọng.",
+    "not_configured": "Server chưa cấu hình AI. Vui lòng liên hệ quản trị viên.",
+    "rate_limited": "Bạn hỏi hơi nhanh, hãy đợi một lát rồi thử lại.",
+    "failed": "Không nhận được câu trả lời. Vui lòng thử lại."
+  },
   "courses": "Khóa học",
   "my_courses": "Khóa học của tôi",
   "browse_courses": "Khám phá khóa học",

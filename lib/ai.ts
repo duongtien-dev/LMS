@@ -89,8 +89,13 @@ const getProviders = (): ProviderConfig[] => {
     providers.push({
       name: "gemini",
       // Google exposes an OpenAI-compatible endpoint on the Generative Language API
-      baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai/",
+      // No trailing slash — fetch() appends "/chat/completions"
+      // (a double slash here causes 404 from Google)
+      baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
       apiKey: geminiKey,
+      // NOTE: gemini-2.0-flash was retired by Google (404 as of Oct 2026).
+      // gemini-2.5-flash verified working live; override via AI_GEMINI_MODEL
+      // (e.g. "gemini-3.8-flash" — Google's current recommendation).
       defaultModel: process.env.AI_GEMINI_MODEL || "gemini-2.5-flash",
     });
   }
@@ -101,8 +106,9 @@ const getProviders = (): ProviderConfig[] => {
       name: "cline",
       baseUrl: "https://api.cline.bot/api/v1",
       apiKey: clineKey,
-      // Default to Cline's free model; override with AI_CLINE_MODEL
-      defaultModel: process.env.AI_CLINE_MODEL || "minimax/minimax-m2.5",
+      // z-ai/glm-5.3-flash: fastest + cheapest model tested on the Cline API
+      // (~$0.00005/call). Free alternatives: minimax/minimax-m3.1-flash:free
+      defaultModel: process.env.AI_CLINE_MODEL || "z-ai/glm-5.3-flash",
     });
   }
 
@@ -122,19 +128,44 @@ export const getAIStatus = () => {
     },
     cline: {
       configured: providers.some((p) => p.name === "cline"),
-      model: process.env.AI_CLINE_MODEL || "minimax/minimax-m2.5",
+      model: process.env.AI_CLINE_MODEL || "z-ai/glm-5.3-flash",
     },
   };
 };
 
 interface ChatCompletionResponse {
-  choices?: Array<{ message?: { content?: string | null } }>;
+  choices?: Array<{
+    message?: { content?: string | null };
+    finish_reason?: string | null;
+  }>;
   usage?: {
     prompt_tokens?: number;
     completion_tokens?: number;
     total_tokens?: number;
   };
 }
+
+/** HTTP error carrying the status so transient failures can be retried */
+class ProviderHttpError extends Error {
+  readonly status: number;
+  readonly retryAfterMs?: number;
+
+  constructor(message: string, status: number, retryAfterMs?: number) {
+    super(message);
+    this.name = "ProviderHttpError";
+    this.status = status;
+    this.retryAfterMs = retryAfterMs;
+  }
+}
+
+// 429 = rate limit, 5xx = provider overloaded — all worth one quick retry
+const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const getProviderRetries = (): number => {
+  const raw = parseInt(process.env.AI_PROVIDER_RETRIES || "", 10);
+  return Number.isFinite(raw) ? Math.min(Math.max(raw, 0), 3) : 1;
+};
 
 const callProvider = async (
   provider: ProviderConfig,
@@ -143,59 +174,99 @@ const callProvider = async (
 ): Promise<AIResult> => {
   const model = options.model || provider.defaultModel;
   const timeoutMs = options.timeoutMs || getTimeoutMs();
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
   const startedAt = Date.now();
+  const maxRetries = getProviderRetries();
 
-  try {
-    const body: Record<string, unknown> = { model, messages };
-    if (options.temperature !== undefined) body.temperature = options.temperature;
-    if (options.maxTokens !== undefined) body.max_tokens = options.maxTokens;
+  const runOnce = async (): Promise<AIResult> => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-    const res = await fetch(`${provider.baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${provider.apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
-      signal: controller.signal,
-    });
+    try {
+      const body: Record<string, unknown> = { model, messages };
+      if (options.temperature !== undefined) body.temperature = options.temperature;
+      if (options.maxTokens !== undefined) body.max_tokens = options.maxTokens;
 
-    if (!res.ok) {
-      const detail = await res.text().catch(() => "");
-      throw new Error(
-        `HTTP ${res.status}${detail ? `: ${detail.slice(0, 300)}` : ""}`,
+      const res = await fetch(`${provider.baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${provider.apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+
+      if (!res.ok) {
+        const detail = await res.text().catch(() => "");
+        // Retry-After is in seconds; cap it so a request never stalls too long
+        const retryAfter = res.headers.get("retry-after");
+        const parsedRetryAfter = retryAfter
+          ? Math.min(parseInt(retryAfter, 10) * 1000, 3_000)
+          : NaN;
+        throw new ProviderHttpError(
+          `HTTP ${res.status}${detail ? `: ${detail.slice(0, 300)}` : ""}`,
+          res.status,
+          Number.isFinite(parsedRetryAfter) ? parsedRetryAfter : undefined,
+        );
+      }
+
+      const raw = (await res.json()) as ChatCompletionResponse & {
+        data?: ChatCompletionResponse;
+      };
+      // Cline wraps the OpenAI payload in { data: {...} }; Gemini returns it flat
+      const data = raw.data && raw.data.choices ? raw.data : raw;
+      const choice = data.choices?.[0];
+      const content = choice?.message?.content;
+
+      // Surface finish_reason + a body snippet so empty replies are debuggable
+      if (!content || !content.trim()) {
+        const snippet = JSON.stringify(raw).slice(0, 300);
+        throw new Error(
+          `Empty content in response (finish_reason=${choice?.finish_reason ?? "n/a"}, body=${snippet})`,
+        );
+      }
+
+      const usage: AIUsage | undefined = data.usage
+        ? {
+            promptTokens: data.usage.prompt_tokens ?? 0,
+            completionTokens: data.usage.completion_tokens ?? 0,
+            totalTokens: data.usage.total_tokens ?? 0,
+          }
+        : undefined;
+
+      return {
+        content,
+        provider: provider.name,
+        model,
+        fallbackUsed: provider.name !== "gemini",
+        latencyMs: Date.now() - startedAt,
+        usage,
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await runOnce();
+    } catch (error) {
+      lastError = error;
+      const retryable =
+        error instanceof ProviderHttpError &&
+        RETRYABLE_STATUS.has(error.status);
+      if (!retryable || attempt >= maxRetries) break;
+
+      const delay = error.retryAfterMs ?? 1_200;
+      console.warn(
+        `[AI] ${provider.name} ${error.status} (provider overloaded — transient) — retry ${attempt + 1}/${maxRetries} in ${delay}ms`,
       );
+      await sleep(delay);
     }
-
-    const data = (await res.json()) as ChatCompletionResponse;
-    const content = data.choices?.[0]?.message?.content;
-
-    // Some providers return 200 with empty content on safety filters
-    if (!content || !content.trim()) {
-      throw new Error("Empty content in response (possibly safety-filtered)");
-    }
-
-    const usage: AIUsage | undefined = data.usage
-      ? {
-          promptTokens: data.usage.prompt_tokens ?? 0,
-          completionTokens: data.usage.completion_tokens ?? 0,
-          totalTokens: data.usage.total_tokens ?? 0,
-        }
-      : undefined;
-
-    return {
-      content,
-      provider: provider.name,
-      model,
-      fallbackUsed: provider.name !== "gemini",
-      latencyMs: Date.now() - startedAt,
-      usage,
-    };
-  } finally {
-    clearTimeout(timer);
   }
+
+  throw lastError;
 };
 
 /**
@@ -310,6 +381,138 @@ export const generateJSON = async <T>(
   throw new AIError(
     `AI returned invalid JSON after retry: ${lastError}`,
     lastResult ? [{ provider: lastResult.provider, error: lastError }] : [],
+  );
+};
+
+export interface AIStreamResult {
+  /** Plain-text delta stream the client can pipe directly to the UI */
+  stream: ReadableStream<Uint8Array>;
+  provider: AIProvider;
+  model: string;
+}
+
+/**
+ * Streaming variant of chatCompletion. Both providers speak OpenAI SSE, so
+ * upstream deltas are decoded once and re-emitted as plain text chunks.
+ * Provider fallback only applies until the first token is sent — after that
+ * a mid-stream error simply ends the stream.
+ */
+export const chatCompletionStream = async (
+  messages: ChatMessage[],
+  options: ChatCompletionOptions = {},
+): Promise<AIStreamResult> => {
+  const providers = getProviders();
+  if (providers.length === 0) {
+    throw new AIError(
+      "No AI provider configured. Set GEMINI_API_KEY and/or CLINE_API_KEY.",
+      [],
+    );
+  }
+
+  const attempts: Array<{ provider: AIProvider; error: string }> = [];
+
+  for (const provider of providers) {
+    const model = options.model || provider.defaultModel;
+    const controller = new AbortController();
+    // Streams may run long; default to 60s unless overridden
+    const timeoutMs = options.timeoutMs || Math.max(getTimeoutMs(), 60_000);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const body: Record<string, unknown> = { model, messages, stream: true };
+      if (options.temperature !== undefined) {
+        body.temperature = options.temperature;
+      }
+
+      const res = await fetch(`${provider.baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${provider.apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+
+      if (!res.ok || !res.body) {
+        const detail = await res.text().catch(() => "");
+        throw new Error(
+          `HTTP ${res.status}${detail ? `: ${detail.slice(0, 300)}` : ""}`,
+        );
+      }
+
+      const upstream = res.body;
+      const stream = new ReadableStream<Uint8Array>({
+        start(streamController) {
+          const reader = upstream.getReader();
+          const decoder = new TextDecoder();
+          let buffer = "";
+          const pump = async () => {
+            try {
+              const processLine = (line: string) => {
+                const trimmed = line.trim();
+                if (!trimmed.startsWith("data:")) return;
+                const payload = trimmed.slice(5).trim();
+                if (payload === "[DONE]") return;
+                try {
+                  const json = JSON.parse(payload);
+                  // Support flat (Gemini/Cline stream) and enveloped shapes
+                  const choices = json.choices ?? json.data?.choices;
+                  const delta = choices?.[0]?.delta?.content;
+                  if (typeof delta === "string" && delta.length > 0) {
+                    streamController.enqueue(new TextEncoder().encode(delta));
+                  }
+                } catch {
+                  // Ignore keep-alives / malformed partial lines
+                }
+              };
+
+              for (;;) {
+                const { done, value } = await reader.read();
+                buffer += done ? "" : decoder.decode(value, { stream: true });
+                const lines = buffer.split("\n");
+                // Keep the last (possibly incomplete) line in the buffer
+                buffer = lines.pop() ?? "";
+                for (const line of lines) processLine(line);
+                if (done) {
+                  // Flush a final line that has no trailing newline
+                  if (buffer) processLine(buffer);
+                  break;
+                }
+              }
+            } catch (error) {
+              console.warn(
+                `[AI] stream from ${provider.name} ended with error:`,
+                error,
+              );
+            } finally {
+              clearTimeout(timer);
+              streamController.close();
+            }
+          };
+          void pump();
+        },
+        cancel() {
+          clearTimeout(timer);
+          void upstream.cancel().catch(() => {});
+        },
+      });
+
+      if (attempts.length > 0) {
+        console.warn(`[AI] Fallback used (stream): ${provider.name}/${model}`);
+      }
+      return { stream, provider: provider.name, model };
+    } catch (error) {
+      clearTimeout(timer);
+      const message = error instanceof Error ? error.message : String(error);
+      attempts.push({ provider: provider.name, error: message });
+      console.warn(`[AI] ${provider.name} stream failed: ${message}`);
+    }
+  }
+
+  throw new AIError(
+    `All AI providers failed (${attempts.map((a) => a.provider).join(", ")}).`,
+    attempts,
   );
 };
 
