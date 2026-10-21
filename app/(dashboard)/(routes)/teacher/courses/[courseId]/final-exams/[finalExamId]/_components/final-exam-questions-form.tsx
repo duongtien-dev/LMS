@@ -8,6 +8,8 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import AiQuestionGenerator from "@/components/ai/ai-question-generator";
+
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -155,7 +157,32 @@ export const FinalExamQuestionsForm = ({
         <div className="font-medium">
           Questions ({questions.length})
         </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <div className="flex items-center gap-2">
+          <AiQuestionGenerator
+            target="finalExam"
+            courseId={courseId}
+            finalExamId={finalExamId}
+            onInsert={async (qs) => {
+              const start = questions.length;
+              await Promise.all(
+                qs.map((q, i) =>
+                  axios.post(
+                    `/api/courses/${courseId}/final-exams/${finalExamId}/questions`,
+                    {
+                      title: q.title,
+                      explanation: q.explanation,
+                      options: q.options,
+                      correctAnswer: q.correctAnswer,
+                      points: q.points ?? 1,
+                      position: start + i,
+                    },
+                  ),
+                ),
+              );
+              router.refresh();
+            }}
+          />
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button 
               variant="ghost" 
@@ -255,6 +282,7 @@ export const FinalExamQuestionsForm = ({
             </div>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       {questions.length === 0 ? (

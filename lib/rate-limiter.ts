@@ -92,6 +92,9 @@ export const RateLimitPreset = {
   // Search endpoints
   search: { maxRequests: 30, windowMs: 60_000 }, // 30 req/min
 
+  // AI endpoints (LLM calls are slow and cost quota — keep this tight)
+  ai: { maxRequests: 10, windowMs: 60_000 }, // 10 req/min
+
   // Webhook endpoints (high throughput)
   webhook: { maxRequests: 1000, windowMs: 60_000 }, // 1000 req/min
 } as const;

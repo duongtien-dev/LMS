@@ -36,6 +36,8 @@ A production-grade, full-featured Learning Management System built with Next.js 
 - **File Uploads** — UploadThing integration for secure file management
 - **Discussions** — Course-level and chapter-level discussion forums
 - **Notes** — Teacher-uploaded notes and student personal notes
+- **AI Question Generation** — Teacher: generate MCQ quizzes & final-exam questions from course content (Gemini primary, Cline fallback)
+- **AI Course Landing Writer** — Teacher: generate description, learning outcomes, prerequisites, highlights, audience, tags & FAQs in one click
 
 ### Event-Driven Notifications (NEW)
 

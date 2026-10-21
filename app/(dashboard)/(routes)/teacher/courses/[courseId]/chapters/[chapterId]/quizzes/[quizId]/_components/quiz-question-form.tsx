@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/select";
 import { Pencil } from "lucide-react";
 import ChapterQuestionsList from "./quiz-question-list-form";
+import AiQuestionGenerator from "@/components/ai/ai-question-generator";
 
 enum QuestionType {
     NORMAL = "NORMAL",
@@ -286,6 +287,25 @@ export const QuizQuestionsForm = ({
                             <Button variant="ghost" onClick={() => append({ text: "", type: QuestionType.NORMAL, option1: "", option2: "", option3: "", option4: "", answer: "" })}>
                                 Add a question
                             </Button>
+                            <AiQuestionGenerator
+                                target="quiz"
+                                courseId={courseId}
+                                chapterId={chapterId}
+                                quizId={quizId}
+                                onInsert={(qs) =>
+                                    qs.forEach((q) =>
+                                        append({
+                                            text: q.text ?? "",
+                                            type: QuestionType.MCQ,
+                                            option1: q.option1 ?? "",
+                                            option2: q.option2 ?? "",
+                                            option3: q.option3 ?? "",
+                                            option4: q.option4 ?? "",
+                                            answer: q.answer ?? "",
+                                        }),
+                                    )
+                                }
+                            />
                         </div>
                     </form>
                 </Form>

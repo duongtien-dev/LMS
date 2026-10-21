@@ -24,6 +24,7 @@ import { Banner } from "@/components/banner";
 import { CategoryForm } from "./_components/category-form";
 import { ChaptersForm } from "./_components/chapters-form";
 import { Actions } from "./_components/actions";
+import { AiCourseContentGenerator } from "@/components/ai/ai-course-content-generator";
 import { LiveSessionForm } from "./_components/live-session-form";
 import { PriceForm } from "./_components/price-form";
 import { LearningOutcomesForm } from "./_components/learning-outcomes-form";
@@ -220,11 +221,17 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
               {t("complete_fields", { completionText })}
             </span>
           </div>
-          <Actions
-            disabled={!isComplete}
-            courseId={params.courseId}
-            isPublished={course.isPublished}
-          />
+          <div className="flex items-center gap-x-2">
+            <AiCourseContentGenerator
+              courseId={course.id}
+              courseTitle={course.title}
+            />
+            <Actions
+              disabled={!isComplete}
+              courseId={params.courseId}
+              isPublished={course.isPublished}
+            />
+          </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16">
           <div>

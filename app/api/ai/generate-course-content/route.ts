@@ -1,0 +1,175 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+
+import { generateJSON, isAIConfigured, AIError } from "@/lib/ai";
+import { currentUser } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { rateLimiter, RateLimitPreset } from "@/lib/rate-limiter";
+
+// LLM calls are slow; give Vercel enough time for generate + repair retry
+export const maxDuration = 60;
+
+const bodySchema = z.object({
+  courseId: z.string().min(1),
+  /** Optional topic / positioning notes from the teacher */
+  topic: z.string().max(4_000).optional(),
+  tone: z.enum(["professional", "friendly", "casual"]).default("professional"),
+  language: z.enum(["vi", "en"]).default("vi"),
+});
+
+const landingContentSchema = z.object({
+  description: z.string().min(20).max(2_000),
+  learningOutcomes: z.array(z.string().min(3)).min(3).max(8),
+  courseObjectives: z.array(z.string().min(3)).min(2).max(6),
+  prerequisites: z.array(z.string().min(2)).min(1).max(6),
+  highlights: z.array(z.string().min(3)).min(3).max(8),
+  whoIsThisFor: z.array(z.string().min(2)).min(2).max(6),
+  projectsIncluded: z.array(z.string().min(2)).max(5),
+  tags: z.array(z.string().min(2).max(40)).min(3).max(8),
+  faqs: z
+    .array(
+      z.object({
+        question: z.string().min(4).max(300),
+        answer: z.string().min(10).max(1_000),
+      }),
+    )
+    .min(3)
+    .max(6),
+});
+
+/**
+ * POST /api/ai/generate-course-content
+ * Generates a full course landing package (description, learning outcomes,
+ * objectives, prerequisites, highlights, target audience, projects, tags,
+ * FAQs) grounded in the course's own data. Preview-only: the client saves
+ * through the existing PATCH /api/courses/[courseId].
+ */
+export async function POST(req: NextRequest) {
+  try {
+    const user = await currentUser();
+    if (!user?.id) {
+      return new NextResponse("Unauthorized", { status: 401 });
+    }
+
+    const limit = rateLimiter.check(
+      `ai:${user.id}`,
+      RateLimitPreset.ai.maxRequests,
+      RateLimitPreset.ai.windowMs,
+    );
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Too many AI requests. Please try again in a minute." },
+        { status: 429, headers: { "Retry-After": "60" } },
+      );
+    }
+
+    if (!isAIConfigured()) {
+      return NextResponse.json(
+        {
+          error:
+            "AI is not configured. Set GEMINI_API_KEY and/or CLINE_API_KEY.",
+        },
+        { status: 503 },
+      );
+    }
+
+    const parsed = bodySchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid request", issues: parsed.error.issues },
+        { status: 400 },
+      );
+    }
+    const body = parsed.data;
+
+    // Only the course owner may generate content for it
+    const course = await db.course.findUnique({
+      where: { id: body.courseId, userId: user.id },
+      select: {
+        title: true,
+        description: true,
+        category: { select: { name: true } },
+        chapters: {
+          orderBy: { position: "asc" },
+          select: { title: true, isPublished: true },
+        },
+      },
+    });
+    if (!course) {
+      return new NextResponse("Unauthorized", { status: 401 });
+    }
+
+    const languageName = body.language === "vi" ? "Vietnamese" : "English";
+
+    const chapterTitles = course.chapters
+      .filter((c) => c.isPublished)
+      .map((c) => c.title);
+
+    const contextParts = [
+      `Course title: ${course.title}`,
+      course.description ? `Current description: ${course.description}` : "",
+      course.category ? `Category: ${course.category.name}` : "",
+      chapterTitles.length
+        ? `Published chapters: ${chapterTitles.join("; ")}`
+        : "",
+    ].filter(Boolean);
+
+    if (body.topic?.trim()) {
+      contextParts.push(
+        `Instructor's notes about the course:\n${body.topic.trim()}`,
+      );
+    }
+
+    const systemPrompt =
+      "You are an expert course marketing copywriter for an online course marketplace. " +
+      `Write every field in ${languageName}, tone: ${body.tone}. ` +
+      "Rules: ground every claim in the provided material — never invent certifications, tools, or job guarantees; " +
+      "learning outcomes start with a strong verb (Build/Master/Create...); " +
+      "faqs must be realistic pre-sales questions (certificate? refund? experience needed? time per week?); " +
+      "tags are short lowercase keywords; projectsIncluded may be an empty array if the material mentions no projects. " +
+      'Respond with JSON only, shaped as: {"description":"...","learningOutcomes":["..."],"courseObjectives":["..."],"prerequisites":["..."],"highlights":["..."],"whoIsThisFor":["..."],"projectsIncluded":["..."],"tags":["..."],"faqs":[{"question":"...","answer":"..."}]}.';
+
+    const userPrompt =
+      `Material:\n${contextParts.join("\n")}\n\n` +
+      "Generate the complete course landing content.";
+
+    const { data, result } = await generateJSON(
+      landingContentSchema,
+      [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+      { temperature: 0.8, maxTokens: 4096 },
+    );
+
+    console.log(
+      `[AI_GENERATE_COURSE_CONTENT] ${result.provider}/${result.model} → landing package ` +
+        `(fallback=${result.fallbackUsed}, ${result.latencyMs}ms)`,
+    );
+
+    return NextResponse.json({
+      content: data,
+      meta: {
+        provider: result.provider,
+        model: result.model,
+        fallbackUsed: result.fallbackUsed,
+        latencyMs: result.latencyMs,
+        usage: result.usage ?? null,
+      },
+    });
+  } catch (error) {
+    if (error instanceof AIError) {
+      console.warn(
+        "[AI_GENERATE_COURSE_CONTENT] providers failed:",
+        error.attempts,
+      );
+      return NextResponse.json(
+        { error: "AI generation failed. Please try again." },
+        { status: 502 },
+      );
+    }
+    console.log("[AI_GENERATE_COURSE_CONTENT]", error);
+    return new NextResponse("Internal Error", { status: 500 });
+  }
+}
+
