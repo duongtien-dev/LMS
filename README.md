@@ -40,6 +40,8 @@ A production-grade, full-featured Learning Management System built with Next.js 
 - **AI Course Landing Writer** — Teacher: generate description, learning outcomes, prerequisites, highlights, audience, tags & FAQs in one click
 - **AI Study Assistant** — Student: streaming course-scoped Q&A chat (answers grounded in chapters + discussion best answers)
 
+> 📄 Tài liệu chi tiết kiến trúc, API contract & test: [docs/ai-features/AI_FEATURES.md](docs/ai-features/AI_FEATURES.md)
+
 ### Event-Driven Notifications (NEW)
 
 - **Real-time SSE** — Server-Sent Events for instant notification delivery (replaces polling)
