@@ -28,6 +28,7 @@ export {
   type CourseEnrolledPayload,
   type CourseCompletedPayload,
   type CourseChapterAddedPayload,
+  type ChapterStartedPayload,
   // Live Session Events
   type LiveSessionStartedPayload,
   type LiveSessionEndedPayload,

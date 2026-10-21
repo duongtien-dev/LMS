@@ -245,6 +245,13 @@ export function registerNotificationHandlers(): void {
     });
   });
 
+  eventBus.on(EventName.CHAPTER_STARTED, async (payload) => {
+    // Log chapter started for teacher awareness (no notification needed - too noisy)
+    console.log(
+      `[Event] Chapter started: ${payload.studentName} started "${payload.chapterTitle}" in "${payload.courseTitle}"`
+    );
+  });
+
   // ─── Live Session Events ──────────────────────────────────────────────
 
   eventBus.on(EventName.LIVE_SESSION_STARTED, async (payload) => {

@@ -22,6 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import DoughnutChart from "@/app/(dashboard)/_components/doughnutChart";
 import BarChart from "@/app/(dashboard)/_components/barChart";
+import { LearningStreakCard } from "@/components/learning/learning-streak-card";
 import { getTranslations } from "next-intl/server";
 
 const StudentDashboard = async () => {
@@ -219,7 +220,7 @@ const StudentDashboard = async () => {
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left: Overall Progress Breakdown */}
         <DoughnutChart
           title={t("overall_progress")}
@@ -230,12 +231,15 @@ const StudentDashboard = async () => {
           ]}
         />
 
-        {/* Right: Progress by Recent Courses */}
+        {/* Middle: Progress by Recent Courses */}
         <BarChart
           title={t("chart_recent_progress")}
           labels={recentCourses.map((c) => c.title)}
           data={recentCourses.map((c) => Math.round(c.progress))}
         />
+
+        {/* Right: Learning Streak */}
+        <LearningStreakCard />
       </div>
 
       {/* Quick Actions */}

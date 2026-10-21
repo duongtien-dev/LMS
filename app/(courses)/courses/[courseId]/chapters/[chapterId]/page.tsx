@@ -41,6 +41,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { UniversalNotes } from "@/components/notes/universal-notes";
+import { LearningTracker } from "@/components/learning/learning-tracker";
 
 const ChapterIdPage = async ({
   params,
@@ -213,6 +214,11 @@ const ChapterIdPage = async ({
     <div>
       {/* Handle automatic purchase completion from Stripe success redirect */}
       <CheckoutSuccessHandler courseId={params.courseId} userId={userId} />
+
+      {/* Proactive learning tracker - tracks time spent and chapter start */}
+      {!isLocked && (purchased || isInstructor) && (
+        <LearningTracker courseId={params.courseId} chapterId={params.chapterId} />
+      )}
 
       <div>
         {userProgress?.isCompleted && (

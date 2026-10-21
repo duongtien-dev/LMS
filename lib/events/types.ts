@@ -46,6 +46,7 @@ export enum EventName {
   COURSE_ENROLLED = "course.enrolled",
   COURSE_COMPLETED = "course.completed",
   COURSE_CHAPTER_ADDED = "course.chapter.added",
+  CHAPTER_STARTED = "chapter.started",
 
   // Live Session Events
   LIVE_SESSION_STARTED = "live.session.started",
@@ -138,6 +139,16 @@ export interface CourseChapterAddedPayload extends BaseEventPayload {
   courseTitle: string;
   chapterId: string;
   chapterTitle: string;
+}
+
+// Chapter Started Event
+export interface ChapterStartedPayload extends BaseEventPayload {
+  courseId: string;
+  courseTitle: string;
+  chapterId: string;
+  chapterTitle: string;
+  studentId: string;
+  studentName: string;
 }
 
 // Live Session Events
@@ -372,6 +383,7 @@ export interface EventMap {
   [EventName.COURSE_ENROLLED]: CourseEnrolledPayload;
   [EventName.COURSE_COMPLETED]: CourseCompletedPayload;
   [EventName.COURSE_CHAPTER_ADDED]: CourseChapterAddedPayload;
+  [EventName.CHAPTER_STARTED]: ChapterStartedPayload;
 
   [EventName.LIVE_SESSION_STARTED]: LiveSessionStartedPayload;
   [EventName.LIVE_SESSION_ENDED]: LiveSessionEndedPayload;

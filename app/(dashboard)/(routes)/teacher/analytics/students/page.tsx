@@ -17,6 +17,7 @@ import {
   Calendar
 } from "lucide-react";
 import { FaUser } from "react-icons/fa";
+import { InactiveStudentsCard } from "@/components/learning/inactive-students-card";
 
 interface StudentData {
   totalStudents: number;
@@ -257,6 +258,11 @@ export default function StudentsPage() {
             ))}
           </CardContent>
         </Card>
+      </div>
+
+      {/* Inactive Students Alert */}
+      <div className="grid gap-6 lg:grid-cols-1">
+        <InactiveStudentsCard />
       </div>
 
       {/* Student Engagement Stats */}
