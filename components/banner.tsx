@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircleIcon } from "lucide-react"
+import { AlertTriangle, CheckCircleIcon, XCircle } from "lucide-react"
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ const bannerVariants = cva(
       variant: {
         warning: "bg-yellow-200/80 border-yellow-30 text-primary",
         success: "bg-emerald-700 border-emerald-800 text-secondary",
+        destructive: "bg-red-200/80 border-red-300 text-red-900",
       }
     },
     defaultVariants: {
@@ -25,6 +26,7 @@ interface BannerProps extends VariantProps<typeof bannerVariants> {
 const iconMap = {
   warning: AlertTriangle,
   success: CheckCircleIcon,
+  destructive: XCircle,
 };
 
 export const Banner = ({

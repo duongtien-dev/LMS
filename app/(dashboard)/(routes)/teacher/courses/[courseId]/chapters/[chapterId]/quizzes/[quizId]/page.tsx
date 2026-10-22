@@ -5,6 +5,7 @@ import { ArrowLeft, CircleHelp, LayoutDashboard } from "lucide-react";
 import { db } from "@/lib/db";
 import { IconBadge } from "@/components/icon-badge";
 import { Banner } from "@/components/banner";
+import { CompletionStatusTooltip } from "@/components/completion-status-tooltip";
 
 import { QuizTitleForm } from "./_components/quiz-title-form";
 import { QuizTimelineForm } from "./_components/quiz-timeline-form";
@@ -37,18 +38,23 @@ const QuizIdPage = async ({
     return redirect("/")
   }
 
-  const requiredFields = [
-    quiz.title,
-    quiz.timeline,
-    quiz.questions.length > 0
+  const completionFields = [
+    { label: "Quiz title", completed: Boolean(quiz.title) },
+    { label: "Quiz timeline", completed: Boolean(quiz.timeline) },
+    {
+      label: "At least one question",
+      completed: quiz.questions.length > 0,
+    },
   ];
 
-  const totalFields = requiredFields.length;
-  const completedFields = requiredFields.filter(Boolean).length;
+  const totalFields = completionFields.length;
+  const completedFields = completionFields.filter(
+    (field) => field.completed
+  ).length;
 
   const completionText = `(${completedFields}/${totalFields})`;
 
-  const isComplete = requiredFields.every(Boolean);
+  const isComplete = completionFields.every((field) => field.completed);
 
   return (
     <>
@@ -73,9 +79,15 @@ const QuizIdPage = async ({
                 <h1 className="text-2xl font-medium">
                   Quiz Editing
                 </h1>
-                <span className="text-sm text-slate-700">
-                  Complete all fields {completionText}
-                </span>
+                <CompletionStatusTooltip
+                  fields={completionFields}
+                  title="Required fields"
+                  allCompletedText="All required fields are completed"
+                >
+                  <span className="text-sm text-slate-700">
+                    Complete all fields {completionText}
+                  </span>
+                </CompletionStatusTooltip>
               </div>
               <QuizActions
                 disabled={!isComplete}

@@ -23,6 +23,8 @@ export async function GET() {
         purchases: {
           select: {
             amount: true,
+            teacherEarning: true,
+            platformFee: true,
             userId: true,
             createdAt: true,
             paymentStatus: true,
@@ -49,11 +51,12 @@ export async function GET() {
       },
     });
 
-    // Calculate total earnings
+    // Calculate total earnings (teacher share after platform fee;
+    // fall back to full amount for legacy purchases without a recorded split)
     const totalEarnings = courses.reduce((total: number, course) => {
       const courseEarnings = course.purchases
         .filter((purchase: any) => purchase.paymentStatus === "completed")
-        .reduce((sum: number, purchase: any) => sum + (purchase.amount || 0), 0);
+        .reduce((sum: number, purchase: any) => sum + (purchase.teacherEarning ?? purchase.amount ?? 0), 0);
       return total + courseEarnings;
     }, 0);
 
@@ -66,7 +69,7 @@ export async function GET() {
           purchase.paymentStatus === "completed" && 
           new Date(purchase.createdAt) >= currentMonth
       );
-      const monthlySum = monthlyPurchases.reduce((sum: number, purchase: any) => sum + (purchase.amount || 0), 0);
+      const monthlySum = monthlyPurchases.reduce((sum: number, purchase: any) => sum + (purchase.teacherEarning ?? purchase.amount ?? 0), 0);
       return total + monthlySum;
     }, 0);
 

@@ -13,6 +13,7 @@ import {
   ArrowDownRight
 } from "lucide-react";
 import { OverviewChart } from "../_components/overview-chart";
+import { PayoutSection } from "../_components/payout-section";
 import { useTranslations } from "next-intl";
 
 interface EarningsData {
@@ -101,6 +102,9 @@ export default function EarningsPage() {
           {t("this_month_badge", { amount: data?.monthlyEarnings?.toFixed(2) || 0 })}
         </Badge>
       </div>
+
+      {/* Payout / revenue share */}
+      <PayoutSection />
 
       {/* Key Metrics */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">

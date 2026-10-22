@@ -92,6 +92,9 @@ interface AdminAnalyticsSummaryResponse {
   totalEnrollments: number;
   totalRevenue: number;
   monthlyRevenue: number;
+  totalPlatformFee: number;
+  monthlyPlatformFee: number;
+  totalTeacherEarning: number;
   completionRate: number;
   topCourses: {
     id: string;

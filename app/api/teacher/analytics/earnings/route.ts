@@ -23,6 +23,7 @@ export async function GET() {
           },
           select: {
             amount: true,
+            teacherEarning: true,
             createdAt: true,
           },
         },
@@ -48,7 +49,7 @@ export async function GET() {
             new Date(purchase.createdAt) >= date && 
             new Date(purchase.createdAt) < nextMonth
         );
-        return total + monthPurchases.reduce((sum, purchase) => sum + (purchase.amount || 0), 0);
+        return total + monthPurchases.reduce((sum, purchase) => sum + (purchase.teacherEarning ?? purchase.amount ?? 0), 0);
       }, 0);
 
       monthlyEarnings.push({
@@ -60,7 +61,7 @@ export async function GET() {
     // Get top performing courses
     const topCourses = courses
       .map(course => {
-        const totalEarnings = course.purchases.reduce((sum, purchase) => sum + (purchase.amount || 0), 0);
+        const totalEarnings = course.purchases.reduce((sum, purchase) => sum + (purchase.teacherEarning ?? purchase.amount ?? 0), 0);
         const avgRating = course.ratings.length > 0 
           ? course.ratings.reduce((sum, rating) => sum + rating.rating, 0) / course.ratings.length 
           : 0;

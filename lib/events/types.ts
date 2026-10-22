@@ -47,6 +47,8 @@ export enum EventName {
   COURSE_COMPLETED = "course.completed",
   COURSE_CHAPTER_ADDED = "course.chapter.added",
   CHAPTER_STARTED = "chapter.started",
+  COURSE_SUBMITTED_FOR_REVIEW = "course.submitted.for.review",
+  COURSE_REVIEWED = "course.reviewed",
 
   // Live Session Events
   LIVE_SESSION_STARTED = "live.session.started",
@@ -78,6 +80,8 @@ export enum EventName {
   // Payment Events
   PAYMENT_COMPLETED = "payment.completed",
   PAYMENT_FAILED = "payment.failed",
+  PAYOUT_REQUESTED = "payout.requested",
+  PAYOUT_PROCESSED = "payout.processed",
 
   // Discussion Events
   DISCUSSION_REPLY = "discussion.reply",
@@ -116,6 +120,23 @@ export interface CourseUpdatedPayload extends BaseEventPayload {
   courseId: string;
   courseTitle: string;
   changes: string[];
+}
+
+// Content moderation: teacher submits course for admin review
+export interface CourseSubmittedForReviewPayload extends BaseEventPayload {
+  courseId: string;
+  courseTitle: string;
+  teacherId: string;
+  teacherName: string;
+}
+
+// Content moderation: admin approved/rejected a course
+export interface CourseReviewedPayload extends BaseEventPayload {
+  courseId: string;
+  courseTitle: string;
+  teacherId: string;
+  action: "approved" | "rejected";
+  comment?: string;
 }
 
 export interface CourseEnrolledPayload extends BaseEventPayload {
@@ -314,6 +335,22 @@ export interface PaymentFailedPayload extends BaseEventPayload {
   reason?: string;
 }
 
+// Payout events (platform pays teacher after revenue share)
+export interface PayoutRequestedPayload extends BaseEventPayload {
+  payoutId: string;
+  teacherId: string;
+  teacherName: string;
+  amount: number;
+}
+
+export interface PayoutProcessedPayload extends BaseEventPayload {
+  payoutId: string;
+  teacherId: string;
+  amount: number;
+  status: "approved" | "rejected" | "paid";
+  adminNote?: string;
+}
+
 // Discussion Events
 export interface DiscussionReplyPayload extends BaseEventPayload {
   discussionId: string;
@@ -384,6 +421,8 @@ export interface EventMap {
   [EventName.COURSE_COMPLETED]: CourseCompletedPayload;
   [EventName.COURSE_CHAPTER_ADDED]: CourseChapterAddedPayload;
   [EventName.CHAPTER_STARTED]: ChapterStartedPayload;
+  [EventName.COURSE_SUBMITTED_FOR_REVIEW]: CourseSubmittedForReviewPayload;
+  [EventName.COURSE_REVIEWED]: CourseReviewedPayload;
 
   [EventName.LIVE_SESSION_STARTED]: LiveSessionStartedPayload;
   [EventName.LIVE_SESSION_ENDED]: LiveSessionEndedPayload;
@@ -409,6 +448,8 @@ export interface EventMap {
 
   [EventName.PAYMENT_COMPLETED]: PaymentCompletedPayload;
   [EventName.PAYMENT_FAILED]: PaymentFailedPayload;
+  [EventName.PAYOUT_REQUESTED]: PayoutRequestedPayload;
+  [EventName.PAYOUT_PROCESSED]: PayoutProcessedPayload;
 
   [EventName.DISCUSSION_REPLY]: DiscussionReplyPayload;
   [EventName.DISCUSSION_MENTION]: DiscussionMentionPayload;

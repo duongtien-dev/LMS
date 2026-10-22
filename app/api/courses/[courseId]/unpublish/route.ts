@@ -26,6 +26,21 @@ export async function PATCH(
       return new NextResponse("Not found", { status: 404 });
     }
 
+    // Withdraw review request if pending → back to draft
+    if (!course.isPublished && course.reviewStatus === "pending") {
+      const withdrawnCourse = await db.course.update({
+        where: {
+          id: params.courseId,
+          userId,
+        },
+        data: {
+          reviewStatus: "draft",
+        }
+      });
+
+      return NextResponse.json({ ...withdrawnCourse, withdrawn: true });
+    }
+
     const unpublishedCourse = await db.course.update({
       where: {
         id: params.courseId,

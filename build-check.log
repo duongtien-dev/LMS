@@ -1,0 +1,2306 @@
+
+> lms-project@0.1.0 build
+> next build
+
+ ⚠ You are using a non-standard "NODE_ENV" value in your environment. This creates inconsistencies in the project and is strongly advised against. Read more: https://nextjs.org/docs/messages/non-standard-node-env
+  ▲ Next.js 14.2.35
+  - Environments: .env
+  - Experiments (use with caution):
+    · missingSuspenseWithCSRBailout
+
+   Creating an optimized production build ...
+   Using tsconfig file: ./tsconfig.json
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of D:\project\LMS\node_modules\next-intl\dist\esm\production\extractor\format\index.js for build dependencies failed at 'import(t(c).href)'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of D:\project\LMS\node_modules\next-intl\dist\esm\production\extractor\format\index.js for build dependencies failed at 'import(t(c).href)'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of D:\project\LMS\node_modules\next-intl\dist\esm\production\extractor\format\index.js for build dependencies failed at 'import(t(c).href)'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+ ✓ Compiled successfully
+   Skipping validation of types
+   Skipping linting
+   Collecting page data ...
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+   Generating static pages (0/92) ...
+[ASSIGNMENTS_CALENDAR] n [Error]: Dynamic server usage: Route /api/assignments/calendar couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at l (D:\project\LMS\.next\server\app\api\assignments\calendar\route.js:1:972)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093)
+    at ProxyTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18854) {
+  description: "Route /api/assignments/calendar couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[CHECK_ROLE] n [Error]: Dynamic server usage: Route /api/auth/check-role couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at a (D:\project\LMS\.next\server\app\api\courses\[courseId]\certificate-template\requirements\route.js:1:5578)
+    at l (D:\project\LMS\.next\server\app\api\auth\check-role\route.js:1:961)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093) {
+  description: "Route /api/auth/check-role couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[STUDENT_PERFORMANCE] n [Error]: Dynamic server usage: Route /api/student/performance couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at a (D:\project\LMS\.next\server\app\api\assignments\submissions\[submissionId]\grade\route.js:1:5989)
+    at d (D:\project\LMS\.next\server\app\api\student\performance\route.js:1:974)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093) {
+  description: "Route /api/student/performance couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[MY_NOTES_GET] n [Error]: Dynamic server usage: Route /api/my-notes couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at a (D:\project\LMS\.next\server\chunks\1109.js:1:3231)
+    at d (D:\project\LMS\.next\server\app\api\my-notes\route.js:1:973)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093) {
+  description: "Route /api/my-notes couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+   Generating static pages (23/92) 
+[REVIEWS_ANALYTICS] n [Error]: Dynamic server usage: Route /api/teacher/analytics/reviews couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at d (D:\project\LMS\.next\server\app\api\teacher\analytics\reviews\route.js:1:974)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093)
+    at ProxyTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18854) {
+  description: "Route /api/teacher/analytics/reviews couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[ANALYTICS_SUMMARY] n [Error]: Dynamic server usage: Route /api/teacher/analytics/summary couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at d (D:\project\LMS\.next\server\app\api\teacher\analytics\summary\route.js:1:972)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093)
+    at ProxyTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18854) {
+  description: "Route /api/teacher/analytics/summary couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[TOTAL COURSES] n [Error]: Dynamic server usage: Route /api/teacher/analytics/total-courses couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at t (D:\project\LMS\.next\server\app\api\assignments\[assignmentId]\verify\route.js:1:5556)
+    at d (D:\project\LMS\.next\server\app\api\teacher\analytics\total-courses\route.js:1:971)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093) {
+  description: "Route /api/teacher/analytics/total-courses couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[TOTAL STUDENTS] n [Error]: Dynamic server usage: Route /api/teacher/analytics/total-students couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at t (D:\project\LMS\.next\server\app\api\assignments\[assignmentId]\submissions\route.js:1:5416)
+    at d (D:\project\LMS\.next\server\app\api\teacher\analytics\total-students\route.js:1:974)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093) {
+  description: "Route /api/teacher/analytics/total-students couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[EARNINGS_ANALYTICS] n [Error]: Dynamic server usage: Route /api/teacher/analytics/earnings couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at d (D:\project\LMS\.next\server\app\api\teacher\analytics\earnings\route.js:1:974)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093)
+    at ProxyTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18854) {
+  description: "Route /api/teacher/analytics/earnings couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[TEACHER_ANALYTICS] n [Error]: Dynamic server usage: Route /api/teacher/analytics couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at s (D:\project\LMS\.next\server\chunks\4041.js:1:8867)
+    at d (D:\project\LMS\.next\server\app\api\teacher\analytics\route.js:1:974)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093) {
+  description: "Route /api/teacher/analytics couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[ADMIN_ANALYTICS_SUMMARY] n [Error]: Dynamic server usage: Route /api/admin/analytics/summary couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at m (D:\project\LMS\.next\server\app\api\admin\analytics\summary\route.js:1:984)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093)
+    at ProxyTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18854) {
+  description: "Route /api/admin/analytics/summary couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/_not-found". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/auth". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard/progress". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard/certificates". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/admin/auth". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/admin/auth/register". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+Error: <Html> should not be imported outside of pages/_document.
+Read more: https://nextjs.org/docs/messages/no-document-import-in-page
+    at Q (D:\project\LMS\node_modules\next\dist\compiled\next-server\pages.runtime.prod.js:16:5430)
+    at I (D:\project\LMS\.next\server\chunks\1682.js:6:1263)
+    at renderWithHooks (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5658:16)
+    at renderIndeterminateComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5732:15)
+    at renderElement (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5957:7)
+    at renderNodeDestructiveImpl (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:6115:11)
+    at renderNodeDestructive (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:6087:14)
+    at finishClassComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5688:3)
+    at renderClassComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5696:3)
+    at renderElement (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5954:7)
+
+Error occurred prerendering page "/500". Read more: https://nextjs.org/docs/messages/prerender-error
+
+Error: <Html> should not be imported outside of pages/_document.
+Read more: https://nextjs.org/docs/messages/no-document-import-in-page
+    at Q (D:\project\LMS\node_modules\next\dist\compiled\next-server\pages.runtime.prod.js:16:5430)
+    at I (D:\project\LMS\.next\server\chunks\1682.js:6:1263)
+    at renderWithHooks (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5658:16)
+    at renderIndeterminateComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5732:15)
+    at renderElement (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5957:7)
+    at renderNodeDestructiveImpl (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:6115:11)
+    at renderNodeDestructive (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:6087:14)
+    at finishClassComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5688:3)
+    at renderClassComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5696:3)
+    at renderElement (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5954:7)
+Error: <Html> should not be imported outside of pages/_document.
+Read more: https://nextjs.org/docs/messages/no-document-import-in-page
+    at Q (D:\project\LMS\node_modules\next\dist\compiled\next-server\pages.runtime.prod.js:16:5430)
+    at I (D:\project\LMS\.next\server\chunks\1682.js:6:1263)
+    at renderWithHooks (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5658:16)
+    at renderIndeterminateComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5732:15)
+    at renderElement (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5957:7)
+    at renderNodeDestructiveImpl (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:6115:11)
+    at renderNodeDestructive (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:6087:14)
+    at finishClassComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5688:3)
+    at renderClassComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5696:3)
+    at renderElement (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5954:7)
+
+Error occurred prerendering page "/404". Read more: https://nextjs.org/docs/messages/prerender-error
+
+Error: <Html> should not be imported outside of pages/_document.
+Read more: https://nextjs.org/docs/messages/no-document-import-in-page
+    at Q (D:\project\LMS\node_modules\next\dist\compiled\next-server\pages.runtime.prod.js:16:5430)
+    at I (D:\project\LMS\.next\server\chunks\1682.js:6:1263)
+    at renderWithHooks (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5658:16)
+    at renderIndeterminateComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5732:15)
+    at renderElement (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5957:7)
+    at renderNodeDestructiveImpl (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:6115:11)
+    at renderNodeDestructive (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:6087:14)
+    at finishClassComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5688:3)
+    at renderClassComponent (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5696:3)
+    at renderElement (D:\project\LMS\node_modules\react-dom\cjs\react-dom-server.browser.development.js:5954:7)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/auth/admin/login". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/auth/admin/register". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+   Generating static pages (46/92) 
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/auth/new-verification". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard/announcements". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard/messages". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard/assignments". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/auth/student/login". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard/live-classes". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/browse". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/auth/teacher/register". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/auth/error". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/auth/teacher/login". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/auth/student/register". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/collections/watch-later". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/collections/favorites". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard/my-courses". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard/quizzes". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/student/all-notes". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/analytics/reviews". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/analytics/students". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/client". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/analytics/performance". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/analytics/courses". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/server". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/student/dashboard". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/create". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/courses". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/analytics". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+   Generating static pages (69/92) 
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/instructors". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+[EventSystem] Initializing event-driven notification system...
+[NotificationService] Registering event handlers...
+[NotificationService] All event handlers registered successfully.
+[EventSystem] Event system initialized successfully.
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/student/analytics". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/dashboard/my-notes". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/analytics/earnings". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+[ADMIN_PAYOUTS_GET] n [Error]: Dynamic server usage: Route /api/admin/payouts couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at l (D:\project\LMS\.next\server\chunks\8948.js:1:37220)
+    at d (D:\project\LMS\.next\server\chunks\3314.js:1:1502)
+    at D:\project\LMS\.next\server\chunks\316.js:404:60433
+    at p (D:\project\LMS\.next\server\app\api\admin\payouts\route.js:1:984)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-route.runtime.prod.js:6:38417
+    at D:\project\LMS\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093)
+    at ProxyTracer.startActiveSpan (D:\project\LMS\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18854) {
+  description: "Route /api/admin/payouts couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/admin/dashboard". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/admin/users". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/admin/courses". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/admin/settings". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/settings". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/dashboard". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/admin". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/admin/payouts". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/profile". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/admin/analytics". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908) {
+  digest: '3545471014'
+}
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+
+Error occurred prerendering page "/teacher/announcements". Read more: https://nextjs.org/docs/messages/prerender-error
+
+TypeError: Cannot read properties of null (reading 'useContext')
+    at t.useContext (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:12:109421)
+    at f (D:\project\LMS\.next\server\chunks\6404.js:1:23402)
+    at p (D:\project\LMS\.next\server\chunks\6404.js:1:15304)
+    at au (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:10446)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:15122
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+    at a_ (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:49776)
+    at ab (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:11808)
+    at D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16871
+    at aw (D:\project\LMS\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:16908)
+ ✓ Generating static pages (92/92)
+
+> Export encountered errors on following paths:
+	/(auth)/(routes)/admin/auth/page: /admin/auth
+	/(auth)/(routes)/admin/auth/register/page: /admin/auth/register
+	/(auth)/(routes)/auth/admin/login/page: /auth/admin/login
+	/(auth)/(routes)/auth/admin/register/page: /auth/admin/register
+	/(auth)/(routes)/auth/error/page: /auth/error
+	/(auth)/(routes)/auth/new-verification/page: /auth/new-verification
+	/(auth)/(routes)/auth/page: /auth
+	/(auth)/(routes)/auth/student/login/page: /auth/student/login
+	/(auth)/(routes)/auth/student/register/page: /auth/student/register
+	/(auth)/(routes)/auth/teacher/login/page: /auth/teacher/login
+	/(auth)/(routes)/auth/teacher/register/page: /auth/teacher/register
+	/(dashboard)/(routes)/(root)/browse/page: /browse
+	/(dashboard)/(routes)/(root)/collections/favorites/page: /collections/favorites
+	/(dashboard)/(routes)/(root)/collections/watch-later/page: /collections/watch-later
+	/(dashboard)/(routes)/(root)/dashboard/announcements/page: /dashboard/announcements
+	/(dashboard)/(routes)/(root)/dashboard/assignments/page: /dashboard/assignments
+	/(dashboard)/(routes)/(root)/dashboard/certificates/page: /dashboard/certificates
+	/(dashboard)/(routes)/(root)/dashboard/live-classes/page: /dashboard/live-classes
+	/(dashboard)/(routes)/(root)/dashboard/messages/page: /dashboard/messages
+	/(dashboard)/(routes)/(root)/dashboard/my-courses/page: /dashboard/my-courses
+	/(dashboard)/(routes)/(root)/dashboard/progress/page: /dashboard/progress
+	/(dashboard)/(routes)/(root)/dashboard/quizzes/page: /dashboard/quizzes
+	/(dashboard)/(routes)/(root)/instructors/page: /instructors
+	/(dashboard)/(routes)/dashboard/my-notes/page: /dashboard/my-notes
+	/(dashboard)/(routes)/dashboard/page: /dashboard
+	/(dashboard)/(routes)/student/all-notes/page: /student/all-notes
+	/(dashboard)/(routes)/student/analytics/page: /student/analytics
+	/(dashboard)/(routes)/student/dashboard/page: /student/dashboard
+	/(dashboard)/(routes)/teacher/analytics/courses/page: /teacher/analytics/courses
+	/(dashboard)/(routes)/teacher/analytics/earnings/page: /teacher/analytics/earnings
+	/(dashboard)/(routes)/teacher/analytics/page: /teacher/analytics
+	/(dashboard)/(routes)/teacher/analytics/performance/page: /teacher/analytics/performance
+	/(dashboard)/(routes)/teacher/analytics/reviews/page: /teacher/analytics/reviews
+	/(dashboard)/(routes)/teacher/analytics/students/page: /teacher/analytics/students
+	/(dashboard)/(routes)/teacher/announcements/page: /teacher/announcements
+	/(dashboard)/(routes)/teacher/courses/page: /teacher/courses
+	/(dashboard)/(routes)/teacher/create/page: /teacher/create
+	/(dashboard)/(routes)/teacher/dashboard/page: /teacher/dashboard
+	/(protected)/client/page: /client
+	/(protected)/profile/page: /profile
+	/(protected)/server/page: /server
+	/(protected)/settings/page: /settings
+	/_error: /404
+	/_error: /500
+	/_not-found/page: /_not-found
+	/admin/analytics/page: /admin/analytics
+	/admin/courses/page: /admin/courses
+	/admin/dashboard/page: /admin/dashboard
+	/admin/page: /admin
+	/admin/payouts/page: /admin/payouts
+	/admin/settings/page: /admin/settings
+	/admin/users/page: /admin/users
+	/page: /

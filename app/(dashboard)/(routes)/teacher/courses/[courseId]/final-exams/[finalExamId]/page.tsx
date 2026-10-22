@@ -5,6 +5,7 @@ import { ArrowLeft, CircleHelp, LayoutDashboard } from "lucide-react";
 import { db } from "@/lib/db";
 import { IconBadge } from "@/components/icon-badge";
 import { Banner } from "@/components/banner";
+import { CompletionStatusTooltip } from "@/components/completion-status-tooltip";
 
 import { FinalExamTitleForm } from "./_components/final-exam-title-form";
 import { FinalExamTimelineForm } from "./_components/final-exam-timeline-form";
@@ -41,18 +42,23 @@ const FinalExamIdPage = async ({
     return redirect("/")
   }
 
-  const requiredFields = [
-    finalExam.title,
-    finalExam.timeLimit,
-    finalExam.questions.length > 0
+  const completionFields = [
+    { label: "Final exam title", completed: Boolean(finalExam.title) },
+    { label: "Time limit", completed: Boolean(finalExam.timeLimit) },
+    {
+      label: "At least one question",
+      completed: finalExam.questions.length > 0,
+    },
   ];
 
-  const totalFields = requiredFields.length;
-  const completedFields = requiredFields.filter(Boolean).length;
+  const totalFields = completionFields.length;
+  const completedFields = completionFields.filter(
+    (field) => field.completed
+  ).length;
 
   const completionText = `(${completedFields}/${totalFields})`;
 
-  const isComplete = requiredFields.every(Boolean);
+  const isComplete = completionFields.every((field) => field.completed);
 
   return (
     <>
@@ -77,9 +83,15 @@ const FinalExamIdPage = async ({
                 <h1 className="text-2xl font-medium">
                   Final Exam Setup
                 </h1>
-                <span className="text-sm text-slate-700">
-                  Complete all fields {completionText}
-                </span>
+                <CompletionStatusTooltip
+                  fields={completionFields}
+                  title="Required fields"
+                  allCompletedText="All required fields are completed"
+                >
+                  <span className="text-sm text-slate-700">
+                    Complete all fields {completionText}
+                  </span>
+                </CompletionStatusTooltip>
               </div>
               <FinalExamActions
                 disabled={!isComplete}

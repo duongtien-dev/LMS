@@ -12,6 +12,7 @@ import {
 import { db } from "@/lib/db";
 import { IconBadge } from "@/components/icon-badge";
 import { Banner } from "@/components/banner";
+import { CompletionStatusTooltip } from "@/components/completion-status-tooltip";
 
 import { ChapterTitleForm } from "./_components/chapter-title-form";
 import { ChapterDescriptionForm } from "./_components/chapter-description-form";
@@ -85,21 +86,24 @@ const ChapterIdPage = async ({
   const isQuizzesComplete =
     chapter.quizzes.length > 0 && chapter.quizzes.every(isQuizCompleted);
 
-  const requiredFields = [
-    chapter.title,
-    chapter.description,
-    isQuizzesComplete ? chapter.quizzes : null,
-    // Video is now optional - not required for chapter completion
+  const completionFields = [
+    // Video is optional - not required for chapter completion
+    { label: "Chapter title", completed: Boolean(chapter.title) },
+    { label: "Chapter description", completed: Boolean(chapter.description) },
+    {
+      label: "Quizzes (at least one quiz with questions)",
+      completed: isQuizzesComplete,
+    },
   ];
 
-  const totalFields = requiredFields.length;
-  const completedFields = requiredFields.filter(
-    (field) => field !== null
+  const totalFields = completionFields.length;
+  const completedFields = completionFields.filter(
+    (field) => field.completed
   ).length;
 
   const completionText = `(${completedFields}/${totalFields})`;
 
-  const isComplete = requiredFields.every(Boolean);
+  const isComplete = completionFields.every((field) => field.completed);
 
   return (
     <>
@@ -122,9 +126,15 @@ const ChapterIdPage = async ({
             <div className="flex items-center justify-between w-full">
               <div className="flex flex-col gap-y-2">
                 <h1 className="text-2xl font-medium">Chapter Creation</h1>
-                <span className="text-sm text-slate-700">
-                  Complete all fields {completionText}
-                </span>
+                <CompletionStatusTooltip
+                  fields={completionFields}
+                  title="Required fields"
+                  allCompletedText="All required fields are completed"
+                >
+                  <span className="text-sm text-slate-700">
+                    Complete all fields {completionText}
+                  </span>
+                </CompletionStatusTooltip>
               </div>
               <ChapterActions
                 disabled={!isComplete}

@@ -6,6 +6,7 @@ import {
   BookOpen,
   Settings,
   BarChart2,
+  Wallet,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -35,6 +36,11 @@ export const AdminSidebar = () => {
       icon: BarChart2,
       label: t("analytics"),
       href: "/admin/analytics",
+    },
+    {
+      icon: Wallet,
+      label: t("payouts"),
+      href: "/admin/payouts",
     },
     {
       icon: Settings,

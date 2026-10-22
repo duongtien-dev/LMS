@@ -34,7 +34,7 @@ export async function GET() {
     ]);
 
     const revenueAgg = await db.purchase.aggregate({
-      _sum: { amount: true },
+      _sum: { amount: true, platformFee: true, teacherEarning: true },
       where: { paymentStatus: "completed" },
     });
 
@@ -43,7 +43,7 @@ export async function GET() {
     startOfMonth.setHours(0, 0, 0, 0);
 
     const monthlyRevenueAgg = await db.purchase.aggregate({
-      _sum: { amount: true },
+      _sum: { amount: true, platformFee: true, teacherEarning: true },
       where: {
         paymentStatus: "completed",
         createdAt: { gte: startOfMonth },
@@ -52,6 +52,10 @@ export async function GET() {
 
     const totalRevenue = revenueAgg._sum.amount || 0;
     const monthlyRevenue = monthlyRevenueAgg._sum.amount || 0;
+    // Revenue share: what the platform actually keeps (fee) vs owed to teachers
+    const totalPlatformFee = revenueAgg._sum.platformFee || 0;
+    const monthlyPlatformFee = monthlyRevenueAgg._sum.platformFee || 0;
+    const totalTeacherEarning = revenueAgg._sum.teacherEarning || 0;
 
     const completionRate =
       completedPurchases > 0
@@ -153,6 +157,9 @@ export async function GET() {
       totalEnrollments: completedPurchases,
       totalRevenue,
       monthlyRevenue,
+      totalPlatformFee,
+      monthlyPlatformFee,
+      totalTeacherEarning,
       completionRate,
       topCourses,
       courseEarnings,

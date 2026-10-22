@@ -21,6 +21,7 @@ import { AttachmentForm } from "./_components/attachment-form";
 import { currentUser } from "@/lib/auth";
 import { DescriptionForm } from "./_components/description-form";
 import { Banner } from "@/components/banner";
+import { CompletionStatusTooltip } from "@/components/completion-status-tooltip";
 import { CategoryForm } from "./_components/category-form";
 import { ChaptersForm } from "./_components/chapters-form";
 import { Actions } from "./_components/actions";
@@ -74,6 +75,10 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
       isFree: true,
       isPublished: true,
       adminComment: true,
+      reviewStatus: true,
+      reviewComment: true,
+      reviewedBy: true,
+      reviewedAt: true,
       categoryId: true,
       learningOutcomes: true,
       tags: true,
@@ -185,25 +190,52 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
 
   const t = await getTranslations("teacher.course_setup");
 
-  const requiredFields = [
-    course.title,
-    course.description,
-    course.imageUrl,
-    course.categoryId,
-    course.isFree || course.price,
-    course.chapters.some((chapter) => chapter.isPublished),
+  const completionFields = [
+    { label: t("completion_title"), completed: Boolean(course.title) },
+    {
+      label: t("completion_description"),
+      completed: Boolean(course.description),
+    },
+    { label: t("completion_image"), completed: Boolean(course.imageUrl) },
+    { label: t("completion_category"), completed: Boolean(course.categoryId) },
+    {
+      label: t("completion_price"),
+      completed: Boolean(course.isFree || course.price),
+    },
+    {
+      label: t("completion_published_chapter"),
+      completed: course.chapters.some((chapter) => chapter.isPublished),
+    },
   ];
 
-  const totalFields = requiredFields.length;
-  const completedFields = requiredFields.filter(Boolean).length;
+  const totalFields = completionFields.length;
+  const completedFields = completionFields.filter(
+    (field) => field.completed
+  ).length;
 
   const completionText = `(${completedFields}/${totalFields})`;
 
-  const isComplete = requiredFields.every(Boolean);
+  const isComplete = completionFields.every((field) => field.completed);
 
   return (
     <>
-      {!course.isPublished && (
+      {!course.isPublished && course.reviewStatus === "pending" && (
+        <Banner
+          variant="warning"
+          label={t("pending_review_banner")}
+        />
+      )}
+      {!course.isPublished && course.reviewStatus === "rejected" && (
+        <Banner
+          variant="destructive"
+          label={
+            course.reviewComment
+              ? t("rejected_banner", { comment: course.reviewComment })
+              : t("rejected_banner_no_comment")
+          }
+        />
+      )}
+      {!course.isPublished && course.reviewStatus !== "pending" && course.reviewStatus !== "rejected" && (
         <Banner
           label={
             course.adminComment
@@ -217,9 +249,15 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-y-2">
             <h1 className="text-2xl font-medium">{t("title")}</h1>
-            <span className="text-sm text-slate-700">
-              {t("complete_fields", { completionText })}
-            </span>
+            <CompletionStatusTooltip
+              fields={completionFields}
+              title={t("completion_tooltip_title")}
+              allCompletedText={t("completion_all_completed")}
+            >
+              <span className="text-sm text-slate-700">
+                {t("complete_fields", { completionText })}
+              </span>
+            </CompletionStatusTooltip>
           </div>
           <div className="flex items-center gap-x-2">
             <AiCourseContentGenerator
@@ -230,6 +268,7 @@ const CourseIdPage = async ({ params }: { params: { courseId: string } }) => {
               disabled={!isComplete}
               courseId={params.courseId}
               isPublished={course.isPublished}
+              reviewStatus={course.reviewStatus}
             />
           </div>
         </div>

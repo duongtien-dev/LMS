@@ -690,6 +690,83 @@ export function registerNotificationHandlers(): void {
     });
   });
 
+  // ─── Content Moderation Events ─────────────────────────────────────────
+
+  eventBus.on(EventName.COURSE_SUBMITTED_FOR_REVIEW, async (payload) => {
+    // Notify all admins that a course is awaiting review
+    const admins = await db.user.findMany({
+      where: { role: "ADMIN" },
+      select: { id: true },
+    });
+
+    await createBulkNotifications(
+      admins.map((a) => a.id),
+      {
+        title: "New Course Awaiting Review 📝",
+        body: `${payload.teacherName} submitted "${payload.courseTitle}" for review.`,
+        category: NotificationCategory.COURSE,
+        priority: NotificationPriority.MEDIUM,
+        actionUrl: `${APP_URL}/admin/courses?status=pending`,
+        courseId: payload.courseId,
+      },
+    );
+  });
+
+  eventBus.on(EventName.COURSE_REVIEWED, async (payload) => {
+    const isApproved = payload.action === "approved";
+
+    await createNotification({
+      userId: payload.teacherId,
+      title: isApproved ? "Course Approved ✅" : "Course Rejected ❌",
+      body: isApproved
+        ? `Your course "${payload.courseTitle}" has been approved and is now live.`
+        : `Your course "${payload.courseTitle}" was rejected.${payload.comment ? ` Reason: ${payload.comment}` : ""}`,
+      category: NotificationCategory.COURSE,
+      priority: isApproved ? NotificationPriority.HIGH : NotificationPriority.HIGH,
+      actionUrl: `${APP_URL}/teacher/courses/${payload.courseId}`,
+      courseId: payload.courseId,
+    });
+  });
+
+  // ─── Payout Events ─────────────────────────────────────────────────────
+
+  eventBus.on(EventName.PAYOUT_REQUESTED, async (payload) => {
+    // Notify all admins that a payout request is pending
+    const admins = await db.user.findMany({
+      where: { role: "ADMIN" },
+      select: { id: true },
+    });
+
+    await createBulkNotifications(
+      admins.map((a) => a.id),
+      {
+        title: "New Payout Request 💸",
+        body: `${payload.teacherName} requested a payout of ₹${payload.amount}.`,
+        category: NotificationCategory.PAYMENT,
+        priority: NotificationPriority.MEDIUM,
+        actionUrl: `${APP_URL}/admin/payouts`,
+      },
+    );
+  });
+
+  eventBus.on(EventName.PAYOUT_PROCESSED, async (payload) => {
+    const statusText =
+      payload.status === "paid"
+        ? "has been paid"
+        : payload.status === "approved"
+          ? "has been approved"
+          : "was rejected";
+
+    await createNotification({
+      userId: payload.teacherId,
+      title: "Payout Update 💰",
+      body: `Your payout of ₹${payload.amount} ${statusText}.${payload.adminNote ? ` Note: ${payload.adminNote}` : ""}`,
+      category: NotificationCategory.PAYMENT,
+      priority: NotificationPriority.HIGH,
+      actionUrl: `${APP_URL}/teacher/analytics/earnings`,
+    });
+  });
+
   // ─── Discussion Events ────────────────────────────────────────────────
 
   eventBus.on(EventName.DISCUSSION_REPLY, async (payload) => {

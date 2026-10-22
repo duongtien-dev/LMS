@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { db } from "@/lib/db";
+import { finalizePurchase } from "@/lib/purchases";
 import { eventBus, EventName } from "@/lib/events";
 import "@/lib/events/init";
 
@@ -95,16 +96,14 @@ export async function POST(req: Request) {
           return new NextResponse(null, { status: 200 });
         }
 
-        // Update purchase status
-        await db.purchase.update({
-          where: { id: purchaseId },
-          data: {
-            paymentStatus: "completed",
-            updatedAt: new Date(),
-          },
-        });
+        // Update purchase status + record revenue share (platform fee vs teacher earning)
+        const finalized = await finalizePurchase(purchaseId);
+        if (!finalized.ok) {
+          console.error("[STRIPE_WEBHOOK] Failed to finalize purchase:", purchaseId);
+          return new NextResponse("Failed to update purchase", { status: 500 });
+        }
         console.log(
-          "[STRIPE_WEBHOOK] Purchase marked as completed:",
+          "[STRIPE_WEBHOOK] Purchase marked as completed (with revenue share):",
           purchaseId,
         );
 

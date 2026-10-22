@@ -28,10 +28,11 @@ export async function GET(req: Request) {
       },
     });
 
-    // Calculate earnings
+    // Calculate earnings (teacher share after platform fee;
+    // fall back to full amount for legacy purchases without a recorded split)
     const totalEarnings = courses.reduce((acc, course) => {
       const courseEarnings = course.purchases.reduce((sum, purchase) => {
-        return sum + (purchase.amount || 0);
+        return sum + (purchase.teacherEarning ?? purchase.amount ?? 0);
       }, 0);
       return acc + courseEarnings;
     }, 0);
@@ -44,7 +45,7 @@ export async function GET(req: Request) {
     // Course-wise breakdown
     const courseBreakdown = courses.map((course) => {
       const earnings = course.purchases.reduce((sum, purchase) => {
-        return sum + (purchase.amount || 0);
+        return sum + (purchase.teacherEarning ?? purchase.amount ?? 0);
       }, 0);
 
       return {

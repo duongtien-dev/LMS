@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { stripe } from "@/lib/stripe";
+import { finalizePurchase } from "@/lib/purchases";
 
 export async function POST(
   req: Request,
@@ -124,16 +125,12 @@ export async function POST(
         }
       }
 
-      // Update the purchase status to completed
-      await db.purchase.update({
-        where: {
-          id: pendingPurchase.id,
-        },
-        data: {
-          paymentStatus: "completed",
-          updatedAt: new Date(),
-        },
-      });
+      // Update the purchase status to completed + record revenue share
+      const finalized = await finalizePurchase(pendingPurchase.id);
+      if (!finalized.ok) {
+        console.error("[COMPLETE_PURCHASE] Failed to finalize purchase:", pendingPurchase.id);
+        return new NextResponse("Failed to complete purchase", { status: 500 });
+      }
 
       console.log("[COMPLETE_PURCHASE] Successfully completed purchase:", {
         purchaseId: pendingPurchase.id,

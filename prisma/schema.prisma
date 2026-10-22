@@ -111,6 +111,12 @@ model Course {
   isPublished Boolean @default(false)
   isFree      Boolean @default(false)
   adminComment String? // Admin feedback or report when course is unpublished
+
+  // Content moderation (pre-publish review by admin)
+  reviewStatus  String?   @default("draft") // "draft", "pending", "approved", "rejected"
+  reviewComment String?   // Admin reason when rejecting / hiding the course
+  reviewedBy    String?   // Admin userId who reviewed
+  reviewedAt    DateTime?
   learningOutcomes String[] @default([]) // What students will learn
   tags        String[] @default([]) // Course tags for search and categorization
   
@@ -410,13 +416,38 @@ model Purchase {
   stripeSessionId   String?  @unique
   amount            Float?   // Amount paid in USD
   paymentStatus     String?  @default("pending") // pending, completed, failed
-  
+
+  // Revenue share (platform fee vs teacher earning)
+  feePercent     Float?  // Platform fee percent snapshot at purchase time
+  platformFee    Float?  // Amount kept by the platform
+  teacherEarning Float?  // Amount owed to the teacher (amount - platformFee)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt()
 
   @@unique([userId, courseId])
   @@index([courseId])
   @@index([userId])
+}
+
+// Teacher payout requests (platform collects payment first, then pays teacher)
+model Payout {
+  id          String   @id @default(cuid()) @map("_id")
+  teacherId   String
+  amount      Float
+  status      String   @default("pending") // "pending", "approved", "rejected", "paid"
+  bankInfo    Json?    // { bankName, accountNumber, accountHolder }
+  note        String?  // Teacher's note when requesting
+  adminNote   String?  // Admin's note when processing
+  processedBy String?  // Admin userId who processed
+  processedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([teacherId])
+  @@index([status])
+  @@index([createdAt])
 }
 
 model WatchLater {

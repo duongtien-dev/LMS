@@ -4,7 +4,8 @@
     "users": "Người dùng",
     "courses": "Khóa học",
     "analytics": "Phân tích",
-    "settings": "Cài đặt"
+    "settings": "Cài đặt",
+    "payouts": "Chi trả"
   },
   "dashboard": {
     "title": "Bảng điều khiển quản trị",
@@ -61,7 +62,18 @@
     "col_published": "Đã xuất bản",
     "col_actions": "Hành động",
     "yes": "Có",
-    "no": "Không"
+    "no": "Không",
+    "col_review_status": "Trạng thái duyệt",
+    "filter_all": "Tất cả",
+    "filter_pending": "Chờ duyệt",
+    "filter_approved": "Đã duyệt",
+    "filter_rejected": "Bị từ chối",
+    "status_draft": "Bản nháp",
+    "status_pending": "Chờ duyệt",
+    "status_approved": "Đã duyệt",
+    "status_rejected": "Bị từ chối",
+    "status_unpublished": "Đã gỡ",
+    "no_courses": "Không có khóa học nào"
   },
   "course_actions": {
     "already_unpublished": "Đã gỡ xuất bản",
@@ -72,7 +84,15 @@
     "cancel": "Hủy",
     "confirm_hide": "Xác nhận ẩn",
     "unpublished_toast": "Đã gỡ xuất bản khóa học và thông báo cho giảng viên",
-    "update_failed": "Cập nhật khóa học thất bại"
+    "update_failed": "Cập nhật khóa học thất bại",
+    "approve": "Duyệt",
+    "reject": "Từ chối",
+    "approved_toast": "Đã duyệt và xuất bản khóa học",
+    "rejected_toast": "Đã từ chối khóa học",
+    "status_rejected": "Đã từ chối",
+    "reject_dialog_title": "Từ chối khóa học & gửi phản hồi",
+    "reject_dialog_desc": "Khóa học sẽ không được xuất bản cho đến khi giảng viên chỉnh sửa và gửi duyệt lại. Hãy thêm lý do cho giảng viên.",
+    "confirm_reject": "Xác nhận từ chối"
   },
   "users_page": {
     "title": "Người dùng",
@@ -112,5 +132,39 @@
   "settings_page": {
     "title": "Cài đặt tài khoản quản trị",
     "desc": "Quản lý mật khẩu và bảo mật tài khoản quản trị."
+  },
+  "payouts_page": {
+    "title": "Yêu cầu rút tiền của giảng viên",
+    "desc": "Duyệt và đánh dấu các khoản chi trả cho giảng viên (doanh thu sau khi trừ phí nền tảng).",
+    "col_teacher": "Giảng viên",
+    "col_amount": "Số tiền",
+    "col_status": "Trạng thái",
+    "col_requested_at": "Ngày yêu cầu",
+    "col_processed_at": "Ngày xử lý",
+    "col_bank": "Tài khoản ngân hàng",
+    "col_note": "Ghi chú",
+    "col_actions": "Hành động",
+    "approve": "Duyệt",
+    "mark_paid": "Đánh dấu đã trả",
+    "reject": "Từ chối",
+    "approve_toast": "Đã duyệt yêu cầu rút tiền",
+    "paid_toast": "Đã đánh dấu đã chi trả",
+    "reject_toast": "Đã từ chối yêu cầu rút tiền",
+    "process_failed": "Xử lý yêu cầu thất bại",
+    "reject_dialog_title": "Từ chối yêu cầu rút tiền",
+    "reject_dialog_desc": "Thêm lý do từ chối cho giảng viên.",
+    "note_placeholder": "Ghi chú cho giảng viên (tùy chọn)...",
+    "cancel": "Hủy",
+    "confirm_reject": "Xác nhận từ chối",
+    "filter_all": "Tất cả",
+    "filter_pending": "Chờ xử lý",
+    "filter_approved": "Đã duyệt",
+    "filter_paid": "Đã chi trả",
+    "filter_rejected": "Bị từ chối",
+    "status_pending": "Chờ xử lý",
+    "status_approved": "Đã duyệt",
+    "status_rejected": "Bị từ chối",
+    "status_paid": "Đã chi trả",
+    "no_payouts": "Không có yêu cầu rút tiền nào"
   }
 }
