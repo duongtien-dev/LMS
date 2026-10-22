@@ -25,8 +25,8 @@
   },
   "ai_course_content": {
     "trigger": "Generate with AI",
-    "dialog_title": "AI Course Landing Writer",
-    "description": "AI will write the full landing package (description, what you'll learn, prerequisites, highlights, audience, projects, tags, FAQs) based on this course's title, category and chapters.",
+    "dialog_title": "AI Course Content Writer",
+    "description": "AI will write the landing package (description, outcomes, prerequisites, highlights, audience, projects, tags, FAQs) and suggest a chapter outline, resource links, a final exam (with MCQs) and a promo video script, all based on this course.",
     "topic_label": "Notes about the course (optional)",
     "topic_placeholder": "e.g. target audience, teaching style, key selling points of '{title}'...",
     "tone_label": "Tone",
@@ -38,7 +38,7 @@
     "english": "English",
     "generate": "Generate content",
     "generating": "Writing...",
-    "apply": "Apply to course",
+    "apply": "Apply all to course",
     "cancel": "Cancel",
     "applied": "Course content applied successfully.",
     "apply_failed": "Could not apply content. Please try again.",
@@ -52,7 +52,15 @@
     "preview_audience": "Who is this for",
     "preview_projects": "Projects",
     "preview_tags": "Tags",
-    "preview_faqs": "FAQs"
+    "preview_faqs": "FAQs",
+    "preview_chapters": "Course chapters",
+    "preview_resources": "Resources & links",
+    "preview_final_exam": "Final exam",
+    "preview_final_exam_questions": "{count} questions",
+    "time_limit": "Time limit: {minutes} min",
+    "passing_score": "Passing score: {score}%",
+    "preview_promo_video": "Promo video script",
+    "preview_promo_note": "AI can't create a real video — use this script to record your own promo video, then upload or paste the link."
   },
   "create_course": {
     "title": "Name your course",

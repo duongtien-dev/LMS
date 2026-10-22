@@ -108,7 +108,7 @@ const getProviders = (): ProviderConfig[] => {
       apiKey: clineKey,
       // z-ai/glm-5.3-flash: fastest + cheapest model tested on the Cline API
       // (~$0.00005/call). Free alternatives: minimax/minimax-m3.1-flash:free
-      defaultModel: process.env.AI_CLINE_MODEL || "z-ai/glm-5.3-flash",
+      defaultModel: process.env.AI_CLINE_MODEL || "minimax/minimax-m2.5",
     });
   }
 

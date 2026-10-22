@@ -17,6 +17,37 @@ const bodySchema = z.object({
   language: z.enum(["vi", "en"]).default("vi"),
 });
 
+const chapterSuggestionSchema = z.object({
+  title: z.string().min(2).max(120),
+  description: z.string().min(10).max(1_000),
+});
+
+const resourceSuggestionSchema = z.object({
+  name: z.string().min(2).max(120),
+  url: z.string().url().max(500),
+  fileType: z.string().max(20).optional(),
+});
+
+const finalExamQuestionSuggestionSchema = z.object({
+  text: z.string().min(4),
+  options: z.array(z.string().min(1)).length(4),
+  answerIndex: z.number().int().min(0).max(3),
+  explanation: z.string().default(""),
+});
+
+const finalExamSuggestionSchema = z.object({
+  title: z.string().min(3).max(200),
+  timeLimit: z.number().int().min(5).max(180),
+  passingScore: z.number().int().min(50).max(100),
+  questions: z.array(finalExamQuestionSuggestionSchema).min(5).max(10),
+});
+
+const promoVideoSuggestionSchema = z.object({
+  title: z.string().min(3).max(120),
+  hook: z.string().min(10).max(500),
+  outline: z.array(z.string().min(5).max(300)).min(2).max(8),
+});
+
 const landingContentSchema = z.object({
   description: z.string().min(20).max(2_000),
   learningOutcomes: z.array(z.string().min(3)).min(3).max(8),
@@ -35,6 +66,10 @@ const landingContentSchema = z.object({
     )
     .min(3)
     .max(6),
+  chapters: z.array(chapterSuggestionSchema).min(3).max(8),
+  resources: z.array(resourceSuggestionSchema).max(6).default([]),
+  finalExam: finalExamSuggestionSchema.nullable().optional(),
+  promoVideo: promoVideoSuggestionSchema.nullable().optional(),
 });
 
 /**
@@ -121,13 +156,17 @@ export async function POST(req: NextRequest) {
     }
 
     const systemPrompt =
-      "You are an expert course marketing copywriter for an online course marketplace. " +
+      "You are an expert online course author and marketer. " +
       `Write every field in ${languageName}, tone: ${body.tone}. ` +
-      "Rules: ground every claim in the provided material — never invent certifications, tools, or job guarantees; " +
+      "Rules: ground every claim in the provided material — never invent certifications, tools, job guarantees, or external links you are not sure about. " +
       "learning outcomes start with a strong verb (Build/Master/Create...); " +
       "faqs must be realistic pre-sales questions (certificate? refund? experience needed? time per week?); " +
       "tags are short lowercase keywords; projectsIncluded may be an empty array if the material mentions no projects. " +
-      'Respond with JSON only, shaped as: {"description":"...","learningOutcomes":["..."],"courseObjectives":["..."],"prerequisites":["..."],"highlights":["..."],"whoIsThisFor":["..."],"projectsIncluded":["..."],"tags":["..."],"faqs":[{"question":"...","answer":"..."}]}.';
+      "chapters: a logical 3-8 chapter outline for the course, each with a concise title and a 1-2 sentence description. " +
+      "resources: up to 6 recommended external resources (official docs, cheatsheets, references); only include stable, well-known https URLs — if unsure, omit that resource. " +
+      "finalExam: only if the course is examinable, provide an exam with a title, timeLimit (minutes), passingScore (0-100) and 5-10 single-answer MCQ questions (exactly 4 options each); otherwise set finalExam to null. " +
+      "promoVideo: a short promo video script (title, hook, 2-8 outline points) — never invent a video URL. " +
+      'Respond with JSON only, shaped as: {"description":"...","learningOutcomes":["..."],"courseObjectives":["..."],"prerequisites":["..."],"highlights":["..."],"whoIsThisFor":["..."],"projectsIncluded":["..."],"tags":["..."],"faqs":[{"question":"...","answer":"..."}],"chapters":[{"title":"...","description":"..."}],"resources":[{"name":"...","url":"https://...","fileType":"link"}],"finalExam":{"title":"...","timeLimit":60,"passingScore":70,"questions":[{"text":"...","options":["...","...","...","..."],"answerIndex":0,"explanation":"..."}]},"promoVideo":{"title":"...","hook":"...","outline":["..."]}}.';
 
     const userPrompt =
       `Material:\n${contextParts.join("\n")}\n\n` +
@@ -139,7 +178,7 @@ export async function POST(req: NextRequest) {
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt },
       ],
-      { temperature: 0.8, maxTokens: 4096 },
+      { temperature: 0.8, maxTokens: 8000 },
     );
 
     console.log(

@@ -10,7 +10,7 @@ export async function POST(
   try {
     const user = await currentUser();
     let userId = user?.id ?? "";
-    const { title } = await req.json();
+    const { title, description } = await req.json();
 
     if (!userId) {
       return new NextResponse("Unauthorized", { status: 401 });
@@ -56,6 +56,7 @@ export async function POST(
     const chapter = await db.chapter.create({
       data: {
         title,
+        description: description || null,
         courseId: params.courseId,
         position: newPosition,
       }

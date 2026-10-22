@@ -37,6 +37,24 @@ interface LandingContent {
   projectsIncluded: string[];
   tags: string[];
   faqs: Array<{ question: string; answer: string }>;
+  chapters: Array<{ title: string; description: string }>;
+  resources: Array<{ name: string; url: string; fileType?: string }>;
+  finalExam?: {
+    title: string;
+    timeLimit: number;
+    passingScore: number;
+    questions: Array<{
+      text: string;
+      options: string[];
+      answerIndex: number;
+      explanation: string;
+    }>;
+  } | null;
+  promoVideo?: {
+    title: string;
+    hook: string;
+    outline: string[];
+  } | null;
 }
 
 interface AiCourseContentGeneratorProps {
@@ -67,17 +85,23 @@ export const AiCourseContentGenerator = ({
   const [isGenerating, setIsGenerating] = useState(false);
   const [isApplying, setIsApplying] = useState(false);
 
+  const [appliedSections, setAppliedSections] = useState<Set<string>>(
+    new Set()
+  );
+
   const reset = () => {
     setContent(null);
     setTopic("");
     setIsGenerating(false);
     setIsApplying(false);
+    setAppliedSections(new Set());
   };
 
   const handleGenerate = async () => {
     try {
       setIsGenerating(true);
       setContent(null);
+      setAppliedSections(new Set());
       const { data } = await axios.post("/api/ai/generate-course-content", {
         courseId,
         topic: topic.trim() || undefined,
@@ -95,11 +119,12 @@ export const AiCourseContentGenerator = ({
       setIsGenerating(false);
     }
   };
-
   const handleApply = async () => {
     if (!content) return;
     try {
       setIsApplying(true);
+
+      // 1) Landing page fields on the Course model
       await axios.patch(`/api/courses/${courseId}`, {
         description: content.description,
         learningOutcomes: content.learningOutcomes,
@@ -109,14 +134,73 @@ export const AiCourseContentGenerator = ({
         whoIsThisFor: content.whoIsThisFor,
         projectsIncluded: content.projectsIncluded,
         tags: content.tags,
-        // FAQForm stores each FAQ as a JSON string
         faqs: content.faqs.map((faq) => JSON.stringify(faq)),
       });
+      setAppliedSections((prev) => new Set([...prev, "landing"]));
+
+      // 2) Chapters — create one row per suggested chapter
+      for (const chapter of content.chapters) {
+        try {
+          await axios.post(`/api/courses/${courseId}/chapters`, {
+            title: chapter.title,
+            description: chapter.description,
+          });
+        } catch {
+          // A duplicate chapter title (409) means the chapter already exists — skip it
+        }
+      }
+      setAppliedSections((prev) => new Set([...prev, "chapters"]));
+
+      // 3) Resources & attachments — create an attachment row per link
+      for (const resource of content.resources ?? []) {
+        try {
+          await axios.post(`/api/courses/${courseId}/attachments`, {
+            url: resource.url,
+            name: resource.name,
+            type: "link",
+            fileType: resource.fileType ?? "link",
+          });
+        } catch {
+          // skip failures (teacher can add manually)
+        }
+      }
+      setAppliedSections((prev) => new Set([...prev, "resources"]));
+
+      // 4) Final exam + questions
+      if (content.finalExam) {
+        const { data: exam } = await axios.post(
+          `/api/courses/${courseId}/final-exams`,
+          { title: content.finalExam.title }
+        );
+        for (const q of content.finalExam.questions) {
+          await axios.post(
+            `/api/courses/${courseId}/final-exams/${exam.id}/questions`,
+            {
+              title: q.text,
+              explanation: q.explanation || "",
+              options: q.options,
+              correctAnswer: q.answerIndex,
+              points: 1,
+            }
+          );
+        }
+        await axios.patch(
+          `/api/courses/${courseId}/final-exams/${exam.id}`,
+          {
+            timeLimit: content.finalExam.timeLimit,
+            passingScore: content.finalExam.passingScore,
+          }
+        );
+        setAppliedSections((prev) => new Set([...prev, "finalExam"]));
+      }
+
+      // 5) Promo video — AI can only suggest a script, not a real video URL.
+      //    Nothing to persist automatically; shown in preview for the teacher.
+      setAppliedSections((prev) => new Set([...prev, "promoVideo"]));
+
       toast.success(t("applied"));
       setOpen(false);
       reset();
-      // Every landing form holds local state seeded from the server props,
-      // so a full reload is the reliable way to show the applied content.
       window.location.reload();
     } catch {
       toast.error(t("apply_failed"));
@@ -266,6 +350,68 @@ export const AiCourseContentGenerator = ({
                   ))}
                 </div>
               </div>
+
+              {/* Chapters */}
+              <div>
+                <p className="font-medium mb-1">{t("preview_chapters")}</p>
+                <SectionList
+                  items={content.chapters.map(
+                    (c) => `${c.title} — ${c.description}`
+                  )}
+                />
+              </div>
+
+              {/* Resources */}
+              <div>
+                <p className="font-medium mb-1">{t("preview_resources")}</p>
+                <ul className="list-disc list-inside space-y-0.5 text-xs text-gray-700">
+                  {(content.resources ?? []).map((r, i) => (
+                    <li key={i}>
+                      {r.name} <span className="text-slate-500 text-[11px]">({r.fileType ?? "link"})</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Final Exam */}
+              {content.finalExam && (
+                <div>
+                  <p className="font-medium mb-1">{t("preview_final_exam")}</p>
+                  <p className="text-xs text-gray-600 mb-1">
+                    {t("time_limit", {
+                      minutes: content.finalExam.timeLimit,
+                    })} &nbsp;•&nbsp;
+                    {t("passing_score", {
+                      score: content.finalExam.passingScore,
+                    })}
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    {t("preview_final_exam_questions", {
+                      count: content.finalExam.questions.length,
+                    })}
+                  </p>
+                </div>
+              )}
+
+              {/* Promo Video */}
+              {content.promoVideo && (
+                <div className="bg-amber-50 border border-amber-200 rounded-md p-2">
+                  <p className="font-medium mb-1 text-amber-900">
+                    {t("preview_promo_video")}
+                  </p>
+                  <p className="text-xs text-amber-700 whitespace-pre-line">
+                    {content.promoVideo.hook}
+                  </p>
+                  <ul className="list-disc list-inside text-xs text-amber-700 space-y-0.5 mt-1">
+                    {content.promoVideo.outline.map((pt, i) => (
+                      <li key={i}>{pt}</li>
+                    ))}
+                  </ul>
+                  <p className="text-[11px] text-amber-600 italic mt-2">
+                    {t("preview_promo_note")}
+                  </p>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -284,7 +430,9 @@ export const AiCourseContentGenerator = ({
             onClick={handleApply}
             disabled={!content || isApplying || isGenerating}
           >
-            {isApplying && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
+            {isApplying && (
+              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+            )}
             {t("apply")}
           </Button>
         </DialogFooter>
@@ -294,5 +442,4 @@ export const AiCourseContentGenerator = ({
 };
 
 export default AiCourseContentGenerator;
-
 

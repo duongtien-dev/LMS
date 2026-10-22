@@ -26,7 +26,7 @@
   "ai_course_content": {
     "trigger": "Tạo bằng AI",
     "dialog_title": "AI viết nội dung khóa học",
-    "description": "AI sẽ viết trọn gói nội dung trang bán hàng (mô tả, những gì sẽ học, điều kiện tiên quyết, điểm nổi bật, đối tượng, dự án, thẻ, FAQ) dựa trên tiêu đề, danh mục và các chương của khóa học này.",
+    "description": "AI sẽ viết gói nội dung landing (mô tả, kết quả học, điều kiện tiên quyết, điểm nổi bật, đối tượng, dự án, thẻ, FAQ) và đề xuất dàn chương, tài liệu tham khảo, đề thi cuối khóa (kèm câu hỏi trắc nghiệm) và kịch bản video giới thiệu dựa trên khóa học này.",
     "topic_label": "Ghi chú về khóa học (không bắt buộc)",
     "topic_placeholder": "VD: đối tượng học viên, phong cách giảng dạy, điểm bán hàng chính của '{title}'...",
     "tone_label": "Giọng văn",
@@ -38,7 +38,7 @@
     "english": "Tiếng Anh",
     "generate": "Tạo nội dung",
     "generating": "Đang viết...",
-    "apply": "Áp dụng vào khóa học",
+    "apply": "Áp dụng tất cả vào khóa học",
     "cancel": "Hủy",
     "applied": "Đã áp dụng nội dung vào khóa học.",
     "apply_failed": "Không thể áp dụng nội dung. Vui lòng thử lại.",
@@ -52,7 +52,15 @@
     "preview_audience": "Khóa học dành cho ai",
     "preview_projects": "Dự án",
     "preview_tags": "Thẻ",
-    "preview_faqs": "Câu hỏi thường gặp"
+    "preview_faqs": "Câu hỏi thường gặp",
+    "preview_chapters": "Các chương của khóa học",
+    "preview_resources": "Tài liệu & liên kết",
+    "preview_final_exam": "Bài thi cuối khóa",
+    "preview_final_exam_questions": "{count} câu hỏi",
+    "time_limit": "Thời gian: {minutes} phút",
+    "passing_score": "Điểm đạt: {score}%",
+    "preview_promo_video": "Kịch bản video giới thiệu",
+    "preview_promo_note": "AI không thể tạo video thật — hãy dùng kịch bản này để tự quay video giới thiệu, sau đó upload hoặc dán link."
   },
   "create_course": {
     "title": "Đặt tên cho khóa học của bạn",
