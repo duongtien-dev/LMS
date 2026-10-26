@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { useCallback, useEffect, useRef } from "react";
 import { VideoPlayerWithNotes } from "@/components/video/video-player-with-notes";
 import { useParams, useRouter } from "next/navigation";
+import { useCompletionCriteria } from "@/components/learning/completion-criteria-context";
 import { useTranslations } from "next-intl";
 
 interface ChapterVideoPlayerProps {
@@ -24,6 +25,27 @@ export const ChapterVideoPlayer = ({
   const params = useParams() as { courseId: string; chapterId: string };
   const router = useRouter();
   const hasAutoCompletedRef = useRef(false);
+  const startTimeRef = useRef(Date.now());
+  const { setVideoProgress, setVideoCompleted } = useCompletionCriteria();
+
+  // Track video analytics before marking progress
+  const trackVideoCompletion = useCallback(
+    async (completed: boolean) => {
+      try {
+        const watchTime = Math.floor((Date.now() - startTimeRef.current) / 1000);
+        await axios.post(
+          `/api/courses/${params.courseId}/chapters/${params.chapterId}/track-video`,
+          {
+            watchTime: Math.max(watchTime, 1),
+            completed,
+          },
+        );
+      } catch (error) {
+        console.error("Failed to track video:", error);
+      }
+    },
+    [params.courseId, params.chapterId],
+  );
 
   const handleVideoEnded = useCallback(async () => {
     if (!completeOnEnd) {
@@ -31,6 +53,13 @@ export const ChapterVideoPlayer = ({
     }
 
     try {
+      // First, track video completion in VideoAnalytics
+      await trackVideoCompletion(true);
+
+      // Update the completion criteria context
+      setVideoCompleted(true);
+
+      // Then, mark chapter as complete (server will validate)
       await axios.put(
         `/api/courses/${params.courseId}/chapters/${params.chapterId}/progress`,
         {
@@ -62,22 +91,20 @@ export const ChapterVideoPlayer = ({
     params.courseId,
     params.chapterId,
     router,
+    trackVideoCompletion,
+    setVideoCompleted,
+    t,
   ]);
 
   const handleVideoProgress = (progress: number) => {
-    // For direct uploaded videos, `progress` is percentage watched.
-    // Auto-complete once the user has watched at least 5%.
-    if (!completeOnEnd || hasAutoCompletedRef.current) return;
-
-    if (progress >= 5) {
-      hasAutoCompletedRef.current = true;
-      handleVideoEnded();
-    }
+    // Update the completion criteria context with video progress
+    setVideoProgress(progress);
   };
 
   // For YouTube/Vimeo/Dailymotion URLs rendered via iframes, we don't get
-  // reliable progress events. As a fallback, mark complete 5 seconds after
-  // the player is shown if completion-on-end is enabled.
+  // reliable progress/ended events. As a fallback, attempt to mark complete
+  // after 30 seconds (the server will still validate that the user has
+  // actually met the completion criteria).
   useEffect(() => {
     if (!completeOnEnd || hasAutoCompletedRef.current) return;
 
@@ -96,7 +123,7 @@ export const ChapterVideoPlayer = ({
         hasAutoCompletedRef.current = true;
         handleVideoEnded();
       }
-    }, 5000);
+    }, 30000); // 30 seconds for embed videos
 
     return () => clearTimeout(timer);
   }, [completeOnEnd, url, handleVideoEnded]);

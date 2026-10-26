@@ -15,18 +15,31 @@ export async function POST(
       return new NextResponse("Unauthorized", { status: 401 });
     }
 
-    // Verify user has purchased the course
-    const purchase = await db.purchase.findUnique({
-      where: {
-        userId_courseId: {
-          userId,
-          courseId: params.courseId,
-        },
-      },
+    // Verify user has access to the course (purchased, free course, or instructor)
+    const course = await db.course.findUnique({
+      where: { id: params.courseId },
+      select: { isFree: true, userId: true }, // userId is the instructor/owner
     });
 
-    if (!purchase) {
-      return new NextResponse("Not enrolled", { status: 403 });
+    if (!course) {
+      return new NextResponse("Course not found", { status: 404 });
+    }
+
+    // Allow access if: course is free, user is the instructor, or user has purchased
+    const isInstructor = course.userId === userId;
+    if (!course.isFree && !isInstructor) {
+      const purchase = await db.purchase.findUnique({
+        where: {
+          userId_courseId: {
+            userId,
+            courseId: params.courseId,
+          },
+        },
+      });
+
+      if (!purchase) {
+        return new NextResponse("Not enrolled", { status: 403 });
+      }
     }
 
     // Get chapter to find video URL

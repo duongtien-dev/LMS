@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { currentUser } from "@/lib/auth";
 import { eventBus, EventName } from "@/lib/events";
+import { validateChapterCompletion } from "@/lib/chapter-completion";
 import "@/lib/events/init";
 
 export async function PUT(
@@ -17,6 +18,41 @@ export async function PUT(
 
     if (!userId) {
       return new NextResponse("Unauthorized", { status: 401 });
+    }
+
+    // ─── Server-side validation: only validate when marking as complete ───
+    if (isCompleted) {
+      const check = await validateChapterCompletion(userId, params.chapterId);
+
+      if (!check.eligible) {
+        // Build a user-friendly error message from the reasons
+        const messages: string[] = [];
+
+        if (check.reasons.includes("VIDEO_NOT_COMPLETED")) {
+          messages.push("Bạn cần xem hết video trước khi đánh dấu hoàn thành.");
+        }
+        if (check.reasons.includes("QUIZZES_NOT_COMPLETED")) {
+          messages.push(
+            `Bạn cần hoàn thành tất cả bài kiểm tra (${check.details.completedQuizzes}/${check.details.totalQuizzes}).`,
+          );
+        }
+        if (check.reasons.includes("ASSIGNMENTS_NOT_COMPLETED")) {
+          messages.push(
+            `Bạn cần nộp tất cả bài tập (${check.details.completedAssignments}/${check.details.totalAssignments}).`,
+          );
+        }
+
+        return new NextResponse(
+          JSON.stringify({
+            message: messages.join(" "),
+            details: check.details,
+          }),
+          {
+            status: 403,
+            headers: { "Content-Type": "application/json" },
+          },
+        );
+      }
     }
 
     const userProgress = await db.userProgress.upsert({

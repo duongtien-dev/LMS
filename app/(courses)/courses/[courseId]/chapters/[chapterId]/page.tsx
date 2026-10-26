@@ -42,6 +42,8 @@ import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { UniversalNotes } from "@/components/notes/universal-notes";
 import { LearningTracker } from "@/components/learning/learning-tracker";
+import { CompletionCriteriaProvider } from "@/components/learning/completion-criteria-context";
+import { CompletionChecklist } from "@/components/learning/completion-checklist";
 
 const ChapterIdPage = async ({
   params,
@@ -210,7 +212,37 @@ const ChapterIdPage = async ({
       })
       : [];
 
+  // Calculate completion criteria initial data
+  const totalQuizzes = quizzes.length;
+  const completedQuizzes = quizzes.length - incompleteQuizzes.length;
+  const totalAssignments = chapterAssignments.length;
+  const completedAssignments = chapterAssignments.filter(
+    (a) => a.submissions.length > 0
+  ).length;
+
+  // Check if video is already completed (from VideoAnalytics)
+  const videoAnalytics = await db.videoAnalytics.findUnique({
+    where: {
+      userId_chapterId: {
+        userId,
+        chapterId: params.chapterId,
+      },
+    },
+    select: {
+      completedVideo: true,
+    },
+  });
+  const initialVideoCompleted = videoAnalytics?.completedVideo === true;
+
   return (
+    <CompletionCriteriaProvider
+      hasVideo={!!chapter.videoUrl}
+      initialVideoCompleted={initialVideoCompleted}
+      totalQuizzes={totalQuizzes}
+      completedQuizzes={completedQuizzes}
+      totalAssignments={totalAssignments}
+      completedAssignments={completedAssignments}
+    >
     <div>
       {/* Handle automatic purchase completion from Stripe success redirect */}
       <CheckoutSuccessHandler courseId={params.courseId} userId={userId} />
@@ -396,15 +428,22 @@ const ChapterIdPage = async ({
               </div>
             )}
 
-            <div className="p-4 flex flex-col md:flex-row items-center justify-between border-t">
+            <div className="p-4 flex flex-col md:flex-row items-center justify-between border-t space-y-4 md:space-y-0">
               <div className="flex-1"></div>
               {purchase || isInstructor ? (
-                <CourseProgressButton
-                  chapterId={params.chapterId}
-                  courseId={params.courseId}
-                  nextChapterId={nextChapter?.id}
-                  isCompleted={!!userProgress?.isCompleted}
-                />
+                <div className="flex flex-col items-end gap-3">
+                  {/* Completion Checklist - shows requirements */}
+                  <CompletionChecklist
+                    isPurchased={!!purchase || isInstructor}
+                    className="w-full md:w-80"
+                  />
+                  <CourseProgressButton
+                    chapterId={params.chapterId}
+                    courseId={params.courseId}
+                    nextChapterId={nextChapter?.id}
+                    isCompleted={!!userProgress?.isCompleted}
+                  />
+                </div>
               ) : (
                 <CoursePurchaseButton
                   courseId={params.courseId}
@@ -657,6 +696,7 @@ const ChapterIdPage = async ({
         </div>
       </div>
     </div>
+    </CompletionCriteriaProvider>
   );
 };
 

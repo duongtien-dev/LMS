@@ -81,6 +81,7 @@
     "mark_as_complete": "Mark as complete",
     "not_completed": "Not completed",
     "progress_updated": "Progress updated",
+    "complete_requirements_hint": "Complete the requirements below to unlock this button",
     "enroll_for_free": "Enroll for Free",
     "buy_for_price": "Buy for ₹{price}",
     "start_learning": "Start Learning",
@@ -113,7 +114,14 @@
     "next_question": "Next Question",
     "finish_quiz": "Finish Quiz",
     "submit": "Submit",
-    "enter_answer": "Enter your answer"
+    "enter_answer": "Enter your answer",
+    "completion": {
+      "watch_video": "Watch lecture video",
+      "complete_quizzes": "Complete quizzes",
+      "submit_assignments": "Submit assignments",
+      "all_complete": "All requirements completed!",
+      "requirements": "Completion Requirements"
+    }
   },
   "overview": {
     "back_to_courses": "Back to Courses",

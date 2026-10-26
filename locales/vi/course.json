@@ -81,6 +81,7 @@
     "mark_as_complete": "Đánh dấu hoàn thành",
     "not_completed": "Chưa hoàn thành",
     "progress_updated": "Đã cập nhật tiến độ",
+    "complete_requirements_hint": "Hoàn thành các yêu cầu bên dưới để mở khóa nút này",
     "enroll_for_free": "Đăng ký miễn phí",
     "buy_for_price": "Mua với giá {price}",
     "start_learning": "Bắt đầu học",
@@ -113,7 +114,14 @@
     "next_question": "Câu hỏi tiếp theo",
     "finish_quiz": "Hoàn thành bài thi",
     "submit": "Nộp bài",
-    "enter_answer": "Nhập câu trả lời của bạn"
+    "enter_answer": "Nhập câu trả lời của bạn",
+    "completion": {
+      "watch_video": "Xem video bài giảng",
+      "complete_quizzes": "Hoàn thành bài trắc nghiệm",
+      "submit_assignments": "Nộp bài tập",
+      "all_complete": "Tất cả yêu cầu đã hoàn thành!",
+      "requirements": "Yêu cầu hoàn thành"
+    }
   },
   "overview": {
     "back_to_courses": "Quay lại danh sách khóa học",
