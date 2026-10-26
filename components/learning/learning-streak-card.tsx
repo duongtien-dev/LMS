@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Flame, Clock, Calendar, TrendingUp } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface StreakData {
   currentStreak: number;
@@ -22,9 +23,9 @@ function formatTime(seconds: number): string {
   return `${minutes}m`;
 }
 
-const DAY_LABELS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
-
 export function LearningStreakCard() {
+  const t = useTranslations("course.learning_streak");
+  const dayLabels = t("day_labels") as unknown as string[];
   const [data, setData] = useState<StreakData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -49,7 +50,7 @@ export function LearningStreakCard() {
     return (
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-medium">Learning Streak</CardTitle>
+          <CardTitle className="text-sm font-medium">{t("title")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="animate-pulse space-y-3">
@@ -68,7 +69,7 @@ export function LearningStreakCard() {
       <CardHeader className="pb-3">
         <CardTitle className="text-sm font-medium flex items-center gap-2">
           <Flame className="h-4 w-4 text-orange-500" />
-          Learning Streak
+          {t("title")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -85,11 +86,11 @@ export function LearningStreakCard() {
             <div className="text-3xl font-bold">
               {data.currentStreak}
               <span className="text-sm font-normal text-muted-foreground ml-1">
-                ngày
+                {t("days")}
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Chuỗi học liên tục
+              {t("current_streak")}
             </p>
           </div>
         </div>
@@ -97,7 +98,7 @@ export function LearningStreakCard() {
         {/* Weekly Activity */}
         <div className="space-y-2">
           <p className="text-xs font-medium text-muted-foreground">
-            7 ngày qua
+            {t("last_7_days")}
           </p>
           <div className="flex gap-1.5">
             {data.weeklyActivity.map((day, index) => {
@@ -113,10 +114,10 @@ export function LearningStreakCard() {
                         ? "bg-orange-500"
                         : "bg-gray-100 dark:bg-gray-800"
                     }`}
-                    title={`${day.date}: ${day.active ? "Active" : "Inactive"}`}
+                    title={`${day.date}: ${day.active ? t("active") : t("inactive")}`}
                   />
                   <span className="text-[10px] text-muted-foreground">
-                    {DAY_LABELS[labelIndex]}
+                    {dayLabels[labelIndex]}
                   </span>
                 </div>
               );
@@ -132,21 +133,21 @@ export function LearningStreakCard() {
               <p className="text-sm font-semibold">
                 {formatTime(data.totalTimeSpentSeconds)}
               </p>
-              <p className="text-[10px] text-muted-foreground">Tổng thời gian</p>
+              <p className="text-[10px] text-muted-foreground">{t("total_time")}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-green-500" />
             <div>
               <p className="text-sm font-semibold">{data.totalActiveDays}</p>
-              <p className="text-[10px] text-muted-foreground">Ngày hoạt động</p>
+              <p className="text-[10px] text-muted-foreground">{t("active_days")}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-purple-500" />
             <div>
               <p className="text-sm font-semibold">{data.longestStreak}</p>
-              <p className="text-[10px] text-muted-foreground">Kỷ lục chuỗi</p>
+              <p className="text-[10px] text-muted-foreground">{t("streak_record")}</p>
             </div>
           </div>
         </div>

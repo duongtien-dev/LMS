@@ -13,6 +13,18 @@
     "rate_limited": "You're asking too fast. Please wait a moment and try again.",
     "failed": "Could not get an answer. Please try again."
   },
+  "learning_streak": {
+    "title": "Learning Streak",
+    "days": "days",
+    "current_streak": "Continuous learning streak",
+    "last_7_days": "Last 7 days",
+    "active": "Active",
+    "inactive": "Inactive",
+    "total_time": "Total time",
+    "active_days": "Active days",
+    "streak_record": "Streak record",
+    "day_labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+  },
   "courses": "Courses",
   "my_courses": "My Courses",
   "browse_courses": "Browse Courses",

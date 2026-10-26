@@ -13,6 +13,18 @@
     "rate_limited": "Bạn hỏi hơi nhanh, hãy đợi một lát rồi thử lại.",
     "failed": "Không nhận được câu trả lời. Vui lòng thử lại."
   },
+  "learning_streak": {
+    "title": "Chuỗi học tập",
+    "days": "ngày",
+    "current_streak": "Chuỗi học liên tục",
+    "last_7_days": "7 ngày qua",
+    "active": "Hoạt động",
+    "inactive": "Không hoạt động",
+    "total_time": "Tổng thời gian",
+    "active_days": "Ngày hoạt động",
+    "streak_record": "Kỷ lục chuỗi",
+    "day_labels": ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
+  },
   "courses": "Khóa học",
   "my_courses": "Khóa học của tôi",
   "browse_courses": "Khám phá khóa học",
