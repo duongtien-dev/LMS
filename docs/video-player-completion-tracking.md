@@ -11,18 +11,19 @@ Feature giám sát và xác thực việc hoàn thành video trong khóa học, 
 ### Trước khi implement:
 
 1. **Auto-complete quá dễ dàng**
+
    - Video tự động đánh dấu hoàn thành khi xem 5% thời lượng
    - Học viên có thể skip video và vẫn hoàn thành chương
-
 2. **Không có validation server-side**
+
    - API `/progress` chấp nhận mọi request mark complete
    - Không kiểm tra xem học viên có thực sự xem video không
-
 3. **Certificate có thể nhận mà không học**
+
    - Chỉ cần click "Đánh dấu hoàn thành" cho tất cả chương
    - Không cần xem video, làm quiz, hay nộp assignment
-
 4. **Free courses không track được video**
+
    - API `/track-video` yêu cầu purchase record
    - Free courses không có purchase → không track được
 
@@ -44,12 +45,12 @@ Tạo module validation kiểm tra 3 điều kiện:
 // Trước khi cho phép mark complete
 if (isCompleted) {
   const check = await validateChapterCompletion(userId, chapterId);
-  
+
   if (!check.eligible) {
     return new NextResponse(
-      JSON.stringify({ 
-        message: "Chưa hoàn thành điều kiện", 
-        details: check.details 
+      JSON.stringify({
+        message: "Chưa hoàn thành điều kiện",
+        details: check.details
       }),
       { status: 403 }
     );
@@ -60,14 +61,16 @@ if (isCompleted) {
 #### 1.3 Video Player Update (`chapter-video-player.tsx`)
 
 **Thay đổi:**
+
 - ❌ Bỏ auto-complete ở 5%
 - ✅ Gọi `/track-video` API khi video kết thúc
 - ✅ Tăng embed fallback từ 5s → 30s
 - ✅ Kết nối với CompletionCriteriaContext
 
 **Flow mới:**
+
 ```
-Video phát hết 
+Video phát hết
   ↓
 onEnded() fires
   ↓
@@ -100,6 +103,7 @@ interface CompletionCriteriaState {
 ```
 
 **Provider wrap toàn bộ chapter page:**
+
 ```typescript
 <CompletionCriteriaProvider
   hasVideo={!!chapter.videoUrl}
@@ -126,7 +130,6 @@ Hiển thị yêu cầu hoàn thành:
 │ ☐  Nộp bài tập                 0/1 │
 └─────────────────────────────────────┘
 ```
-
 
 ---
 
@@ -185,32 +188,33 @@ Hiển thị yêu cầu hoàn thành:
 ### Server-side Validation Layers:
 
 1. **Authentication**
+
    - User phải đăng nhập
    - User phải có access vào course (free/purchased/instructor)
-
 2. **Video Completion**
+
    - `VideoAnalytics.completedVideo` chỉ set khi video phát hết
    - Không thể fake từ frontend (server-side check)
-
 3. **Quiz Completion**
+
    - Kiểm tra `QuizAttempt` records trong database
    - Mỗi quiz chỉ count 1 lần (unique constraint)
-
 4. **Assignment Completion**
+
    - Kiểm tra `AssignmentSubmission` records
    - Submission phải tồn tại (không cần graded)
 
 ### Edge Cases Handled:
 
-| Case | Handling |
-|------|----------|
-| Chapter không có video | Bỏ qua video check |
-| Chapter không có quiz | Bỏ qua quiz check |
-| Chapter không có assignment | Bỏ qua assignment check |
-| Text-only chapter | Cho phép mark complete ngay |
-| Free courses | Cho phép track video (không cần purchase) |
-| Instructor | Cho phép track video (owner check) |
-| User bỏ đánh dấu | Không validate, cho phép luôn |
+| Case                          | Handling                                     |
+| ----------------------------- | -------------------------------------------- |
+| Chapter không có video      | Bỏ qua video check                          |
+| Chapter không có quiz       | Bỏ qua quiz check                           |
+| Chapter không có assignment | Bỏ qua assignment check                     |
+| Text-only chapter             | Cho phép mark complete ngay                 |
+| Free courses                  | Cho phép track video (không cần purchase) |
+| Instructor                    | Cho phép track video (owner check)          |
+| User bỏ đánh dấu          | Không validate, cho phép luôn             |
 
 ---
 
@@ -219,6 +223,7 @@ Hiển thị yêu cầu hoàn thành:
 ### Test Cases:
 
 #### 1. Video Completion
+
 ```
 ✅ Chapter có video
    → User xem hết video
@@ -233,6 +238,7 @@ Hiển thị yêu cầu hoàn thành:
 ```
 
 #### 2. Quiz Completion
+
 ```
 ✅ Chapter có 2 quizzes
    → User làm cả 2 quizzes
@@ -246,6 +252,7 @@ Hiển thị yêu cầu hoàn thành:
 ```
 
 #### 3. Assignment Completion
+
 ```
 ✅ Chapter có 1 assignment
    → User submit assignment
@@ -263,12 +270,14 @@ Hiển thị yêu cầu hoàn thành:
 ## 📁 Files Modified
 
 ### New Files (4):
+
 - `lib/chapter-completion.ts` - Validation logic
 - `components/learning/completion-criteria-context.tsx` - React Context
 - `components/learning/completion-checklist.tsx` - UI Component
 - `docs/video-player-completion-tracking.md` - This document
 
 ### Modified Files (7):
+
 - `app/(courses)/courses/[courseId]/chapters/[chapterId]/page.tsx`
 - `app/(courses)/courses/[courseId]/chapters/[chapterId]/_components/chapter-video-player.tsx`
 - `app/(courses)/courses/[courseId]/chapters/[chapterId]/_components/course-progress-button.tsx`
@@ -284,6 +293,7 @@ Hiển thị yêu cầu hoàn thành:
 ### Translation Keys:
 
 **Vietnamese:**
+
 ```json
 {
   "learning_streak": {
@@ -302,6 +312,7 @@ Hiển thị yêu cầu hoàn thành:
 ```
 
 **English:**
+
 ```json
 {
   "learning_streak": {
@@ -326,26 +337,27 @@ Hiển thị yêu cầu hoàn thành:
 ### Phase 3+:
 
 1. **Embed Video Tracking**
+
    - Tích hợp YouTube/Vimeo API để track progress chính xác
    - Hiện tại: 30s fallback (có thể bypass)
    - Tương lai: Track chính xác % đã xem
-
 2. **Quiz Skip Prevention**
+
    - Thêm option `isRequired` cho quiz
    - Nếu `isRequired: true` → không cho phép skip
-
 3. **Configurable Thresholds**
+
    - Cho phép teacher config:
      - % video cần xem (mặc định 100%)
      - Min quiz score để pass
      - Assignment phải được graded (không chỉ submitted)
-
 4. **Advanced Analytics**
+
    - Track xem lại video (replay count)
    - Track thời gian xem trung bình
    - Detect gian lận (seek, speed up)
-
 5. **Certificate Validation**
+
    - Kiểm tra quiz scores khi cấp certificate
    - Kiểm tra assignment verification status
    - Thêm watermark/verification code
@@ -372,6 +384,7 @@ Hiển thị yêu cầu hoàn thành:
 ## 📝 Changelog
 
 ### v1.0.0 (2026)
+
 - ✅ Phase 1: Server-side validation
 - ✅ Phase 2: Frontend gating
 - ✅ Free courses support
@@ -379,12 +392,13 @@ Hiển thị yêu cầu hoàn thành:
 - ✅ Completion checklist UI
 
 ### v0.1.0 (Before)
+
 - ❌ Auto-complete at 5%
 - ❌ No server validation
 - ❌ Certificate without learning
 
-
 #### 4. Text-only Chapter
+
 ```
 ✅ Chapter không có video/quiz/assignment
    → Button enable ngay
@@ -393,6 +407,7 @@ Hiển thị yêu cầu hoàn thành:
 ```
 
 #### 5. Free Courses
+
 ```
 ✅ Free course với video
    → User xem video
@@ -402,6 +417,7 @@ Hiển thị yêu cầu hoàn thành:
 ```
 
 #### 6. Certificate Auto-generation
+
 ```
 ✅ User hoàn thành tất cả chapters
    → PUT /progress cho chapter cuối
@@ -409,7 +425,6 @@ Hiển thị yêu cầu hoàn thành:
    → Auto-generate Certificate
    → User nhận certificate
 ```
-
 
 ## 📊 Data Flow
 
@@ -456,6 +471,7 @@ Hiển thị yêu cầu hoàn thành:
 ```
 
 **Features:**
+
 - Progress bar tổng thể
 - Real-time update khi xem video
 - Tự động ẩn khi chapter không có yêu cầu
@@ -475,7 +491,6 @@ const isDisabled = isLoading || (!isCompleted && !state.isEligibleToComplete);
   </p>
 )}
 ```
-
 
 #### 1.4 Free Courses Support (`track-video/route.ts`)
 
@@ -504,9 +519,11 @@ interface CompletionCheckResult {
     completedAssignments: number;
   };
 }
+
 ```
 
 **Điều kiện hoàn thành:**
 - ✅ **Video**: `VideoAnalytics.completedVideo === true`
 - ✅ **Quizzes**: Tất cả quizzes đã được attempt
 - ✅ **Assignments**: Tất cả assignments đã được submit
+```
