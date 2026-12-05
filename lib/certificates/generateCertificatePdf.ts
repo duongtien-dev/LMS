@@ -1,6 +1,59 @@
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, PDFFont, StandardFonts, rgb } from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
 import path from "path";
 import { promises as fs } from "fs";
+
+function sanitizeSingleLineText(text: string): string {
+  return String(text ?? "")
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .trim();
+}
+
+function toWinAnsiSafe(text: string): string {
+  return sanitizeSingleLineText(text)
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E\xA0-\xFF]/g, "");
+}
+
+async function embedCertificateFonts(pdfDoc: PDFDocument): Promise<{
+  boldFont: PDFFont;
+  regularFont: PDFFont;
+  italicFont: PDFFont;
+  isUnicode: boolean;
+}> {
+  try {
+    pdfDoc.registerFontkit(fontkit);
+    const fontsDir = path.join(process.cwd(), "public", "fonts");
+    const [regularBytes, boldBytes, italicBytes] = await Promise.all([
+      fs.readFile(path.join(fontsDir, "NotoSans-Regular.ttf")),
+      fs.readFile(path.join(fontsDir, "NotoSans-Bold.ttf")),
+      fs.readFile(path.join(fontsDir, "NotoSans-Italic.ttf")),
+    ]);
+
+    const [regularFont, boldFont, italicFont] = await Promise.all([
+      pdfDoc.embedFont(regularBytes, { subset: true }),
+      pdfDoc.embedFont(boldBytes, { subset: true }),
+      pdfDoc.embedFont(italicBytes, { subset: true }),
+    ]);
+
+    return { boldFont, regularFont, italicFont, isUnicode: true };
+  } catch (err) {
+    console.warn(
+      "[CERTIFICATE_PDF] Failed to embed Unicode fonts, falling back to StandardFonts:",
+      err instanceof Error ? err.message : String(err),
+    );
+    const [boldFont, regularFont, italicFont] = await Promise.all([
+      pdfDoc.embedFont(StandardFonts.HelveticaBold),
+      pdfDoc.embedFont(StandardFonts.Helvetica),
+      pdfDoc.embedFont(StandardFonts.HelveticaOblique),
+    ]);
+    return { boldFont, regularFont, italicFont, isUnicode: false };
+  }
+}
 
 export interface CertificatePdfOptions {
   certificateTitle: string;
@@ -38,9 +91,29 @@ export async function generateCertificatePdf(
 
   const pdfDoc = await PDFDocument.create();
   const page = pdfDoc.addPage([842, 595]); // Landscape A4
-  const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-  const regularFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const italicFont = await pdfDoc.embedFont(StandardFonts.HelveticaOblique);
+  const { boldFont, regularFont, italicFont, isUnicode } =
+    await embedCertificateFonts(pdfDoc);
+  const safeText = (value: string | undefined | null, fallback = "") => {
+    const cleaned = isUnicode
+      ? sanitizeSingleLineText(value || "")
+      : toWinAnsiSafe(value || "");
+    return cleaned || fallback;
+  };
+
+  const safeCertificateTitle = safeText(
+    certificateTitle,
+    "Certificate of Completion",
+  );
+  const safeStudentName = safeText(studentName, "Student");
+  const safeCourseTitle = safeText(courseTitle, "Course");
+  const safeTeacherName = safeText(teacherName, "Instructor");
+  const safeSignatureTitle = safeText(signatureTitle, "Course Instructor");
+  const safeOrgUnderSignature = organizationNameUnderSignature
+    ? safeText(organizationNameUnderSignature)
+    : "";
+  const safeVerificationCode = verificationCode
+    ? safeText(verificationCode)
+    : "";
 
   const { width, height } = page.getSize();
 
@@ -100,7 +173,10 @@ export async function generateCertificatePdf(
       height: logoHeight,
     });
 
-    const orgName = process.env.CERTIFICATE_ORG_NAME || "Marwadi University";
+    const orgName = safeText(
+      process.env.CERTIFICATE_ORG_NAME,
+      "Marwadi University",
+    );
     const orgFontSize = 16;
     const orgWidth = boldFont.widthOfTextAtSize(orgName, orgFontSize);
     page.drawText(orgName, {
@@ -166,7 +242,7 @@ export async function generateCertificatePdf(
   });
 
   // Main certificate title - with wrapping for long titles
-  const title = certificateTitle.toUpperCase();
+  const title = safeCertificateTitle.toUpperCase();
   let titleSize = 28; // Reduced from 32 to fit better
   const maxTitleWidth = width - 200; // Leave 100px padding on each side (increased from 60px)
 
@@ -255,7 +331,7 @@ export async function generateCertificatePdf(
   });
 
   // Student name
-  const trimmedStudentName = String(studentName).substring(0, 60);
+  const trimmedStudentName = safeStudentName.substring(0, 60);
   const nameSize = 28;
   const nameWidth = boldFont.widthOfTextAtSize(trimmedStudentName, nameSize);
   const nameY = certifyY - 35;
@@ -310,7 +386,7 @@ export async function generateCertificatePdf(
     return lines;
   };
 
-  const courseLines = wrapText(courseTitle, maxCourseWidth);
+  const courseLines = wrapText(safeCourseTitle, maxCourseWidth);
   let courseY = completedY - 30;
   for (const line of courseLines) {
     const lineWidth = boldFont.widthOfTextAtSize(line, courseSize);
@@ -330,7 +406,7 @@ export async function generateCertificatePdf(
     instructorLabel,
     12,
   );
-  const instructorNameWidth = boldFont.widthOfTextAtSize(teacherName, 12);
+  const instructorNameWidth = boldFont.widthOfTextAtSize(safeTeacherName, 12);
   const totalInstructorWidth = instructorLabelWidth + instructorNameWidth;
   page.drawText(instructorLabel, {
     x: (width - totalInstructorWidth) / 2,
@@ -339,7 +415,7 @@ export async function generateCertificatePdf(
     font: regularFont,
     color: rgb(0.4, 0.4, 0.4),
   });
-  page.drawText(teacherName, {
+  page.drawText(safeTeacherName, {
     x: (width - totalInstructorWidth) / 2 + instructorLabelWidth,
     y: courseY - 25,
     size: 12,
@@ -392,7 +468,7 @@ export async function generateCertificatePdf(
     color: rgb(0.3, 0.3, 0.3),
   });
 
-  const signatureName = teacherName;
+  const signatureName = safeTeacherName;
   const sigNameWidth = boldFont.widthOfTextAtSize(signatureName, 14);
   page.drawText(signatureName, {
     x: (width - sigNameWidth) / 2,
@@ -402,7 +478,7 @@ export async function generateCertificatePdf(
     color: rgb(0.15, 0.15, 0.15),
   });
 
-  const sigTitleToUse = signatureTitle || "Course Instructor";
+  const sigTitleToUse = safeSignatureTitle;
   const sigTitleWidth = regularFont.widthOfTextAtSize(sigTitleToUse, 11);
   page.drawText(sigTitleToUse, {
     x: (width - sigTitleWidth) / 2,
@@ -413,12 +489,12 @@ export async function generateCertificatePdf(
   });
 
   // Optional organization name under signature (used by sample preview)
-  if (organizationNameUnderSignature && organizationNameUnderSignature.trim()) {
+  if (safeOrgUnderSignature) {
     const orgWidth = italicFont.widthOfTextAtSize(
-      organizationNameUnderSignature,
+      safeOrgUnderSignature,
       10,
     );
-    page.drawText(organizationNameUnderSignature, {
+    page.drawText(safeOrgUnderSignature, {
       x: (width - orgWidth) / 2,
       y: sigLineY - 35,
       size: 10,
@@ -428,8 +504,8 @@ export async function generateCertificatePdf(
   }
 
   // Verification code at bottom
-  if (verificationCode) {
-    const verifyText = `Verification: ${verificationCode}`;
+  if (safeVerificationCode) {
+    const verifyText = `Verification: ${safeVerificationCode}`;
     const verifyWidth = regularFont.widthOfTextAtSize(verifyText, 8);
     page.drawText(verifyText, {
       x: (width - verifyWidth) / 2,

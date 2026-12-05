@@ -105,7 +105,7 @@ export async function GET(
       // Continue serving the PDF even if upload fails
     }
 
-    return new Response(pdfBytes.buffer as ArrayBuffer, {
+    return new Response(Buffer.from(pdfBytes), {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
