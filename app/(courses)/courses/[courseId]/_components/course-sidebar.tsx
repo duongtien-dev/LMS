@@ -41,7 +41,7 @@ export const CourseSidebar = async ({
 }: CourseSidebarProps) => {
   const user = await currentUser();
   let userId = user?.id ?? "";
-  const purchased = await checkPurchase(userId, course.id);
+  const purchased = (await checkPurchase(userId, course.id)) || Boolean(course.isFree);
   const isInstructor = course.userId === userId;
 
   // Get chapter accessibility with sequential progression
@@ -169,10 +169,8 @@ export const CourseSidebar = async ({
   });
 
   const hasCertificate = !!certificate;
-  // User can access certificate if they have one OR if they can potentially earn one (completed all requirements)
-  const canAccessCertificate =
-    (purchased || isInstructor) &&
-    (hasCertificate || (allChaptersCompleted && finalExamCompleted));
+  // Allow enrolled students and instructors to open the certificate page (shows checklist if not yet earned)
+  const canAccessCertificate = purchased || isInstructor;
 
   const finalExamAvailable = !!finalExam && finalExam.questions.length > 0;
 

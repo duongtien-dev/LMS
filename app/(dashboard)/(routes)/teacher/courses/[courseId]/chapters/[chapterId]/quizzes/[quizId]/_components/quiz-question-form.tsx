@@ -70,7 +70,19 @@ export const QuizQuestionsForm = ({
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
-        defaultValues: { questions: initialData },
+        defaultValues: {
+            questions: Array.isArray(initialData)
+                ? initialData.map((q: any) => ({
+                    text: q?.text ?? "",
+                    type: q?.type ?? QuestionType.NORMAL,
+                    option1: q?.option1 ?? "",
+                    option2: q?.option2 ?? "",
+                    option3: q?.option3 ?? "",
+                    option4: q?.option4 ?? "",
+                    answer: q?.answer ?? "",
+                }))
+                : [],
+        },
     });
 
     const { fields, append, remove } = useFieldArray({
@@ -275,6 +287,7 @@ export const QuizQuestionsForm = ({
                                 )}
                                 <Button
                                     variant="ghost"
+                                    type="button"
                                     onClick={() => remove(index)}
                                     disabled={isSubmitting}
                                 >
@@ -284,7 +297,7 @@ export const QuizQuestionsForm = ({
                         ))}
                         <div className="flex items-center gap-x-2">
                             <Button disabled={!isValid || isSubmitting} type="submit">{t("save")}</Button>
-                            <Button variant="ghost" onClick={() => append({ text: "", type: QuestionType.NORMAL, option1: "", option2: "", option3: "", option4: "", answer: "" })}>
+                            <Button type="button" variant="ghost" onClick={() => append({ text: "", type: QuestionType.NORMAL, option1: "", option2: "", option3: "", option4: "", answer: "" })}>
                                 Add a question
                             </Button>
                             <AiQuestionGenerator

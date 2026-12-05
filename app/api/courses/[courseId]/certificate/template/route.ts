@@ -122,12 +122,16 @@ export async function POST(
       if (issuedCertificates.length > 0) {
         // Trigger regeneration in background
         const baseUrl = getBaseUrl();
+        const cookieHeader = req.headers.get("cookie");
 
         fetch(
           `${baseUrl}/api/courses/${courseId}/certificate/regenerate-all`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(cookieHeader ? { Cookie: cookieHeader } : {}),
+            },
             body: JSON.stringify({
               certificateIds: issuedCertificates.map((c) => c.id),
             }),
@@ -254,12 +258,16 @@ export async function PATCH(
     if (issuedCertificates.length > 0) {
       // Trigger regeneration in background (don't await to avoid blocking response)
       const baseUrl = getBaseUrl();
+      const cookieHeader = req.headers.get("cookie");
 
       fetch(
         `${baseUrl}/api/courses/${courseId}/certificate/regenerate-all`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            ...(cookieHeader ? { Cookie: cookieHeader } : {}),
+          },
           body: JSON.stringify({
             certificateIds: issuedCertificates.map((c) => c.id),
           }),

@@ -67,19 +67,19 @@ export const QuizTimelineForm = ({
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/quizzes/${quizId}`, {
         timeline: convertHHMMSSToSeconds(values.timeline),
       });
-      toast.success(t("title_updated"));
+      toast.success("Quiz timeline updated");
       toggleEdit();
       router.refresh();
     } catch (error) {
       console.error("[QUIZ_TIMELINE_UPDATE]", error);
-      toast.error(t("title_failed"));
+      toast.error("Failed to update quiz timeline");
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        {t("title_label")}
+        Quiz Timeline (hh:mm:ss)
         <Button onClick={toggleEdit} variant="ghost">
           {isEditing ? (
             <>{t("cancel")}</>

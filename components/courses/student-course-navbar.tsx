@@ -23,12 +23,12 @@ interface StudentCourseNavbarProps {
 const routes = [
   {
     label: "Overview",
-    href: "",
+    href: "/overview",
     icon: BookOpen,
   },
   {
     label: "Content",
-    href: "#chapters",
+    href: "",
     icon: ListChecks,
   },
   {

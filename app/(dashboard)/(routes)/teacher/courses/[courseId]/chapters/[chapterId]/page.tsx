@@ -13,6 +13,7 @@ import { db } from "@/lib/db";
 import { IconBadge } from "@/components/icon-badge";
 import { Banner } from "@/components/banner";
 import { CompletionStatusTooltip } from "@/components/completion-status-tooltip";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 import { ChapterTitleForm } from "./_components/chapter-title-form";
 import { ChapterDescriptionForm } from "./_components/chapter-description-form";
@@ -136,12 +137,15 @@ const ChapterIdPage = async ({
                   </span>
                 </CompletionStatusTooltip>
               </div>
-              <ChapterActions
-                disabled={!isComplete}
-                courseId={params.courseId}
-                chapterId={params.chapterId}
-                isPublished={chapter.isPublished}
-              />
+              <div className="flex items-center gap-2">
+                <ChapterActions
+                  disabled={!isComplete}
+                  courseId={params.courseId}
+                  chapterId={params.chapterId}
+                  isPublished={chapter.isPublished}
+                />
+                <InfoTooltip content="Publishing a chapter requires a title, description, and at least one quiz with questions." />
+              </div>
             </div>
           </div>
         </div>

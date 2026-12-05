@@ -406,7 +406,7 @@ const AdminAnalyticsPageInner = () => {
                     </TableCell>
                     <TableCell>{course.enrollments}</TableCell>
                     <TableCell>{formatPrice(course.revenue)}</TableCell>
-                    <TableCell>{course.avgRating.toFixed(1)}</TableCell>
+                    <TableCell>{(course.avgRating ?? 0).toFixed(1)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

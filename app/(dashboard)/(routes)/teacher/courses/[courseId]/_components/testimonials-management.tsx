@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import axios from "axios";
@@ -33,6 +33,10 @@ export const TestimonialsManagement = ({
 }: TestimonialsManagementProps) => {
   const t = useTranslations("teacher.course_forms");
   const [testimonials, setTestimonials] = useState<Testimonial[]>(initialTestimonials);
+
+  useEffect(() => {
+    setTestimonials(initialTestimonials);
+  }, [initialTestimonials]);
   const [isAdding, setIsAdding] = useState(false);
   const [newTestimonial, setNewTestimonial] = useState({
     studentName: "",

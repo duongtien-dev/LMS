@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { currentUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { formatPrice } from "@/lib/format";
 import Image from "next/image";
 import {
   BookOpen,
@@ -243,14 +244,14 @@ const CourseOverviewPage = async ({
         </div>
 
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-black">
+        <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
           <div className="max-w-7xl mx-auto px-4 py-16">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               {/* Left Column - Course Info */}
               <div>
                 <div className="mb-4">
                   {course.category && (
-                    <span className="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold">
+                    <span className="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold text-white">
                       {course.category.name}
                     </span>
                   )}
@@ -260,7 +261,7 @@ const CourseOverviewPage = async ({
                   {course.title}
                 </h1>
 
-                <p className="text-xl text-black/90 mb-6">
+                <p className="text-xl text-white/90 mb-6">
                   {course.description}
                 </p>
 
@@ -273,7 +274,7 @@ const CourseOverviewPage = async ({
                       </span>
                       <Star className="w-6 h-6 fill-yellow-400 text-yellow-400" />
                     </div>
-                    <span className="text-black/80">
+                    <span className="text-white/80">
                       {t("ratings_count", { count: ratings.length })}
                     </span>
                   </div>
@@ -303,7 +304,7 @@ const CourseOverviewPage = async ({
                     ) : (
                       <>
                         <span className="text-4xl font-bold text-slate-900">
-                          ₹{course.price}
+                          {formatPrice(course.price ?? 0)}
                         </span>
                         <span className="text-slate-600">{t("one_time_payment")}</span>
                       </>

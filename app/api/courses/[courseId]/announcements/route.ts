@@ -10,11 +10,29 @@ export async function POST(
 ) {
   try {
     const user = await currentUser();
-    let userId = user?.id ?? "";
-    const { content } = await req.json();
+    const userId = user?.id ?? "";
 
     if (!userId) {
       return new NextResponse("Unauthorized", { status: 401 });
+    }
+
+    const course = await db.course.findUnique({
+      where: { id: params.courseId },
+      select: { userId: true, title: true },
+    });
+
+    if (!course) {
+      return new NextResponse("Course not found", { status: 404 });
+    }
+
+    if (course.userId !== userId && user?.role !== "ADMIN") {
+      return new NextResponse("Forbidden", { status: 403 });
+    }
+
+    const body = await req.json().catch(() => null);
+    const content = body?.content;
+    if (!content || typeof content !== "string" || !content.trim()) {
+      return new NextResponse("Content is required", { status: 400 });
     }
 
     // Create the announcement
@@ -29,6 +47,7 @@ export async function POST(
     const enrolledUsers = await db.purchase.findMany({
       where: {
         courseId: params.courseId,
+        paymentStatus: "completed",
       },
       select: {
         userId: true,
@@ -46,10 +65,6 @@ export async function POST(
     await db.notification.createMany({ data: notifications });
 
     // Emit event for the new announcement (triggers v2 notifications + emails)
-    const course = await db.course.findUnique({
-      where: { id: params.courseId },
-      select: { title: true, userId: true },
-    });
     const announcer = await db.user.findUnique({
       where: { id: userId },
       select: { name: true },

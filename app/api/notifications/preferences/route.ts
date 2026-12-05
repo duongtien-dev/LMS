@@ -51,9 +51,15 @@ export async function GET() {
 
     return NextResponse.json({
       ...prefs,
-      categoryPreferences: prefs.categoryPreferences
-        ? JSON.parse(prefs.categoryPreferences as string)
-        : DEFAULT_CATEGORY_PREFERENCES,
+      categoryPreferences: (() => {
+        if (!prefs.categoryPreferences) return DEFAULT_CATEGORY_PREFERENCES;
+        if (typeof prefs.categoryPreferences === "object") return prefs.categoryPreferences;
+        try {
+          return JSON.parse(prefs.categoryPreferences as string);
+        } catch {
+          return DEFAULT_CATEGORY_PREFERENCES;
+        }
+      })(),
     });
   } catch (error) {
     console.error("[NOTIFICATION_PREFS_GET]", error);
@@ -102,9 +108,15 @@ export async function PUT(req: NextRequest) {
 
     return NextResponse.json({
       ...prefs,
-      categoryPreferences: prefs.categoryPreferences
-        ? JSON.parse(prefs.categoryPreferences as string)
-        : DEFAULT_CATEGORY_PREFERENCES,
+      categoryPreferences: (() => {
+        if (!prefs.categoryPreferences) return DEFAULT_CATEGORY_PREFERENCES;
+        if (typeof prefs.categoryPreferences === "object") return prefs.categoryPreferences;
+        try {
+          return JSON.parse(prefs.categoryPreferences as string);
+        } catch {
+          return DEFAULT_CATEGORY_PREFERENCES;
+        }
+      })(),
     });
   } catch (error) {
     console.error("[NOTIFICATION_PREFS_PUT]", error);

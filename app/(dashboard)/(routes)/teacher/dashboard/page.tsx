@@ -106,7 +106,7 @@ const TeacherDashboardPage = async () => {
         </div>
         <div className="flex gap-2">
           <Button asChild>
-            <Link href="/teacher/courses/create">
+            <Link href="/teacher/create">
               <BookOpen className="w-4 h-4 mr-2" />
               {t("create_course")}
             </Link>
@@ -247,7 +247,7 @@ const TeacherDashboardPage = async () => {
                 {t("create_first_course_desc")}
               </p>
               <Button asChild>
-                <Link href="/teacher/courses/create">
+                <Link href="/teacher/create">
                   {t("create_first_course_btn")}
                 </Link>
               </Button>

@@ -125,11 +125,6 @@ const QuizzesPage = async ({ params }: { params: { courseId: string } }) => {
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
-                            {quiz.passingScore && (
-                              <Badge variant="outline">
-                                Pass: {quiz.passingScore}%
-                              </Badge>
-                            )}
                             <Badge
                               variant={
                                 quiz.isPublished ? "default" : "secondary"

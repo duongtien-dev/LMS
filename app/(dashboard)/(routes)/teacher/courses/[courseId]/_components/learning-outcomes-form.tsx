@@ -98,13 +98,13 @@ export const LearningOutcomesForm = ({
 
       {!isEditing && (
         <>
-          {outcomes.length === 0 ? (
+          {(initialData.learningOutcomes || []).length === 0 ? (
             <p className="text-sm text-slate-500 italic mt-2">
               {t("outcomes_empty")}
             </p>
           ) : (
             <ul className="mt-2 space-y-2">
-              {outcomes.map((outcome, index) => (
+              {(initialData.learningOutcomes || []).map((outcome, index) => (
                 <li key={index} className="flex items-start gap-2 text-sm">
                   <span className="text-green-600 mt-0.5">✓</span>
                   <span>{outcome}</span>

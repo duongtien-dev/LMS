@@ -40,6 +40,7 @@ export async function POST(
       certificateIds.map(async (certId) => {
         try {
           const baseUrl = getBaseUrl();
+          const cookieHeader = req.headers.get("cookie");
 
           const response = await axios.post(
             `${baseUrl}/api/courses/${params.courseId}/certificate/issue`,
@@ -47,6 +48,7 @@ export async function POST(
             {
               headers: {
                 "Content-Type": "application/json",
+                ...(cookieHeader ? { Cookie: cookieHeader } : {}),
               },
             }
           );

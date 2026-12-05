@@ -22,33 +22,31 @@ export const settings = async (values: z.infer<typeof SettingsSchema>) => {
     return { error: "Unauthorized" };
   }
 
+  const validatedFields = SettingsSchema.safeParse(values);
+  if (!validatedFields.success) {
+    return { error: "Invalid fields!" };
+  }
+
+  const parsed = { ...validatedFields.data };
+
   if (user.isOAuth) {
-    values.email = undefined;
-    values.password = undefined;
-    values.newPassword = undefined;
+    parsed.email = undefined;
+    parsed.password = undefined;
+    parsed.newPassword = undefined;
   }
 
-  if (values.email && values.email !== user.email) {
-    const existingUser = await getUserByEmail(values.email);
+  const updateData: {
+    name?: string;
+    password?: string;
+  } = {};
 
-    if (existingUser && existingUser.id !== user.id) {
-      return { error: "Email already in use!" };
-    }
-
-    // const verificationToken = await generateVerificationToken(
-    //   values.email
-    // );
-    // await sendVerificationEmail(
-    //   verificationToken.email,
-    //   verificationToken.token,
-    // );
-
-    return { success: "Verification email sent!" };
+  if (parsed.name !== undefined) {
+    updateData.name = parsed.name;
   }
 
-  if (values.password && values.newPassword && dbUser.password) {
+  if (parsed.password && parsed.newPassword && dbUser.password) {
     const passwordsMatch = await bcrypt.compare(
-      values.password,
+      parsed.password,
       dbUser.password,
     );
 
@@ -56,19 +54,15 @@ export const settings = async (values: z.infer<typeof SettingsSchema>) => {
       return { error: "Current password is incorrect!" };
     }
 
-    const hashedPassword = await bcrypt.hash(values.newPassword, 10);
-    values.password = hashedPassword;
-    values.newPassword = undefined;
+    updateData.password = await bcrypt.hash(parsed.newPassword, 10);
   }
 
   const updatedUser = await db.user.update({
     where: { id: dbUser.id },
-    data: {
-      ...values,
-    },
+    data: updateData,
   });
 
-  unstable_update({
+  await unstable_update({
     user: {
       name: updatedUser.name,
       email: updatedUser.email,

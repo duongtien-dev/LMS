@@ -31,9 +31,9 @@ export const CourseProgress = ({
       />
   
       <p className={cn(
-        "font-medium mt-2 text-input-border",
-        colorByVariant["default"],
-        sizeByVariant["default"],
+        "font-medium mt-2",
+        colorByVariant[variant || "default"],
+        sizeByVariant[size || "default"],
       )}>
         {Math.round(value)}% Complete
       </p>

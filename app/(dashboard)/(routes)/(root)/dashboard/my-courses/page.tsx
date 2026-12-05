@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { CoursesList } from "@/components/courses/courses-list";
+import { getProgress } from "@/actions/Courses/get-progress";
 
 import { getTranslations } from "next-intl/server";
 
@@ -17,6 +18,7 @@ const MyCoursesPage = async () => {
   const purchases = await db.purchase.findMany({
     where: {
       userId: userId,
+      paymentStatus: "completed",
     },
     select: {
       course: {
@@ -50,10 +52,15 @@ const MyCoursesPage = async () => {
     },
   });
 
-  const courses = purchases.map((purchase) => ({
-    ...purchase.course,
-    progress: null, // TODO: Calculate actual progress
-  }));
+  const courses = await Promise.all(
+    purchases.map(async (purchase) => {
+      const progress = await getProgress(userId, purchase.course.id);
+      return {
+        ...purchase.course,
+        progress: progress.progressPercentage,
+      };
+    }),
+  );
 
   return (
     <div className="p-6 space-y-4">

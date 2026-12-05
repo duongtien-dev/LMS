@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Flame, Clock, Calendar, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 interface StreakData {
   currentStreak: number;
@@ -25,7 +26,10 @@ function formatTime(seconds: number): string {
 
 export function LearningStreakCard() {
   const t = useTranslations("course.learning_streak");
-  const dayLabels = t("day_labels") as unknown as string[];
+  const rawDayLabels = t.raw("day_labels");
+  const dayLabels = Array.isArray(rawDayLabels)
+    ? (rawDayLabels as string[])
+    : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const [data, setData] = useState<StreakData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -69,7 +73,8 @@ export function LearningStreakCard() {
       <CardHeader className="pb-3">
         <CardTitle className="text-sm font-medium flex items-center gap-2">
           <Flame className="h-4 w-4 text-orange-500" />
-          {t("title")}
+          <span>{t("title")}</span>
+          <InfoTooltip content="Your streak increases by 1 for each consecutive calendar day you visit or study a course." />
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">

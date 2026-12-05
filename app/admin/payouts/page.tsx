@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
+import { formatPrice } from "@/lib/format";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { Wallet } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -167,7 +169,12 @@ export default function AdminPayoutsPage() {
                   <TableHead>{t("col_bank")}</TableHead>
                   <TableHead>{t("col_status")}</TableHead>
                   <TableHead>{t("col_requested_at")}</TableHead>
-                  <TableHead>{t("col_actions")}</TableHead>
+                  <TableHead>
+                    <div className="flex items-center gap-1.5">
+                      <span>{t("col_actions")}</span>
+                      <InfoTooltip content="Approve confirms and reserves the payout request. Mark Paid records that the bank transfer is complete." />
+                    </div>
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -183,7 +190,7 @@ export default function AdminPayoutsPage() {
                         </div>
                       )}
                     </TableCell>
-                    <TableCell>${payout.amount.toFixed(2)}</TableCell>
+                    <TableCell>{formatPrice(payout.amount)}</TableCell>
                     <TableCell className="text-xs">
                       {payout.bankInfo
                         ? `${payout.bankInfo.bankName || "-"} · ${payout.bankInfo.accountNumber || "-"}`

@@ -23,6 +23,7 @@ import { format } from "date-fns";
 import Image from "next/image";
 import { StudentCertificateDownloadButton } from "@/components/certificates/student-certificate-download-button";
 import { StudentCertificatePreview } from "@/components/certificates/student-certificate-preview";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { getTranslations } from "next-intl/server";
 
 const CourseCertificatePage = async ({
@@ -330,7 +331,10 @@ const CourseCertificatePage = async ({
                         <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
                       )}
                       <div className="flex-1">
-                        <p className="font-medium text-sm">{t("pass_all_quizzes")}</p>
+                        <div className="flex items-center gap-1.5">
+                          <p className="font-medium text-sm">{t("pass_all_quizzes")}</p>
+                          <InfoTooltip content="All published chapter quizzes must be attempted." />
+                        </div>
                         <p className="text-xs text-muted-foreground mt-1">
                           {t("quizzes_passed_stat", { passed: passedQuizzes, total: totalQuizzes })}
                         </p>
@@ -351,9 +355,12 @@ const CourseCertificatePage = async ({
                         <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
                       )}
                       <div className="flex-1">
-                        <p className="font-medium text-sm">
-                          {t("submit_all_assignments")}
-                        </p>
+                        <div className="flex items-center gap-1.5">
+                          <p className="font-medium text-sm">
+                            {t("submit_all_assignments")}
+                          </p>
+                          <InfoTooltip content="Assignments must be submitted and graded by the instructor." />
+                        </div>
                         <p className="text-xs text-muted-foreground mt-1">
                           {t("assignments_submitted_stat", { submitted: submittedAssignments, total: totalAssignments })}
                         </p>
@@ -366,6 +373,26 @@ const CourseCertificatePage = async ({
                       </div>
                     </div>
                   )}
+
+                  {/* Final Exam */}
+                  <div className="flex items-start gap-3 p-3 rounded-lg border">
+                    {finalExamRequirementMet ? (
+                      <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                    ) : (
+                      <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
+                    )}
+                    <div className="flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <p className="font-medium text-sm">Pass Final Exam</p>
+                        <InfoTooltip content="You must pass the course Final Exam to unlock your certificate." />
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {finalExamRequirementMet
+                          ? `Passed (${finalExamAttempt?.score ?? 0}%)`
+                          : "Not passed yet"}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Status Message */}

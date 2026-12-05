@@ -430,11 +430,11 @@ const ChapterIdPage = async ({
 
             <div className="p-4 flex flex-col md:flex-row items-center justify-between border-t space-y-4 md:space-y-0">
               <div className="flex-1"></div>
-              {purchase || isInstructor ? (
+              {purchased || isInstructor ? (
                 <div className="flex flex-col items-end gap-3">
                   {/* Completion Checklist - shows requirements */}
                   <CompletionChecklist
-                    isPurchased={!!purchase || isInstructor}
+                    isPurchased={purchased || isInstructor}
                     className="w-full md:w-80"
                   />
                   <CourseProgressButton
@@ -452,14 +452,6 @@ const ChapterIdPage = async ({
                 />
               )}
             </div>
-            <Separator />
-            {chapter.description && (
-              <div className="p-4">
-                <div className="prose prose-sm max-w-none [&>div>p]:m-0 [&>div>p>div]:inline-block">
-                  <Preview value={chapter.description} />
-                </div>
-              </div>
-            )}
 
             {/* Chapter Assignments */}
             {(purchased || isInstructor) && chapterAssignments.length > 0 && (

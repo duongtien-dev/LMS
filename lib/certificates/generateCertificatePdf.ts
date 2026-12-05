@@ -3,14 +3,14 @@ import fontkit from "@pdf-lib/fontkit";
 import path from "path";
 import { promises as fs } from "fs";
 
-function sanitizeSingleLineText(text: string): string {
+export function sanitizeSingleLineText(text: string): string {
   return String(text ?? "")
     .replace(/[\r\n\t]+/g, " ")
     .replace(/[\u0000-\u001F\u007F]/g, "")
     .trim();
 }
 
-function toWinAnsiSafe(text: string): string {
+export function toWinAnsiSafe(text: string): string {
   return sanitizeSingleLineText(text)
     .replace(/đ/g, "d")
     .replace(/Đ/g, "D")
@@ -19,7 +19,7 @@ function toWinAnsiSafe(text: string): string {
     .replace(/[^\x20-\x7E\xA0-\xFF]/g, "");
 }
 
-async function embedCertificateFonts(pdfDoc: PDFDocument): Promise<{
+export async function embedCertificateFonts(pdfDoc: PDFDocument): Promise<{
   boldFont: PDFFont;
   regularFont: PDFFont;
   italicFont: PDFFont;

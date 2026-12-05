@@ -11,7 +11,7 @@ export const checkPurchase = async (userId: string, courseId: string) => {
       },
     });
 
-    return !!purchase;
+    return !!purchase && purchase.paymentStatus === "completed";
   } catch (error) {
     console.error("[CHECK_PURCHASE]", error);
     return false;

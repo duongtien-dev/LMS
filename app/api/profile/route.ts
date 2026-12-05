@@ -12,7 +12,27 @@ export async function PATCH(req: Request) {
       return new NextResponse("Unauthorized", { status: 401 });
     }
 
-    const values = await req.json();
+    const rawValues = await req.json().catch(() => null);
+    if (!rawValues || typeof rawValues !== "object") {
+      return new NextResponse("Invalid JSON body", { status: 400 });
+    }
+
+    const allowedFields = [
+      "name",
+      "image",
+      "dateOfBirth",
+      "gender",
+      "headline",
+      "bio",
+      "achievements",
+      "socialLinks",
+    ] as const;
+    const values: Record<string, any> = {};
+    for (const key of allowedFields) {
+      if (key in rawValues) {
+        values[key] = rawValues[key];
+      }
+    }
 
     // Normalize dateOfBirth: allow null, convert valid strings to Date, strip empty/invalid
     if ("dateOfBirth" in values) {

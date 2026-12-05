@@ -55,15 +55,24 @@ export async function POST(
           });
         }
 
-        // Directly create purchase for free courses
-        await db.purchase.create({
-          data: {
+        // Upsert purchase for free courses so pending/failed records don't throw P2002
+        await db.purchase.upsert({
+          where: {
+            userId_courseId: {
+              userId: user.id,
+              courseId: params.courseId,
+            },
+          },
+          update: {
+            amount: 0,
+            paymentStatus: "completed",
+            stripeSessionId: `free_${user.id}_${params.courseId}_${Date.now()}`,
+          },
+          create: {
             userId: user.id,
             courseId: params.courseId,
             amount: 0,
             paymentStatus: "completed",
-            // Ensure unique value even for free courses to avoid
-            // hitting the unique constraint on stripeSessionId
             stripeSessionId: `free_${user.id}_${params.courseId}_${Date.now()}`,
           },
         });

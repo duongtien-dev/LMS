@@ -95,10 +95,15 @@ export const CertificateSection = ({ courseId, userId }: CertificateSectionProps
               </Button>
             </Link>
             {certificate.certificateUrl && (
-              <Button size="sm">
-                <Download className="h-4 w-4 mr-1" />
-                {t("download")}
-              </Button>
+              <a
+                href={`/api/courses/${courseId}/certificate/pdf?download=1`}
+                download
+              >
+                <Button size="sm">
+                  <Download className="h-4 w-4 mr-1" />
+                  {t("download")}
+                </Button>
+              </a>
             )}
           </div>
         </div>

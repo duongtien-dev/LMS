@@ -3,7 +3,12 @@ import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import path from "path";
 import { promises as fs } from "fs";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, rgb } from "pdf-lib";
+import {
+  embedCertificateFonts,
+  sanitizeSingleLineText,
+  toWinAnsiSafe,
+} from "@/lib/certificates/generateCertificatePdf";
 import crypto from "crypto";
 
 function base64url(input: Buffer | string) {
@@ -68,7 +73,7 @@ export async function POST(
       });
     }
 
-    if (!certificate) {
+    if (!certificate || certificate.courseId !== params.courseId) {
       return new NextResponse("Certificate not found", { status: 404 });
     }
 
@@ -96,6 +101,9 @@ export async function POST(
           requireAllChapters: true,
           requireAllQuizzes: true,
           requireAllAssignments: true,
+          signatureName: true,
+          organizationName: true,
+          signatureTitle: true,
         },
       });
 
@@ -234,9 +242,17 @@ export async function POST(
     });
     const pdfDoc = await PDFDocument.create();
     const page = pdfDoc.addPage([842, 595]);
-    const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-    const regularFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+    const { boldFont, regularFont, isUnicode } =
+      await embedCertificateFonts(pdfDoc);
+    const safeText = (value: string | undefined | null, fallback = "") => {
+      const cleaned = isUnicode
+        ? sanitizeSingleLineText(value || "")
+        : toWinAnsiSafe(value || "");
+      return cleaned || fallback;
+    };
     const { width, height } = page.getSize();
+
+    page.drawRectangle({ x: 0, y: 0, width, height, color: rgb(1, 1, 1) });
 
     // Draw template image if available
     if (template?.templateUrl && template.templateType === "image") {
@@ -254,9 +270,9 @@ export async function POST(
           imgBytes = new Uint8Array(await fs.readFile(fullPath));
         }
         if (imgBytes) {
-          const lower = template.templateUrl.toLowerCase();
-          const isPng = lower.endsWith(".png");
-          const isJpg = lower.endsWith(".jpg") || lower.endsWith(".jpeg");
+          const cleanPath = template.templateUrl.split(/[?#]/)[0].toLowerCase();
+          const isPng = cleanPath.endsWith(".png");
+          const isJpg = cleanPath.endsWith(".jpg") || cleanPath.endsWith(".jpeg");
           let embedded;
           if (isPng) embedded = await pdfDoc.embedPng(imgBytes);
           else if (isJpg) embedded = await pdfDoc.embedJpg(imgBytes);
@@ -277,8 +293,6 @@ export async function POST(
       } catch (e) {
         console.warn("[CERT_ISSUE] Failed to load template image", e);
       }
-    } else {
-      page.drawRectangle({ x: 0, y: 0, width, height, color: rgb(1, 1, 1) });
     }
 
     // Font color
@@ -289,12 +303,13 @@ export async function POST(
     const b = parseInt(fontColorHex.substring(4, 6), 16) / 255;
     const fontColor = rgb(isNaN(r) ? 0 : r, isNaN(g) ? 0 : g, isNaN(b) ? 0 : b);
 
-    const studentName = String(certificate.studentName || "Student").substring(
-      0,
-      60,
-    );
-    const courseTitle = String(
-      certificate.course?.title || course.title || "Course",
+    const studentName = safeText(
+      certificate.studentName,
+      "Student",
+    ).substring(0, 60);
+    const courseTitle = safeText(
+      certificate.course?.title || course.title,
+      "Course",
     ).substring(0, 80);
     const issueDate = certificate.issueDate
       ? new Date(certificate.issueDate).toLocaleDateString("en-US", {
@@ -343,7 +358,7 @@ export async function POST(
       template?.datePositionY,
     );
     page.drawText(
-      `Verification Code: ${String(certificate.verificationCode)}`,
+      `Verification Code: ${safeText(certificate.verificationCode, "")}`,
       { x: 40, y: 40, size: 10, font: regularFont, color: rgb(0.4, 0.4, 0.4) },
     );
 

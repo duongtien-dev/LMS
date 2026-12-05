@@ -39,10 +39,13 @@ export const StudentFinalExam = ({
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmitExam = useCallback(async () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     try {
-      const response = await axios.post(
+      await axios.post(
         `/api/courses/${courseId}/final-exams/${finalExam.id}/submit`,
         {
           answers,
@@ -57,8 +60,9 @@ export const StudentFinalExam = ({
       router.refresh();
     } catch (error) {
       toast.error(t("submit_failed_toast"));
+      setIsSubmitting(false);
     }
-  }, [courseId, finalExam.id, answers, router, t]);
+  }, [courseId, finalExam.id, answers, router, t, isSubmitting]);
 
   // Initialize timer when exam starts
   useEffect(() => {
@@ -252,6 +256,13 @@ export const StudentFinalExam = ({
 
   // Exam in progress
   if (examState === "in-progress") {
+    if (!finalExam.questions || finalExam.questions.length === 0) {
+      return (
+        <div className="p-6 text-center text-muted-foreground">
+          No questions available in this exam.
+        </div>
+      );
+    }
     const currentQuestion = finalExam.questions[currentQuestionIndex];
     const progress =
       ((currentQuestionIndex + 1) / finalExam.questions.length) * 100;
@@ -259,7 +270,7 @@ export const StudentFinalExam = ({
     return (
       <div className="min-h-screen p-6">
         {/* Header with timer and progress */}
-        <div className="fixed top-0 left-0 right-0 bg-white border-b p-4 z-10">
+        <div className="sticky top-[80px] bg-white dark:bg-slate-900 border rounded-lg p-4 z-20 mb-6 shadow-sm">
           <div className="max-w-4xl mx-auto flex justify-between items-center">
             <div>
               <span className="text-sm text-gray-600">
@@ -284,7 +295,7 @@ export const StudentFinalExam = ({
         </div>
 
         {/* Question content */}
-        <div className="max-w-4xl mx-auto pt-24 pb-8">
+        <div className="max-w-4xl mx-auto pb-8">
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">{currentQuestion.title}</CardTitle>
@@ -337,6 +348,7 @@ export const StudentFinalExam = ({
                 ) : (
                   <Button
                     onClick={handleSubmitExam}
+                    disabled={isSubmitting}
                     className="bg-green-600 hover:bg-green-700"
                   >
                     {t("submit_exam")}

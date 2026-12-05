@@ -1,5 +1,5 @@
 "use client";
-import { redirect, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { useEffect, useState } from "react";
 import { Category, Chapter, Course } from "@prisma/client";
@@ -19,30 +19,34 @@ const CollectionWatchListPage = () => {
     const t = useTranslations("dashboard.collections");
     const user = useCurrentUser();
 
-  const [watchlistCourses, setwatchlistCourses] = useState<Courses | null>(null);
+  const router = useRouter();
+  const [watchlistCourses, setwatchlistCourses] = useState<Courses>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!user) {
-      return redirect("/");
+      router.replace("/");
+      return;
     }
     const fetchCourses = async () => {
       try {
         const response = await fetch(`/api/user/watch-later?userId=${user.id}`);
+        if (!response.ok) throw new Error("Failed to fetch");
         const data = await response.json();
-        setwatchlistCourses(data.watchLaterCourses);
+        setwatchlistCourses(Array.isArray(data.watchLaterCourses) ? data.watchLaterCourses : []);
       } catch (error) {
         console.log(error);
+        setwatchlistCourses([]);
       } finally {
         setLoading(false);
       }
     };
 
     fetchCourses();
-  }, [user]);
+  }, [user, router]);
 
 
-  if (loading || !watchlistCourses) {
+  if (loading) {
     return <div>{t("loading")}</div>;
   }
   return (

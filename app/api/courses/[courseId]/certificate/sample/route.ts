@@ -287,7 +287,7 @@ export async function GET(
       organizationNameUnderSignature: organizationNameParam,
     });
 
-    return new Response(pdfBytes.buffer as ArrayBuffer, {
+    return new Response(Buffer.from(pdfBytes), {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",

@@ -61,6 +61,7 @@ export const ChaptersForm = ({
     try {
       await axios.post(`/api/courses/${courseId}/chapters`, values);
       toast.success(tSetup("course_updated"));
+      form.reset();
       toggleCreating();
       router.refresh();
     } catch {

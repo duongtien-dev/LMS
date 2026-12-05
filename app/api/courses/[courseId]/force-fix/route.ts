@@ -1,13 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { currentUser } from "@/lib/auth";
 
 export async function POST(
   req: NextRequest,
   { params }: { params: { courseId: string } }
 ) {
   try {
-    // Force fix for the specific course - temporary solution
+    const user = await currentUser();
+    if (!user?.id) {
+      return new NextResponse("Unauthorized", { status: 401 });
+    }
+
     const courseId = params.courseId;
+    const ownerCourse = await db.course.findUnique({
+      where: { id: courseId },
+      select: { userId: true },
+    });
+    if (!ownerCourse) {
+      return new NextResponse("Course not found", { status: 404 });
+    }
+    if (ownerCourse.userId !== user.id && user.role !== "ADMIN") {
+      return new NextResponse("Forbidden", { status: 403 });
+    }
 
     console.log(`Attempting to fix course: ${courseId}`);
 

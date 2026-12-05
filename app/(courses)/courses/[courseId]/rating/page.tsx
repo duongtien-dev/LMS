@@ -7,6 +7,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 const CourseRatingPage = ({
   params
@@ -14,13 +17,27 @@ const CourseRatingPage = ({
   params: { courseId: string }
 }) => {
   const t = useTranslations("course.rating");
+  const router = useRouter();
   const [rating, setRating] = useState(0);
   const [hoveredRating, setHoveredRating] = useState(0);
   const [review, setReview] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async () => {
-    // TODO: Implement rating submission
-    console.log("Rating:", rating, "Review:", review);
+    if (rating < 1 || isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      await axios.post(`/api/courses/${params.courseId}/ratings`, {
+        rating,
+        review: review.trim() || undefined,
+      });
+      toast.success("Thank you for your review!");
+      router.refresh();
+    } catch (error: any) {
+      toast.error(error?.response?.data || "Failed to submit rating");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

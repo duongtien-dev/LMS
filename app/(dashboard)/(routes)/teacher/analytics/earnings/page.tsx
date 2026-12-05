@@ -216,10 +216,15 @@ export default function EarningsPage() {
                 </div>
                 <div className="text-right">
                   <p className="font-bold text-green-600">
-                    ${course.earnings.toLocaleString()}
+                    ₹{course.earnings.toLocaleString()}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {t("per_student", { amount: (course.earnings / course.enrollments).toFixed(2) })}
+                    {t("per_student", {
+                      amount:
+                        course.enrollments > 0
+                          ? (course.earnings / course.enrollments).toFixed(2)
+                          : "0.00",
+                    })}
                   </p>
                 </div>
               </div>

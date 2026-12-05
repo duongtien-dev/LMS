@@ -155,7 +155,10 @@ const CourseQuizzesPage = async ({
               <div className="grid gap-3">
                 {chapter.quizzes.map((quiz: any) => {
                   const lastAttempt = quiz.quizAttempts[0];
-                  const score = lastAttempt ? (lastAttempt.score / quiz.questions.length) * 100 : 0;
+                  const score =
+                    lastAttempt && quiz.questions.length > 0
+                      ? (lastAttempt.score / quiz.questions.length) * 100
+                      : 0;
                   const isPassed = lastAttempt?.isPassed;
                   
                   return (
@@ -192,7 +195,7 @@ const CourseQuizzesPage = async ({
                             </div>
                           )}
                           <Link 
-                            href={`/courses/${params.courseId}/chapters/${chapter.id}`}
+                            href={`/courses/${params.courseId}/chapters/${chapter.id}/quiz/${quiz.id}`}
                             className="text-sm font-medium text-blue-600 hover:underline"
                           >
                             {lastAttempt ? (lastAttempt.isPassed ? t("view_results") : t("retry_quiz")) : t("start_quiz")} →

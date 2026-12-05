@@ -268,7 +268,8 @@ export class FinalExamSystem {
       answer === correctAnswers[index] ? count + 1 : count, 0
     );
 
-    const score = Math.round((correctCount / totalQuestions) * 100);
+    const score =
+      totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
     const passed = score >= FinalExamSystem.PASS_THRESHOLD;
     const certificateEligible = score >= FinalExamSystem.CERTIFICATION_THRESHOLD;
 
@@ -351,9 +352,22 @@ export class FinalExamSystem {
 
     if (!bestAttempt) return null;
 
+    let parsedQuestions: any[] = [];
+    if (Array.isArray(bestAttempt.questions)) {
+      parsedQuestions = bestAttempt.questions;
+    } else if (typeof bestAttempt.questions === "string") {
+      try {
+        const parsed = JSON.parse(bestAttempt.questions);
+        if (Array.isArray(parsed)) parsedQuestions = parsed;
+      } catch {
+        parsedQuestions = [];
+      }
+    }
+    const totalQuestions = parsedQuestions.length;
+
     return {
-      totalQuestions: JSON.parse(bestAttempt.questions as string).length,
-      correctAnswers: Math.round((bestAttempt.score / 100) * JSON.parse(bestAttempt.questions as string).length),
+      totalQuestions,
+      correctAnswers: Math.round((bestAttempt.score / 100) * totalQuestions),
       score: bestAttempt.score,
       passed: bestAttempt.passed,
       grade: bestAttempt.grade,

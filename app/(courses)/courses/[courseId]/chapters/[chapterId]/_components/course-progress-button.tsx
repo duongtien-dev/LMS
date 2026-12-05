@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useConfettiStore } from "@/hooks/use-confetti-store";
 import { useCompletionCriteria } from "@/components/learning/completion-criteria-context";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 interface CourseProgressButtonProps {
   chapterId: string;
@@ -89,8 +90,9 @@ export const CourseProgressButton = ({
       {/* Show hint when button is disabled due to incomplete criteria */}
       {!isCompleted && !state.isEligibleToComplete && (
         <p className="text-xs text-muted-foreground flex items-center gap-1">
-          <Lock className="h-3 w-3" />
-          {t("complete_requirements_hint")}
+          <Lock className="h-3 w-3 shrink-0" />
+          <span>{t("complete_requirements_hint")}</span>
+          <InfoTooltip content="Watch the chapter video (at least 30s for embedded videos), attempt all chapter quizzes, and submit any verified assignments to unlock completion." />
         </p>
       )}
     </div>

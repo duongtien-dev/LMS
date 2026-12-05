@@ -31,7 +31,15 @@ const CourseAnnouncementsPage = async ({
     }
   });
 
-  if (!purchase) {
+  const courseAccess = await db.course.findUnique({
+    where: { id: params.courseId },
+    select: { isFree: true, userId: true },
+  });
+
+  const isInstructor = courseAccess?.userId === userId;
+  const hasPurchased = !!purchase && purchase.paymentStatus === "completed";
+
+  if (!isInstructor && !hasPurchased && !courseAccess?.isFree) {
     return redirect("/");
   }
 

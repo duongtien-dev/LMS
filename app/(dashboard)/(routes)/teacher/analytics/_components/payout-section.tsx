@@ -5,6 +5,8 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
 import { Wallet, RefreshCw } from "lucide-react";
+import { formatPrice } from "@/lib/format";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -145,21 +147,27 @@ export const PayoutSection = () => {
         {/* Balance summary */}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-lg border p-4">
-            <p className="text-sm text-muted-foreground">{t("available_balance")}</p>
+            <p className="text-sm text-muted-foreground flex items-center gap-1.5">
+              <span>{t("available_balance")}</span>
+              <InfoTooltip content="Available Balance = Total Earned - Paid Out - Pending Payout Requests." />
+            </p>
             <p className="text-2xl font-bold text-green-600">
-              ${data?.availableBalance?.toFixed(2) || "0.00"}
+              {formatPrice(data?.availableBalance || 0)}
             </p>
           </div>
           <div className="rounded-lg border p-4">
-            <p className="text-sm text-muted-foreground">{t("total_earned")}</p>
+            <p className="text-sm text-muted-foreground flex items-center gap-1.5">
+              <span>{t("total_earned")}</span>
+              <InfoTooltip content="Net teacher earnings after platform revenue-share deduction." />
+            </p>
             <p className="text-2xl font-bold">
-              ${data?.totalEarned?.toFixed(2) || "0.00"}
+              {formatPrice(data?.totalEarned || 0)}
             </p>
           </div>
           <div className="rounded-lg border p-4">
             <p className="text-sm text-muted-foreground">{t("total_paid_out")}</p>
             <p className="text-2xl font-bold">
-              ${data?.totalPaidOut?.toFixed(2) || "0.00"}
+              {formatPrice(data?.totalPaidOut || 0)}
             </p>
           </div>
         </div>
@@ -176,7 +184,7 @@ export const PayoutSection = () => {
             <RefreshCw className="h-4 w-4 mr-1" />
             {t("refresh")}
           </Button>
-          {!data?.availableBalance && (
+          {!isLoading && !data?.availableBalance && (
             <span className="text-sm text-muted-foreground">{t("no_balance")}</span>
           )}
         </div>

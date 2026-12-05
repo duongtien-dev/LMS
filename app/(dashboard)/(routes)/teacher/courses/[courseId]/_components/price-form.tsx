@@ -91,7 +91,7 @@ export const PriceForm = ({
           {initialData.isFree ? (
             <span className="text-green-600 font-semibold">{t("price_free")}</span>
           ) : initialData.price ? (
-            <span className="font-semibold">${initialData.price}</span>
+            <span className="font-semibold">₹{initialData.price}</span>
           ) : (
             t("price_empty")
           )}
@@ -131,7 +131,7 @@ export const PriceForm = ({
                   <FormItem>
                     <FormControl>
                       <div className="relative">
-                        <span className="absolute left-3 top-2.5 text-slate-600">$</span>
+                        <span className="absolute left-3 top-2.5 text-slate-600">₹</span>
                         <Input
                           type="number"
                           step="0.01"

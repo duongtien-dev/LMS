@@ -101,7 +101,7 @@ export async function POST(
         liveSessionId: params.liveSessionId,
         userId: user.id,
         message,
-        isFromTeacher: isFromTeacher || isTeacher,
+        isFromTeacher: isTeacher,
       },
       include: {
         user: {

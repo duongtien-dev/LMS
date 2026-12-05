@@ -1,3 +1,6 @@
+import { redirect } from "next/navigation";
+import { UserRole } from "@prisma/client";
+import { currentUser } from "@/lib/auth";
 import { Navbar as DashboardNavbar } from "../(dashboard)/_components/navbar";
 import { AdminSidebar } from "./_components/admin-sidebar";
 
@@ -5,7 +8,12 @@ interface AdminLayoutProps {
   children: React.ReactNode;
 }
 
-const AdminLayout = ({ children }: AdminLayoutProps) => {
+const AdminLayout = async ({ children }: AdminLayoutProps) => {
+  const user = await currentUser();
+  if (!user || user.role !== UserRole.ADMIN) {
+    return redirect("/");
+  }
+
   return (
     <div className="h-full dashboard-container">
       <div className="h-[80px] md:pl-64 fixed inset-y-0 w-full z-50">

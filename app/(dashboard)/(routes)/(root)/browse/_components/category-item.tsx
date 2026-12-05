@@ -44,15 +44,15 @@ export const CategoryItem = ({
     <button
       onClick={onClick}
       className={cn(
-        "py-2 px-3 text-sm border border-slate-200 rounded-full flex items-center gap-x-1 hover:border-custom-primary transition",
+        "py-2 px-3 text-sm border border-slate-200 rounded-full flex items-center gap-x-1 hover:border-custom-primary transition shrink-0 whitespace-nowrap",
         isSelected && "border-input-border bg-active bg-opacity-20 text-custom-primary"
       )}
       type="button"
     >
-      {Icon && <Icon size={20} />}
-      <div className="truncate">
+      {Icon && <Icon size={20} className="shrink-0" />}
+      <span>
         {label}
-      </div>
+      </span>
     </button>
   )
 }

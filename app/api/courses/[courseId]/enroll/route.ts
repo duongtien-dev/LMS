@@ -26,6 +26,10 @@ export async function POST(
       return new NextResponse("Not found", { status: 404 });
     }
 
+    if (!course.isFree && (course.price ?? 0) > 0) {
+      return new NextResponse("Payment required for this course", { status: 403 });
+    }
+
     const purchase = await db.purchase.findUnique({
       where: {
         userId_courseId: {

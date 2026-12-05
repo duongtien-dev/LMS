@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { ConfirmModal } from "@/components/modals/confirm-modal";
 import { useConfettiStore } from "@/hooks/use-confetti-store";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 interface ActionsProps {
   disabled: boolean;
@@ -101,6 +102,7 @@ export const Actions = ({
       >
         {buttonLabel}
       </Button>
+      <InfoTooltip content="First-time publish submits your course for admin review. Once approved, you can publish or unpublish freely." />
       <ConfirmModal onConfirm={onDelete}>
         <Button size="sm" disabled={isLoading}>
           <Trash className="h-4 w-4" />

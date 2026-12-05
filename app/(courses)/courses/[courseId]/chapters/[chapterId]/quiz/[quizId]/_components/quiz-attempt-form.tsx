@@ -77,6 +77,7 @@ export const QuizAttemptForm = ({
       router.replace(
         `/courses/${courseId}/chapters/${chapterId}/quiz/${quiz.id}`
       );
+      router.refresh();
     } catch (error: any) {
       console.error("Quiz submission error:", error);
       toast.error(error.response?.data?.message || t("submit_failed"));
@@ -99,18 +100,17 @@ export const QuizAttemptForm = ({
     if (!quizStarted || timeLeft <= 0) return;
 
     const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          // Auto-submit when time runs out
-          handleSubmit();
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimeLeft((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [quizStarted, timeLeft, handleSubmit]);
+  }, [quizStarted, timeLeft]);
+
+  useEffect(() => {
+    if (quizStarted && timeLeft === 0 && !isSubmitting) {
+      handleSubmit();
+    }
+  }, [quizStarted, timeLeft, isSubmitting, handleSubmit]);
 
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
@@ -150,6 +150,7 @@ export const QuizAttemptForm = ({
   };
 
   const getProgressPercentage = () => {
+    if (!quiz.questions.length) return 0;
     return (getAnsweredCount() / quiz.questions.length) * 100;
   };
 
@@ -184,6 +185,13 @@ export const QuizAttemptForm = ({
   }
 
   const currentQuestionData = quiz.questions[currentQuestion];
+  if (!currentQuestionData) {
+    return (
+      <div className="p-6 text-center text-muted-foreground">
+        No questions available in this quiz.
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

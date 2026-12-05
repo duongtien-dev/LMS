@@ -3,7 +3,7 @@
 import { IconBadge } from "@/components/icon-badge";
 import { CheckCircleIcon, LayoutDashboard, Loader } from "lucide-react";
 import Image from "next/image";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import qs from "qs";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ import { useTranslations } from "next-intl";
 
 const NotificationPage = () => {
   const t = useTranslations("dashboard.notifications");
+  const router = useRouter();
   const [notification, setNotification] = useState<{
     id?: string;
     courseName?: string;
@@ -56,7 +57,7 @@ const NotificationPage = () => {
 
     // Redirect if no valid notification data
     if (!parsedNotification.courseName || !parsedNotification.content) {
-      redirect("/");
+      router.replace("/");
     }
     setloading(false);
   }, []);
