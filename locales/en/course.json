@@ -341,8 +341,10 @@
     "share_desc": "You can share this course with your friends.",
     "copy": "Copy",
     "completed": "Completed",
+    "continue": "Continue",
+    "free": "Free",
     "chapters_count": "{count, plural, one {# Chapter} other {# Chapters}}",
-    "view_course_details": "View Course Details"
+    "view_course_details": "View Details"
   },
   "video_playlist": {
     "course_progress": "Course Progress",

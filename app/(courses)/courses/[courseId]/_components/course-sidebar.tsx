@@ -185,10 +185,13 @@ export const CourseSidebar = async ({
         <Logo />
       </div>
       <div className="px-8 flex flex-col border-b">
-        <div className="flex items-center gap-2">
-          <h1 className="font-semibold ">{course.title}</h1>
+        <div className="flex flex-col gap-2">
+          <h1 className="font-semibold text-base leading-snug text-slate-900 dark:text-slate-100">
+            {course.title}
+          </h1>
           {progress.progressPercentage === 100 && (
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-green-100 text-green-700 uppercase tracking-wide">
+            <span className="inline-flex items-center gap-1.5 w-fit whitespace-nowrap text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-500/30">
+              <CheckCircle className="w-3.5 h-3.5 shrink-0" />
               {t("completed_badge")}
             </span>
           )}

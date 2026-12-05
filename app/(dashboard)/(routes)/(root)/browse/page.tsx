@@ -23,10 +23,10 @@ const BrowsePage = async ({
   const user = await currentUser();
   let userId = user?.id ?? "";
 
-if (!userId) {
-  return redirect("/");
-}
-const dailyCheckIn= await trackUserActivity(userId);
+  if (!userId) {
+    return redirect("/");
+  }
+  const dailyCheckIn = await trackUserActivity(userId);
 
   const categories = await db.category.findMany({
     orderBy: {
@@ -35,7 +35,7 @@ const dailyCheckIn= await trackUserActivity(userId);
   });
 
   const courses = await getCourses({
-   userId: userId ,
+    userId: userId,
     ...searchParams,
   });
 
@@ -51,7 +51,7 @@ const dailyCheckIn= await trackUserActivity(userId);
         <CoursesList items={courses} />
       </div>
     </>
-   );
+  );
 }
- 
+
 export default BrowsePage;

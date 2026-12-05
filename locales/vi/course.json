@@ -341,8 +341,10 @@
     "share_desc": "Bạn có thể chia sẻ khóa học này với bạn bè.",
     "copy": "Sao chép",
     "completed": "Đã hoàn thành",
+    "continue": "Tiếp tục học",
+    "free": "Miễn phí",
     "chapters_count": "{count, plural, one {# Chương} other {# Chương}}",
-    "view_course_details": "Xem chi tiết khóa học"
+    "view_course_details": "Xem chi tiết"
   },
   "video_playlist": {
     "course_progress": "Tiến độ khóa học",

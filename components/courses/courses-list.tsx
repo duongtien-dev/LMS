@@ -27,8 +27,8 @@ export const CoursesList = ({ items }: CoursesListProps) => {
     <>
       <div
         className={cn(
-          "grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-4",
-          isBrowsePage && "md:grid-cols-3 lg:grid-cols-4",
+          "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5",
+          isBrowsePage && "2xl:grid-cols-4",
         )}
       >
         {items.map((item) => {
@@ -53,6 +53,8 @@ export const CoursesList = ({ items }: CoursesListProps) => {
               teacherImage={item.user?.image || undefined}
               averageRating={averageRating}
               totalRatings={item.ratings?.length || 0}
+              price={item.price}
+              isFree={item.isFree}
             />
           );
         })}

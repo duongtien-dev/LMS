@@ -1,11 +1,11 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, MoreVertical } from "lucide-react";
+import { BookOpen, MoreVertical, Star } from "lucide-react";
 
-import { IconBadge } from "@/components/icon-badge";
 import { CourseProgress } from "@/components/courses/course-progress";
 import { Badge } from "@/components/ui/badge";
+import { formatPrice } from "@/lib/format";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -44,6 +44,8 @@ interface CourseCardProps {
   teacherImage?: string;
   averageRating?: number;
   totalRatings?: number;
+  price?: number | null;
+  isFree?: boolean;
 }
 
 export const CourseCard = ({
@@ -58,6 +60,8 @@ export const CourseCard = ({
   teacherImage,
   averageRating,
   totalRatings,
+  price,
+  isFree,
 }: CourseCardProps) => {
   const t = useTranslations("course.course_card");
   // const [isAddingToWatchLater, setIsAddingToWatchLater] = useState(false); // State to track API call status
@@ -147,23 +151,45 @@ export const CourseCard = ({
     }
   };
 
+  const isFreeCourse = Boolean(isFree) || !price || price <= 0;
+
   return (
-    <div className="group hover:shadow-sm transition overflow-hidden border rounded-lg p-3 h-full relative  ">
-        {/* md:max-w-[300px] */}
-      <div className="relative w-full aspect-video rounded-md overflow-hidden">
-        <Image fill className="object-cover" alt={title} src={imageUrl} />
-        <div className="absolute top-2 right-2">
+    <div className="group flex flex-col h-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 relative">
+      {/* Thumbnail */}
+      <div className="relative w-full aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <Link href={`/courses/${id}`} className="block w-full h-full">
+          <Image
+            fill
+            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            alt={title}
+            src={imageUrl}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          />
+        </Link>
+
+        {progress === 100 && (
+          <Badge className="absolute top-2.5 left-2.5 text-[11px] font-medium px-2.5 py-0.5 border-transparent bg-emerald-500/95 text-white hover:bg-emerald-600 shadow-sm">
+            {t("completed")}
+          </Badge>
+        )}
+
+        <div className="absolute top-2.5 right-2.5">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button>
-                <MoreVertical className="text-white opacity-75 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer border-none" />
+              <button
+                type="button"
+                aria-label="Course options"
+                className="flex items-center justify-center w-7 h-7 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-sm text-white transition"
+              >
+                <MoreVertical className="h-4 w-4" />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="absolute right-0 w-36 py-1 bg-white rounded-sm">
+            <DropdownMenuContent className="w-40 py-1 bg-white dark:bg-slate-900 rounded-md shadow-lg">
               <DropdownMenuGroup>
                 <DropdownMenuItem
                   onClick={toggleWatchLater}
                   className={cn(
+                    "cursor-pointer",
                     isInWatchLater &&
                       "text-custom-primary hover:text-input-border hover:bg-custom-primary/10",
                   )}
@@ -174,19 +200,19 @@ export const CourseCard = ({
                 <DropdownMenuItem asChild className="text-xs">
                   <Dialog>
                     <DialogTrigger asChild>
-                      <button className="flex text-sm items-center w-full px-2 py-1 hover:bg-gray-100">
+                      <button className="flex text-sm items-center w-full px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-sm">
                         <IoIosShareAlt className="mr-2" />
                         {t("share")}
                       </button>
                     </DialogTrigger>
-                    <DialogContent className=" sm:max-w-[450px] py-7 ">
+                    <DialogContent className="sm:max-w-[450px] py-7">
                       <DialogHeader>
                         <DialogTitle>{t("share_title")}</DialogTitle>
                         <DialogDescription>
                           {t("share_desc")}
                         </DialogDescription>
                       </DialogHeader>
-                      <div className="flex w-full  items-center justify-between space-x-2">
+                      <div className="flex w-full items-center justify-between space-x-2">
                         <Input
                           value={link}
                           readOnly
@@ -205,104 +231,115 @@ export const CourseCard = ({
         </div>
       </div>
 
-      <div className="flex flex-col pt-2">
-        <Link href={`/courses/${id}`}>
-          <div className="flex items-center gap-2">
-            <div className="text-lg md:text-base font-medium group-hover:text-custom-primary transition line-clamp-2">
-              {title}
-            </div>
-            {progress === 100 && (
-              <Badge
-                variant="secondary"
-                className="text-[10px] px-2 py-0.5 border-transparent bg-emerald-500 text-white hover:bg-emerald-600"
-              >
-                {t("completed")}
-              </Badge>
+      {/* Card Body */}
+      <div className="flex flex-col flex-1 p-4">
+        {/* Category & Favorite */}
+        <div className="flex items-center justify-between gap-2">
+          {category ? (
+            <span className="inline-flex items-center text-[11px] font-medium text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-md truncate max-w-[80%]">
+              {category}
+            </span>
+          ) : (
+            <span />
+          )}
+          <button
+            type="button"
+            onClick={toggleFavorite}
+            aria-label="Toggle favorite"
+            className="p-1 -mr-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0"
+          >
+            {isFavorite ? (
+              <FaHeart className="text-custom-primary text-base" />
+            ) : (
+              <FaRegHeart className="text-slate-400 hover:text-custom-primary text-base transition-colors" />
             )}
-          </div>
-          <p className="text-xs text-muted-foreground">{category}</p>
+          </button>
+        </div>
+
+        {/* Title */}
+        <Link href={`/courses/${id}`} className="mt-2">
+          <h3 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100 group-hover:text-sky-700 dark:group-hover:text-sky-400 transition-colors line-clamp-2 min-h-[2.625rem] leading-snug">
+            {title}
+          </h3>
         </Link>
 
         {/* Teacher Info */}
         {teacherName && teacherId && (
-          <Link href={`/teacher/${teacherId}`} className="group/teacher">
-            <div className="flex items-center gap-2 mt-2 mb-1 hover:opacity-80 transition">
-              {teacherImage && (
-                <Image
-                  src={teacherImage}
-                  alt={teacherName}
-                  width={24}
-                  height={24}
-                  className="rounded-full"
-                />
-              )}
-              <span className="text-xs text-gray-600 group-hover/teacher:text-blue-600 group-hover/teacher:underline">
-                {teacherName}
+          <Link
+            href={`/teacher/${teacherId}`}
+            className="group/teacher inline-flex items-center gap-2 mt-2.5 w-fit max-w-full"
+          >
+            {teacherImage ? (
+              <Image
+                src={teacherImage}
+                alt={teacherName}
+                width={22}
+                height={22}
+                className="w-[22px] h-[22px] rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
+              />
+            ) : (
+              <span className="w-[22px] h-[22px] rounded-full bg-slate-200 dark:bg-slate-700 text-[10px] font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                {teacherName.charAt(0).toUpperCase()}
               </span>
-            </div>
+            )}
+            <span className="text-xs text-slate-600 dark:text-slate-400 group-hover/teacher:text-sky-600 dark:group-hover/teacher:underline truncate">
+              {teacherName}
+            </span>
           </Link>
         )}
 
-        {/* Rating */}
-        {averageRating !== undefined && averageRating > 0 && (
-          <div className="flex items-center gap-1 mt-1">
-            <span className="text-sm font-bold text-amber-600">
-              {averageRating.toFixed(1)}
-            </span>
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <svg
-                  key={i}
-                  className={cn(
-                    "w-3 h-3",
-                    i < Math.floor(averageRating)
-                      ? "text-amber-400 fill-amber-400"
-                      : "text-gray-300",
-                  )}
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              ))}
+        {/* Chapters & Rating */}
+        <div className="flex items-center justify-between gap-2 mt-3 text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+            <span>{t("chapters_count", { count: chaptersLength })}</span>
+          </div>
+
+          {averageRating !== undefined && averageRating > 0 && (
+            <div className="flex items-center gap-1 shrink-0">
+              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+              <span className="font-semibold text-slate-700 dark:text-slate-200">
+                {averageRating.toFixed(1)}
+              </span>
+              {totalRatings !== undefined && totalRatings > 0 && (
+                <span className="text-slate-400">({totalRatings})</span>
+              )}
             </div>
-            {totalRatings !== undefined && totalRatings > 0 && (
-              <span className="text-xs text-gray-500">({totalRatings})</span>
+          )}
+        </div>
+
+        {/* Progress bar (if enrolled) */}
+        {progress !== null && (
+          <div className="mt-3">
+            <CourseProgress
+              variant={progress === 100 ? "success" : "default"}
+              size="sm"
+              value={progress}
+            />
+          </div>
+        )}
+
+        {/* Footer: Price & Action */}
+        <div className="mt-auto pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div className="flex items-center">
+            {isFreeCourse ? (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
+                {t("free")}
+              </span>
+            ) : (
+              <span className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
+                {formatPrice(price!)}
+              </span>
             )}
           </div>
-        )}
 
-        <div className="my-3 flex items-center gap-x-2 text-sm md:text-xs">
-          <div className="flex justify-between w-full items-center">
-            <div className="flex items-center gap-x-1 text-slate-500">
-              <IconBadge size="sm" icon={BookOpen} />
-              <span>
-                {t("chapters_count", { count: chaptersLength })}
-              </span>
-            </div>
-            <div onClick={toggleFavorite} className="cursor-pointer">
-              {isFavorite ? (
-                <FaHeart className="text-custom-primary text-lg" />
-              ) : (
-                <FaRegHeart className="text-custom-primary text-lg" />
-              )}
-            </div>
-          </div>
-        </div>
-        {progress !== null ? (
-          <CourseProgress
-            variant={progress === 100 ? "success" : "default"}
-            size="sm"
-            value={progress}
-          />
-        ) : (
-          <Link href={`/courses/${id}/overview`}>
-            <div>
-              <Badge variant="new">{t("view_course_details")}</Badge>
-            </div>
+          <Link
+            href={progress !== null ? `/courses/${id}` : `/courses/${id}/overview`}
+            className="text-xs font-medium text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/60 px-2.5 py-1.5 rounded-md transition-colors whitespace-nowrap"
+          >
+            {progress !== null ? t("continue") : t("view_course_details")}
           </Link>
-        )}
+        </div>
       </div>
     </div>
   );
